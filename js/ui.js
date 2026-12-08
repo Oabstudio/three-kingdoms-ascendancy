@@ -2211,23 +2211,28 @@
     }
   }
 
+  function wireLordPortrait(id, name) {
+    var node = byId(id);
+    if (!node) return;
+    node.alt = name;
+    node.dataset.fallback = "";
+    node.onerror = function () {
+      if (node.dataset.fallback === "jpg") return;
+      node.dataset.fallback = "jpg";
+      node.src = encodeURI("assets/portraits/thumbs/" + name + ".jpg");
+    };
+    node.src = encodeURI("assets/portraits/thumbs/" + name + ".webp");
+  }
+
   function init() {
     if (!window.GameEngine || !window.GameStorage || !window.SCENARIOS) {
       byId("run-label").textContent = "遊戲程式尚未載入完成。";
       return;
     }
     byId("app").addEventListener("click", onClick);
-    var lordPortrait = byId("lord-shu-portrait");
-    if (lordPortrait) {
-      lordPortrait.alt = "劉備";
-      lordPortrait.dataset.fallback = "";
-      lordPortrait.onerror = function () {
-        if (lordPortrait.dataset.fallback === "jpg") return;
-        lordPortrait.dataset.fallback = "jpg";
-        lordPortrait.src = encodeURI("assets/portraits/thumbs/劉備.jpg");
-      };
-      lordPortrait.src = encodeURI("assets/portraits/thumbs/劉備.webp");
-    }
+    wireLordPortrait("lord-shu-portrait", "劉備");
+    wireLordPortrait("lord-wei-portrait", "曹操");
+    wireLordPortrait("lord-wu-portrait", "孫權");
     var nameForm = byId("name-form");
     if (nameForm) {
       nameForm.addEventListener("submit", function (event) {

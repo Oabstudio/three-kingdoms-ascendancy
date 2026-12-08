@@ -596,13 +596,17 @@ body.is-front #gate-step {
 
 .lord-shu { box-shadow: inset 3px 0 0 var(--shu), var(--shadow); }
 
-.lord-shu .lord-faction {
+.lord-wei .lord-faction,
+.lord-shu .lord-faction,
+.lord-wu .lord-faction {
   overflow: hidden;
   padding: 0;
   border-color: rgba(214, 178, 122, 0.55);
 }
 
-.lord-shu .lord-faction img {
+.lord-wei .lord-faction img,
+.lord-shu .lord-faction img,
+.lord-wu .lord-faction img {
   display: block;
   width: 100%;
   height: 100%;
