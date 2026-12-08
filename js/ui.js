@@ -116,6 +116,7 @@
     });
     document.body.classList.toggle("is-front", name === "select");
     document.body.classList.toggle("is-playing", name === "play");
+    document.body.classList.toggle("is-ending", name === "ending");
     if (name !== "play") hideScene();
     if (name !== "select") hideFrontScene();
   }
