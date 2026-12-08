@@ -66,7 +66,7 @@ window.SCENARIOS.sunquan = {
       stage: 1,
       year: 208,
       character: "張昭",
-      dialogue: "曹操水陸並進，以天子為名，號稱八十萬眾。張昭進言：「江東六郡難以拒其鋒，不若遣使稱臣，以保宗廟。」魯肅立於帳側，目光望向主公。",
+      dialogue: "曹操水路同陸路一齊殺到，打住天子名號，話自己有八十萬大軍。張昭進言：「江東六郡好難頂得住佢個鋒頭，不如派使者去稱臣，保住祖宗基業算啦。」魯肅企喺營帳側邊，目光望向主公。",
       requireFlags: [],
       choices: [
         {
@@ -94,7 +94,7 @@ window.SCENARIOS.sunquan = {
       stage: 1,
       year: 208,
       character: "周瑜",
-      dialogue: "周瑜請戰：「操軍遠來，舟船若連鎖，正犯兵家之忌。某請精兵三萬，以火攻破之。破曹之後，江東可安。」",
+      dialogue: "周瑜請戰：「曹軍走咁遠嚟，啲船如果鎖埋一齊，正正犯咗兵家大忌。我請三萬精兵，用火攻打爆佢哋，打贏曹操之後，江東就可以安穩。」",
       requireFlags: ["meet_cao_at_chibi"],
       choices: [
         {
@@ -116,7 +116,7 @@ window.SCENARIOS.sunquan = {
       stage: 2,
       year: 210,
       character: "周瑜",
-      dialogue: "公瑾箭瘡復發，臥病柴桑。醫者曰：若靜養經年，或可再起；若強令西征，則此一病難起。都督仍上書，請取益州。",
+      dialogue: "公瑾箭傷翻發，喺柴桑病到訓喺度。大夫話：如果靜養成幾年，可能仲起得返身；如果夾硬出兵向西打，呢鋪病就好難好返。但都督依然上書，請命去攞益州。",
       requireFlags: [],
       choices: [
         {
@@ -138,7 +138,7 @@ window.SCENARIOS.sunquan = {
       stage: 2,
       year: 211,
       character: "張紘",
-      dialogue: "張紘上書：「秣陵山川形勝，有王者之氣。若遷治於此，上控長江，可圖久安。」主公是否自吳郡遷都建業？",
+      dialogue: "張紘上書：「秣陵山川形勢咁好，有帝王之氣，如果搬去呢度做基地，上面控住長江，可以謀求長治久安。」主公係咪由吳郡搬去建業做首都？",
       requireFlags: [],
       choices: [
         {
@@ -160,7 +160,7 @@ window.SCENARIOS.sunquan = {
       stage: 3,
       year: 215,
       character: "呂蒙",
-      dialogue: "曹操臨合肥，張遼突襲逍遙津，吳軍前鋒已亂。呂蒙請示：「主公若親臨，可定軍心；若退，則淮南不復為吳有。」",
+      dialogue: "曹操殺到合肥，張遼突襲逍遙津，吳軍前鋒已經亂晒。呂蒙請示：「主公如果親自去到，可以定返軍心；如果退走，淮南就唔再係吳國嘅啦。」",
       requireFlags: [],
       choices: [
         {
@@ -188,7 +188,7 @@ window.SCENARIOS.sunquan = {
       stage: 3,
       year: 219,
       character: "呂蒙",
-      dialogue: "呂蒙密陳：「關羽遠攻樊城，荊州空虛。某願白衣渡江，襲取南郡。若主公念赤壁之盟，則當聯劉北向，不取同仇之土。」",
+      dialogue: "呂蒙秘密稟報：「關羽走去遠征樊城，荊州空虛晒，我願意扮平民過江，偷襲攞咗南郡。如果主公念住赤壁嗰份盟約，就應該聯同劉備向北打，唔好攞自己人一齊對付敵人嗰塊地。」",
       requireFlags: [],
       choices: [
         {
@@ -210,7 +210,7 @@ window.SCENARIOS.sunquan = {
       stage: 4,
       year: 229,
       character: "陸遜",
-      dialogue: "陸遜奏曰：「魏蜀皆已稱帝。江東據有揚州，荊州得失已見分曉。主公若正位號，當以何等規模立國？」",
+      dialogue: "陸遜上奏話：「魏國同蜀國都已經稱帝，江東揸住揚州，荊州邊個得邊個失已經有分曉。主公如果正式登基稱帝，應該用咩規模立國？」",
       requireFlags: [],
       choices: [
         {

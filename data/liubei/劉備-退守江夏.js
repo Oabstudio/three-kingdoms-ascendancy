@@ -13,7 +13,7 @@
         title: "劉琦出城",
         setHere: "jiangxia",
         setControl: { xinye: "liubei", jiangxia: "liubei" },
-        dialogue: "劉琦出城接你，唔係開城收容難民。佢見到新野嘅旗，先肯同你平起平坐。兩座城可以一齊抗曹。",
+        dialogue: "劉琦出城嚟接你，唔係開城收留難民。佢見到新野支旗，先肯同你平起平坐，兩座城可以一齊頂住曹操。",
         choices: [
           opt("兩城結盟，新野同江夏一齊守", { people: 1, prestige: 2, food: 2 }, "p6_south_meet", { flags: ["two_cities"] }),
           opt("江夏出船，新野出糧", { army: 400, food: -2, prestige: 1 }, "p6_south_meet", { flags: ["rice_for_ships"] }),
@@ -32,7 +32,7 @@
         character: "魯肅",
         title: "魯肅見使者",
         introduce: ["魯肅"],
-        dialogue: "魯肅唔係來收容你。佢問：一座未失嘅城，肯唔肯同江東一齊出江。新野留喺你手，柴桑先肯當你係主公。",
+        dialogue: "魯肅唔係嚟收留你。佢問你一座未失守嘅城，肯唔肯同江東一齊出江。新野留喺你手度，柴桑先肯當你係主公。",
         choices: [
           opt("帶新野嘅名去柴桑", { prestige: 2, people: 1 }, null, { flags: ["heard_lusu", "xinye_to_chai"] }),
           opt("遲幾日，先整好新野城牆", { army: 200, food: -1, people: 1 }, null, { flags: ["delayed_south"] }),
@@ -44,11 +44,11 @@
         stage: 6,
         grief: {
           mourning: {
-            dialogue: "江夏城門喺前面。你身邊空咗一個位，講聯盟嘅時候會頓一頓。劉琦守喺呢度。你可以投靠、先佔城門，或者就地招兵。"
+            dialogue: "江夏城門喺前面，你身邊空咗一個位，講起聯盟嗰陣會頓一頓。劉琦守喺呢度，你可以去投靠、搶先佔住城門，或者喺度就地請兵。"
           },
           broken: {
             title: "你未想入城",
-            dialogue: "兩個兄弟都唔喺隊裡。江夏城門開住，你望住就火起。可以逼自己入城談，或者由怒火帶你出城再打一場。",
+            dialogue: "兩個兄弟都唔喺隊伍入面。江夏城門開住，你望住就把火起。你可以夾硬逼自己入城傾，或者畀怒火帶住你出城再打一場。",
             choices: [
               opt("逼自己入城，同劉琦談", { people: 1, prestige: 1 }, "p6_qi", { map: { jiangxia: "liubei" } }),
               opt("悲憤出城再打", { army: -800, prestige: -2 }, null, { ending: "liubei_grief" })
@@ -65,11 +65,11 @@
             setHere: "jiangxia",
             setControl: { xinye: "liubei", jiangxia: "liubei" },
             title: "帶城南下",
-            dialogue: "新野城你鎖好先南下。劉琦出城接你，見到你個旗，先肯平起平坐。你係帶住一座未失嘅城嚟談。",
+            dialogue: "新野城你鎖好先南下。劉琦出城嚟接你，見到你支旗，先肯同你平起平坐。你係帶住一座未失守嘅城嚟傾。",
             voice: [
               {
                 hasFlags: ["garrison_xinye"],
-                dialogue: "你留咗一半人守新野，自己南下。劉琦出城接你，見到新野嘅旗，先肯平起平坐。城頭嗰一半人仲喺。"
+                dialogue: "你留咗一半人守新野，自己帶人南下。劉琦出城嚟接你，見到新野支旗，先肯同你平起平坐，城頭嗰一半人仲喺度。"
               }
             ],
             choices: [
@@ -92,7 +92,7 @@
         special: "fork",
         character: "劉琦",
         title: "劉琦開城",
-        dialogue: "劉琦親自開城。佢肯同你共守，亦肯借糧借船。你揀一樣先落實。",
+        dialogue: "劉琦親自開城門，佢肯同你一齊守，亦肯借糧借船。你揀一樣落實咗先。",
         choices: [
           opt("結盟共守江夏", { people: 1, prestige: 2, food: 2 }, "p6_meet", { flags: ["qi_alliance"] }),
           opt("借糧借船，兵自己帶", { army: 1000, food: 5, prestige: 1 }, "p6_meet"),
@@ -111,7 +111,7 @@
         special: "fork",
         character: "劉備",
         title: "先入為主",
-        dialogue: "你人已經入城。可以出安民告示，或者先開倉。劉琦睇緊你點做。",
+        dialogue: "你人已經入咗城，可以出安民告示，或者開倉派糧先。劉琦望實你點做。",
         choices: [
           opt("出安民告示", { people: 2, prestige: 1, food: -1 }, "p6_meet"),
           opt("開倉養兵", { army: 400, food: -3, people: -1 }, "p6_meet")
@@ -127,10 +127,10 @@
         whenGone: {
           "趙雲": {
             character: "劉備",
-            dialogue: "江夏有漁民、有殘兵。趙雲已經戰死，新兵要另派人帶。你亦可以徵到盡，但糧會叫痛。"
+            dialogue: "江夏有漁民又有殘兵。趙雲已經戰死咗，新兵要搵其他人帶。你亦可以徵兵徵到盡，不過啲糧會好甘。"
           }
         },
-        dialogue: "江夏有漁民、有殘兵。趙雲已經喺你身邊，唔使再請一次，可以叫佢帶新兵。你亦可以徵到盡，但糧會叫痛。",
+        dialogue: "江夏有漁民又有殘兵。趙雲已經喺你身邊，唔使再請過，可以叫佢帶新兵。你亦可以徵兵徵到盡，不過啲糧會好甘。",
         choices: [
           opt("收漁民上船", { army: 500, people: 1, food: -1 }, "p6_meet"),
           opt("請趙雲再帶一隊", { army: 800, prestige: 1 }, "p6_meet", {
@@ -148,7 +148,7 @@
         character: "魯肅",
         title: "魯肅到訪",
         introduce: ["魯肅"],
-        dialogue: "魯肅由柴桑過江，話孫權想知你打定唔打曹操。你可以聽佢講、先問自己軍師，或者推卻。",
+        dialogue: "魯肅由柴桑過江，話孫權想知你打定唔打曹操。你可以聽佢講先、問一問自己軍師，或者推咗佢。",
         choices: [
           opt("聽魯肅講聯吳", { prestige: 2, people: 1 }, null, { flags: ["heard_lusu"] }),
           opt("先同自己軍師商量", { prestige: 3 }, null, { flags: ["asked_advisor"] }),

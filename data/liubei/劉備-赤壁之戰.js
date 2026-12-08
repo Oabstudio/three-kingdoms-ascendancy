@@ -14,11 +14,11 @@
         title: "赤壁開打",
         grief: {
           mourning: {
-            dialogue: "赤壁水面被船塞滿。你身邊少咗一個兄弟，把令下得慢。你可以放火、同曹操正面打水戰，或者夜襲烏林。你而家點開打，收科就按呢一仗算。"
+            dialogue: "赤壁水面塞滿晒船。你身邊少咗一個兄弟，落令都慢啲。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算。"
           },
           broken: {
             title: "你想自己跳上船",
-            dialogue: "兩個兄弟都唔喺船上。火光一照，你就想跳過去。周瑜叫你等令。你可以照聯軍計劃，或者由怒火帶住你衝去最前。",
+            dialogue: "兩個兄弟都唔喺船上面，火光一照你就想跳過去。周瑜叫你等軍令，你可以跟住聯軍計劃行，或者畀怒火帶住你衝去最前面。",
             choices: [
               opt("照聯軍計劃放火", { army: -600, food: -1, prestige: 1 }, "p10_fire"),
               opt("悲憤跳去最前", { army: -1200, prestige: -2 }, null, { ending: "liubei_grief" })
@@ -26,7 +26,7 @@
           }
         },
         setControl: { chibi: "contested" },
-        dialogue: "赤壁水面被船塞滿。你可以放火、同曹操正面打水戰，或者夜襲烏林。你而家點開打，收科就按呢一仗算，唔好事後改口。",
+        dialogue: "赤壁水面塞滿晒船。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算，唔好到時改口。",
         choices: [
           opt("放火燒連環", { army: -800, food: -2, prestige: 2 }, "p10_fire", { flags: ["opened_fire"], hardLine: "food" }),
           opt("正面打水戰", { army: -1500, people: -1, prestige: 1 }, "p10_melee", { flags: ["opened_melee"], hardLine: "food" }),
@@ -41,7 +41,7 @@
         special: "attack",
         character: "周瑜",
         title: "火起",
-        dialogue: "火船貼住曹操嘅連環。風如果順，就可以燒盡；你亦可以燒一陣就收，留力返江夏。",
+        dialogue: "啲火船黐實曹操啲連環船。如果風勢順，就可以燒到盡；你亦可以燒一陣就收手，留返啖氣返江夏。",
         choices: [
           opt("順風燒盡曹營", { army: -400, prestige: 2, food: -1 }, "p10_end", {
             flags: ["fire_attack"],
@@ -59,11 +59,11 @@
         special: "attack",
         character: "張飛",
         title: "船撞船",
-        dialogue: "船舷撞船舷。張飛已經跳過去。你可以死戰、退返江夏，或者再衝一次，去到盡。",
+        dialogue: "船邊撞埋船邊，張飛已經跳咗過去。你可以死戰到底、退返江夏，或者再衝多一次去到盡。",
         whenGone: {
           "張飛": {
             character: "劉備",
-            dialogue: "船舷撞船舷。張飛已經倒咗，冇人跳過去。你可以死戰、退返江夏，或者再衝一次。"
+            dialogue: "船邊撞埋船邊，張飛已經戰死咗，冇人跳得過去。你可以死戰到底、退返江夏，或者再衝多一次。"
           }
         },
         choices: [
@@ -86,11 +86,11 @@
         special: "attack",
         character: "趙雲",
         title: "烏林夜襲",
-        dialogue: "趙雲帶你摸入烏林。糧營一亂，曹軍就會自己踩自己。你亦可能摸入去先中伏。",
+        dialogue: "趙雲帶住你靜靜雞摸入烏林，糧營一亂，曹軍就會自己踩自己；不過你亦有機會摸入去先中埋伏。",
         whenGone: {
           "趙雲": {
             character: "劉備",
-            dialogue: "趙雲已經倒咗。摸入烏林要你自己帶隊。糧營一亂，曹軍就會自己踩自己。你亦可能摸入去先中伏。"
+            dialogue: "趙雲已經戰死咗，摸入烏林要你自己帶隊，糧營一亂，曹軍就會自己踩自己；不過你亦有機會摸入去先中埋伏。"
           }
         },
         choices: [
@@ -111,13 +111,13 @@
         year: 208,
         character: "劉備",
         title: "江上收科",
-        dialogue: "火光同喊聲都慢落嚟。呢一仗點開打已經過去，收科就計到呢度，唔好事後改認。",
+        dialogue: "火光同嗌喊聲都慢落嚟，呢場仗點樣開打已經過去，收尾就計到呢度，唔好到時改口唔認數。",
         voice: [
-          { hasFlags: ["fire_attack"], dialogue: "火船已經貼住連環。曹營燒成一條火龍。呢一仗係火攻收科，唔好再改口。" },
-          { hasFlags: ["fire_short"], dialogue: "火起過一陣，你就收兵。江面未燒盡，亦未見全面崩潰。呢一仗唔好改口叫做火攻大勝。" },
-          { hasFlags: ["raid_success"], dialogue: "烏林糧營已亂，曹軍自己踩自己。呢一仗係夜襲收科，唔好再改口。" },
-          { hasFlags: ["raid_ambushed"], dialogue: "你摸入烏林，先中伏，再打出返來。糧營亂過，但唔好叫做大勝。" },
-          { hasFlags: ["bitter_fight"], dialogue: "船舷撞過船舷，火光同喊聲都慢落嚟。你冇放火燒連環，亦冇夜襲烏林。呢一仗係江上正面硬撼，收科就按呢個算。" }
+          { hasFlags: ["fire_attack"], dialogue: "啲火船已經黐實連環船，曹營燒成一條火龍，呢場仗係火攻收尾，唔好再改口。" },
+          { hasFlags: ["fire_short"], dialogue: "火著咗一陣你就收兵，江上面未燒晒，亦未見成軍崩潰，呢場仗唔好改口話係火攻大勝。" },
+          { hasFlags: ["raid_success"], dialogue: "烏林糧營已經亂晒，曹軍自己踩自己，呢場仗係夜襲收尾，唔好再改口。" },
+          { hasFlags: ["raid_ambushed"], dialogue: "你摸入烏林，先中埋伏再殺返出嚟，糧營雖然亂過，但唔好話係大勝。" },
+          { hasFlags: ["bitter_fight"], dialogue: "船邊撞過船邊，火光同嗌喊聲都慢落嚟。你冇放火燒連環船，亦冇夜晚去偷襲烏林，呢場仗係江上面正面硬撼，收尾就按呢個算。" }
         ],
         choices: [
           opt("火攻收科，睇住北軍崩潰", { army: -200, prestige: 1 }, "p14_order", {
@@ -185,16 +185,16 @@
         special: "fork",
         character: "劉備",
         title: "火海邊緣",
-        dialogue: "船已經燒到你腳邊。你可以死喺呢度，或者最後一刻退返江夏。赤壁嘅勝負，就喺呢一步。",
+        dialogue: "啲火已經燒到埋你腳邊，你可以死喺度，或者最後一刻退返江夏。赤壁贏定輸，就睇呢一步。",
         choices: [
           opt("死喺船頭，唔再退", { army: -600, people: -1, food: -1 }, null, { ending: "liubei_death_battle", flags: ["died_fighting"] }),
           opt("最後一刻退返江夏", { army: 200, people: 1, prestige: -1 }, null, { ending: "liubei_retreat", flags: ["fell_back"], here: "jiangxia", map: { chibi: "cao", jiangxia: "liubei" } })
         ]
       },
-wake("die_xu_fire", 10, 208, "徐庶火攻戰死", "順風火一起，徐庶嘅船貼得太近，人冇再返到後隊。", "p10_end", "少咗軍師，逼住改打法"),
-wake("die_chibi_fei", 10, 208, "張飛撞船戰死", "船舷撞埋一齊，張飛跳過去就冇再跳返來。", "p10_end", "兄弟暴怒，反撲一陣"),
-wake("die_chibi_guan", 10, 208, "關羽死戰戰死", "關羽再衝一次，去到火最盡嘅地方，再冇退。", "p10_death", "兄弟暴怒，反撲一陣"),
-wake("die_liao_ambush", 10, 208, "張遼中伏戰死", "張遼摸入烏林先中伏，硬打出返來之前已經倒下。", "p10_end", "少咗佢，逼住改打法"),
-wake("die_chibi_zhao", 10, 208, "趙雲夜襲戰死", "趙雲衝到烏林最前，再冇人跟得切。", "p10_death", "少咗子龍，逼住改打法")
+wake("die_xu_fire", 10, 208, "徐庶火攻戰死", "順風火一著起，徐庶隻船黐得太近，人冇再返到去後隊。", "p10_end", "少咗軍師，逼住改打法"),
+wake("die_chibi_fei", 10, 208, "張飛撞船戰死", "船邊撞埋一齊，張飛跳咗過去就冇再跳返嚟。", "p10_end", "兄弟暴怒，反撲一陣"),
+wake("die_chibi_guan", 10, 208, "關羽死戰戰死", "關羽再衝多一次，去到火燒到最盡嗰度，冇再退過。", "p10_death", "兄弟暴怒，反撲一陣"),
+wake("die_liao_ambush", 10, 208, "張遼中伏戰死", "張遼摸入烏林先中埋伏，未硬打出返嚟之前已經跌低咗。", "p10_end", "少咗佢，逼住改打法"),
+wake("die_chibi_zhao", 10, 208, "趙雲夜襲戰死", "趙雲衝到烏林最前面，冇人跟得切。", "p10_death", "少咗子龍，逼住改打法")
   ]);
 })();

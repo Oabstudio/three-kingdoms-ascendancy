@@ -315,7 +315,7 @@
     state.notices.push(note);
   }
 
-  var DEAD_FEI_WARLORD_DESC = "東南那一路向曹操引開過，你佔住江陵同武陵。沙摩柯嘅人若仍在，亦跟住你。曹操後路一斷就崩，周瑜喺江上收成。東吳同你翻臉。你守住西南，城還在，刀還在，兄弟已不在。";
+  var DEAD_FEI_WARLORD_DESC = "東南嗰一路引開過曹操，你佔住咗江陵同武陵，沙摩柯啲人如果仲喺度，亦跟住你。曹操後路一斷就散，周瑜喺江上面執尾彩，東吳同你反咗面。你守住西南，座城仲喺度，把刀仲喺度，但兄弟已經唔喺度。";
 
   /* 首次解鎖先用呢批敘事句。稱號做副行，按鈕仍係「知道」。 */
   var ACHIEVEMENT_POPUP = {
@@ -1136,11 +1136,11 @@
     var who = dead.join("、");
     var held = hasAllFlags(["held_xinye"]);
     if (fallenCores >= 2) {
-      if (held) return who + "都倒咗。新野城牆仲喺你手，你把刀握到白。你可以照住守城同南下嘅令打，或者由怒火帶你衝出去。";
-      return who + "都唔喺你身邊。你握刀握到白。可以咬實牙關照原計劃，或者由怒火帶住你。";
+      if (held) return who + "都跌低咗，新野道城牆仲喺你手度，你揸實把刀揸到手指節發白。你可以跟住守城同南下嘅軍令打，或者畀怒火帶住你衝出去。";
+      return who + "都唔喺你身邊，你揸實把刀揸到手指節發白，可以咬實牙關跟住原定計劃，或者畀怒火帶住你。";
     }
-    if (held) return "席上少咗" + who + "。新野仲係你嘅，你把聲低咗，令仲要下。";
-    return "席上少咗" + who + "。你把聲低咗，但呢一步仲要行。";
+    if (held) return "席上面少咗" + who + "，新野仲係你嘅，你把聲低咗，但軍令依然要落。";
+    return "席上面少咗" + who + "，你把聲低咗，但呢一步依然要行。";
   }
 
   /* 帳裡多過一個軍師，就由玩家揀用邊個嘅計。得一個就用佢嗰條。 */
@@ -1664,7 +1664,7 @@
   function insertBeforeYield(text) {
     var extra = wuLightLines().join("");
     if (!extra) return text || "";
-    var mark = "交，定不交，仍要你答。";
+    var mark = "交定唔交，依然要你答。";
     var source = text || "";
     var at = source.lastIndexOf(mark);
     if (at === -1) return source + extra;
@@ -1806,7 +1806,7 @@
         if (!choice) return choice;
         if (choice.text === "閉門死守，城不交") return withBrokeEffect(choice, { food: -2, prestige: 1 });
         if (choice.text === "出城談判，唔交城，先換雙方收兵") {
-          return withBrokeLine(choice, "出城見使，唔交城，先聽收兵條件", "我出城見使。城不交。對方若肯收兵，開價只會更硬。", { prestige: 1, food: -1 });
+          return withBrokeLine(choice, "出城見使者，唔交城，聽定收兵條件先", "我出城見使者，座城唔交。對面如果肯收兵，開出嚟嘅價只會更加硬淨。", { prestige: 1, food: -1 });
         }
         return choice;
       });
@@ -1815,13 +1815,13 @@
       view.choices = (view.choices || []).map(function (choice) {
         if (!choice) return choice;
         if (choice.text === "開倉分米，城不交，換雙方收兵") {
-          return withBrokeLine(choice, "開倉再分一截米，城不交，換雙方收兵", "米我可以再分一截。城，仍然不寫在你的帳上。", { food: -4, people: 1, prestige: 1 });
+          return withBrokeLine(choice, "開倉分多一截米，唔交城，換兩邊收兵", "啲米我可以分多一截，但座城，依然唔會寫喺你條數度。", { food: -4, people: 1, prestige: 1 });
         }
         if (choice.text === "米同城都不讓，談判到此為止") {
-          return withBrokeLine(choice, "", "話我聽完。城同倉，我都不開。呢席到此為止。", {});
+          return withBrokeLine(choice, "", "我講完喇，座城同個糧倉我都唔會開，呢個局去到呢度為止。", {});
         }
         if (choice.text === "承認日後再議，先換對方退兵") {
-          return withBrokeLine(choice, "", "城今日是我的。日後再議，我認這一句。盟，我不再同你提。你先退。");
+          return withBrokeLine(choice, "", "座城今日係我嘅，第時再傾，我認呢一句話；聯盟，我唔會再同你提，你退開先。");
         }
         return choice;
       });
@@ -1862,14 +1862,14 @@
       next.effect.army = army + 100;
       next.afterLine = {
         who: chainSpeaker("諸葛亮"),
-        text: "博望你放過火。船一貼近，火路你識行，人少折一截。"
+        text: "博望坡嗰鋪你放過火，啲船一黐埋去，火路你識行，折損會少一截。"
       };
     } else if (boostGrain) {
       var food = typeof next.effect.food === "number" ? next.effect.food : 0;
       next.effect.food = food + 1;
       next.afterLine = {
         who: chainSpeaker("徐庶"),
-        text: "搬糧呢條路，你跟過。烏林嗰倉，口更準，米多入一截。"
+        text: "搬糧嗰條路你跟過，烏林嗰個倉，口風更加準，啲米會多入一截。"
       };
     } else if (boostFake) {
       var prestige = typeof next.effect.prestige === "number" ? next.effect.prestige : 0;
@@ -1877,17 +1877,17 @@
       if (risk && path) {
         next.afterLine = {
           who: "周瑜",
-          text: "險路同小路你都跟過。過江呢一步，先有人信。"
+          text: "險路同小路你都跟過，過江呢一步，先至有人信。"
         };
       } else if (risk) {
         next.afterLine = {
           who: chainSpeaker("龐統"),
-          text: "險路你行過。過江呢封信，先有人信。"
+          text: "險路你行過，過江呢封信，先至有人信。"
         };
       } else {
         next.afterLine = {
           who: chainSpeaker("法正"),
-          text: "小路你抄過。詐降呢一步，口風先對得住。"
+          text: "小路你抄過，扮投降呢一步，口風先至夾得埋。"
         };
       }
     }
@@ -1999,12 +1999,12 @@
     applyStandIn(view, event);
     applyDecoyName(view, event);
     if (event.id === "ins2_market" && (state.anminPoints || 0) < 2) {
-      view.dialogue = "市集有人話你請唔到臥龍，亦有人話新野嘅榜同稅仲未做齊。你可以出面講清楚，由得佢哋講，或者而家補一鋪安民。遲咗一拍，安民都仲補得返。";
+      view.dialogue = "市集有人話你請唔到臥龍，亦有人話新野啲告示同稅務仲未做齊。你可以出面講清楚，由得佢哋講，或者依家補做一轉安民，就算慢咗一拍，安民都仲補得返。";
     }
     if (event.id === "p2_visits" && state.entryResolved[event.id] === "fail") {
       var revisitOpen = zhugeNearMiss() && state.flags.indexOf("zhuge_revisit_used") === -1;
-      if (!revisitOpen && view.dialogue.indexOf("帳裡有人出計，未必要呢一扇門。") === -1) {
-        view.dialogue += "帳裡有人出計，未必要呢一扇門。";
+      if (!revisitOpen && view.dialogue.indexOf("營帳入面有人出計，未必一定要開呢度門。") === -1) {
+        view.dialogue += "營帳入面有人出計，未必一定要開呢度門。";
       }
       if (revisitOpen) {
         view.choices = (view.choices || []).concat([{
@@ -2056,17 +2056,17 @@
   function applyEmptyPlanPage(view, event) {
     var book = {
       p3_more: {
-        dialogue: "帳裡暫時沒有另一個計。坡口要守，亦可以按已聽嘅計開打。",
+        dialogue: "營帳入面暫時冇第二條計，坡口要守住，亦可以跟住聽咗嗰條計開打。",
         keep: "守住坡口，唔先出手",
         act: "按已聽嘅計開打，唔再等"
       },
       p4_more: {
-        dialogue: "帳裡暫時沒有另一個計。你可以先送百姓，或者按已聽嘅計行事。",
+        dialogue: "營帳入面暫時冇第二條計，你可以安排班街坊走先，或者跟住聽咗嗰條計去做。",
         keep: "先送百姓出城",
         act: "按已聽嘅計行事，唔再等"
       },
       p4_more2: {
-        dialogue: "沒有最後一個計要講。你可以先送百姓，或者按已聽嘅計行事。",
+        dialogue: "冇最後嗰條計要講，你可以安排班街坊走先，或者跟住聽咗嗰條計去做。",
         keep: "先送百姓出城",
         act: "按已聽嘅計行事，唔再等"
       }
@@ -2145,7 +2145,7 @@
       if (view.choices[i] && view.choices[i].decoyLeader) stood = true;
     }
     if (stood) return;
-    view.dialogue = "孔明要你只留精騎三千，熄燈沿漢水西去。其餘兵同糧，同十萬百姓一齊交俾旗隊，旌旗打到最響，向東南江夏行。曹操要追，就會追嗰邊。你把印交出去嗰下，手係震嘅。";
+    view.dialogue = "孔明叫你淨係留三千精銳騎兵，熄晒燈沿住漢水向西走；其餘啲兵同糧，連同十萬街坊一齊交畀旗隊，敲鑼打鼓揚起旗號，向東南江夏行。曹操要追，就會追嗰邊。你將大印交出去嗰一刻，隻手係震緊嘅。";
     var subs = [];
     var originals = event.choices || [];
     for (i = 0; i < originals.length; i++) {
@@ -2311,7 +2311,7 @@
     if (event.id === "p2_other" || event.id === "p3_more") nextId = event.id === "p2_other" ? "p2_ready" : "p3_bowang";
     if (event.id === "p3_recruit") nextId = "p3_bowang";
     view.choices = (view.choices || []).concat([{
-      text: "同軍師講明：先把新野安頓好",
+      text: "同軍師講明：安頓好新野先",
       effect: {},
       setFlags: [],
       addRoster: [],
@@ -2321,7 +2321,7 @@
       policyLabel: "準備・請賢完成",
       afterLine: {
         who: who,
-        text: "你講明要先安頓新野。請賢唔一定係草廬嗰一扇門。請賢呢一格，我認。"
+        text: "你講明要先安頓好新野，請賢未必一定要開草廬嗰度門，請賢呢一格，我認數。"
       }
     }]);
   }
@@ -2332,8 +2332,7 @@
     if (!spec || !spec.insteadOf || living(spec.insteadOf)) return;
     var who = livingWarriorExcept(spec.insteadOf);
     if (!who) return;
-    view.dialogue = "孔明要你只留精騎三千，熄燈沿漢水西去。其餘兵同糧，同十萬百姓一齊交俾" + who +
-      "，旌旗打到最響，向東南江夏行。曹操要追，就會追嗰邊。你把印交出去嗰下，手係震嘅。";
+    view.dialogue = "孔明叫你淨係留三千精銳騎兵，熄晒燈沿住漢水向西走；其餘啲兵同糧，連同十萬街坊一齊交畀" + who + "，敲鑼打鼓揚起旗號，向東南江夏行。曹操要追，就會追嗰邊。你將大印交出去嗰一刻，隻手係震緊嘅。";
     var texts = [
       "同" + who + "講明：你去引曹操",
       "唔同" + who + "講穿，只話去江夏就有糧",
@@ -2431,7 +2430,7 @@
     return open || event;
   }
 
-  var OFFSCREEN_CHIBI_LEDE = "你熄燈西行之後，江東仍喺下流同北軍對住。東南風夜間起，火船沿連環燒過去，北岸營帳連成一條火龍。曹軍崩過一截，人馬奪路北退；周瑜帳上記勝，柴桑旗滿江。北人收攏殘力退返中原，一時難再南壓；江東獨攬呢一仗功名，荊江沿線話語權亦隨之傾斜。呢一仗你無旗在冊、無船在陣——只係離線傳到山路嘅一句軍情。";
+  var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東依然喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時之間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
   var OFFSCREEN_CHIBI_RESULT = "東吳打贏咗赤壁。";
 
   /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。戰果另欄，唔拼入正文。 */
@@ -2988,7 +2987,7 @@
     }
     var events = scenario.events;
     if (!events || !events.length) {
-      throw new Error("此主公劇本尚未設定事件。");
+      throw new Error("呢個主公劇本未設定事件。");
     }
 
     var saved = checkpoint();
@@ -3008,7 +3007,7 @@
     if (!state.currentEvent) state.currentEvent = pickStartEvent(events);
     if (!state.currentEvent) {
       restore(saved);
-      throw new Error("此主公劇本尚未設定事件。");
+      throw new Error("呢個主公劇本未設定事件。");
     }
     saveCommit = true;
     presentEvent(state.currentEvent);
@@ -3017,7 +3016,7 @@
 
   function chooseOption(choiceIndex) {
     if (!state.factionId || !state.scenario) {
-      throw new Error("對局尚未開始，請先選擇主公。");
+      throw new Error("牌局未開始，揀定主公先。");
     }
     if (state.ending) {
       throw new Error("本局已經結束。");

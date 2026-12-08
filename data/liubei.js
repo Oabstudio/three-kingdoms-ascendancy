@@ -208,7 +208,7 @@
       requireFlags: ["army_crisis_pending"],
       character: "劉備",
       title: "軍餉告急",
-      dialogue: "兵已經多到八萬。船未開，營裡先為糧餉嘈。再養落去，未見曹軍，自己人先散。你可以裁兵就糧、開倉硬養，或者開口求糧。開倉若糧不夠，會即時散。",
+      dialogue: "啲兵已經多到八萬，船都未開，營入面已經為軍糧嘈先。再養落去，未見曹操軍隊，自己人已經散先。你可以裁減啲兵就返啲糧、開倉硬養，或者開口求糧；開倉如果唔夠糧，會即刻散晒。",
       choices: [
         opt("裁兵就糧", { food: 6, people: -2, prestige: -1 }, null, {
           setArmy: 50000,
@@ -233,7 +233,7 @@
       special: "recruit",
       character: "周倉",
       title: "黑臉大漢擋路",
-      dialogue: "出城未遠，一個黑臉大漢攔路，話想跟你。人若已喺營或者回唔到，就改叫佢搬糧。",
+      dialogue: "行出城未遠，一個黑口黑面大漢攔住條路，話想跟你。如果人已經喺營入面或者返唔到嚟，就改叫佢搬糧。",
       choices: [
         opt("收留周倉", { army: 200 }, null, {
           recruit: "周倉",
@@ -252,7 +252,7 @@
       special: "attack",
       character: "張飛",
       title: "路口撞見山賊",
-      dialogue: "三幾個山賊搶糧。張飛已經拔刀。呢場係順手，打完先返正路。",
+      dialogue: "得三幾個山賊搶糧，張飛已經拔咗刀。呢場係順手打埋，打完先返去正路。",
       choices: [
         opt("順手打散佢哋", { army: -100, food: 2 }, null),
         opt("嚇走就算，唔追", { food: 1 }, null)
@@ -266,7 +266,7 @@
       special: "fork",
       character: "劉備",
       title: "市集有人講你",
-      dialogue: "市集有人話你請唔到臥龍。你可以出面講清楚，或者由得佢哋講。",
+      dialogue: "市集有人話你請唔到臥龍，你可以出面講清楚，或者由得佢哋講。",
       choices: [
         opt("出面講清楚你嘅路", { people: 1 }, null),
         opt("由得佢哋講，你去忙", { food: 1 }, null),
@@ -286,7 +286,7 @@
       special: "attack",
       character: "趙雲",
       title: "草廬外有探子",
-      dialogue: "趙雲喺路上看見一個曹軍探子。你可以捉人問話，或者放走當冇事。",
+      dialogue: "趙雲喺路上見到一個曹軍探子，你可以捉佢返嚟問話，或者放走當冇事發生。",
       choices: [
         opt("捉低問兩句", { army: 100 }, null),
         opt("放走，唔好打草驚蛇", { people: 1 }, null)
@@ -300,7 +300,7 @@
       special: "attack",
       character: "張飛",
       title: "坡下撞見探馬",
-      dialogue: "博望坡腳有兩匹探馬。張飛想斬，趙雲話留活口。打完先返正路。",
+      dialogue: "博望坡山腳有兩匹探馬，張飛想斬咗佢哋，趙雲話留活口，打完先返去正路。",
       choices: [
         opt("斬探馬立威", { army: -100 }, null),
         opt("留活口，問清人數", { food: 1, prestige: 1 }, null)
@@ -314,7 +314,7 @@
       special: "fork",
       character: "關羽",
       title: "伏兵要唔要飲酒",
-      dialogue: "有人想喺埋伏前飲一杯壯膽。關羽話飲完會慢半步。",
+      dialogue: "有人想喺擺埋伏之前飲一杯壯膽，關羽話飲完會慢半步。",
       choices: [
         opt("准飲一杯，就當壯膽", { people: 1, food: -1 }, null),
         opt("唔准飲，刀先要穩", { prestige: 1 }, null)
@@ -328,7 +328,7 @@
       special: "fork",
       character: "劉備",
       title: "燒城前嘅米",
-      dialogue: "城要動之前，倉裡仲有米。你可以帶走，或者倒落河，唔好留畀追兵。",
+      dialogue: "準備郁身之前，糧倉入面仲有米，你可以帶走，或者倒落河，唔好留畀追兵。",
       choices: [
         opt("帶走，路上要食", { food: 3, army: -100 }, null),
         opt("倒落河，追兵冇得食", { food: -1, prestige: 1 }, null)
@@ -342,7 +342,7 @@
       special: "attack",
       character: "張飛",
       title: "巷口先打一場",
-      dialogue: "未出城，巷口已經有一小隊曹兵。張飛話順手打散，再返正路。",
+      dialogue: "未出到城，巷口已經有一小隊曹兵，張飛話順手打散佢哋，再返去正路。",
       choices: [
         opt("打散再走", { army: -200 }, null),
         opt("繞巷，唔好喺度糾纏", { people: 1 }, null)
@@ -356,7 +356,7 @@
       special: "fork",
       character: "劉備",
       title: "路中有架車",
-      dialogue: "亂軍入面有架車擋住路。你可以棄車保人，或者叫人推開再走。",
+      dialogue: "亂軍入面有架車擋住條路，你可以棄車保命，或者叫人推開先走。",
       choices: [
         opt("棄車，人先要過", { people: 1, food: -1 }, null),
         opt("推開架車再走", { army: -100, prestige: 1 }, null)
@@ -384,7 +384,7 @@
       special: "recruit",
       character: "阿海",
       title: "江夏漁家靠岸",
-      dialogue: "一個漁家少年靠岸，話識夜航。人若已喺營或者回唔到，就改問水路。",
+      dialogue: "一個漁家少年划埋岸，話識得夜航。如果人已經喺營入面或者返唔到嚟，就改問水路。",
       choices: [
         opt("收留阿海", { army: 100, food: 1 }, null, {
           recruit: "阿海",
@@ -403,7 +403,7 @@
       special: "fork",
       character: "劉備",
       title: "江夏落大雨",
-      dialogue: "城外落大雨。你可以叫人修棚，或者趁雨派人去看曹操船。",
+      dialogue: "城出面落大雨，你可以叫人搭定棚，或者趁落雨派人去望吓曹操啲船。",
       choices: [
         opt("先修棚，等人瞓得落", { people: 1, food: -1 }, null),
         opt("趁雨去看對岸", { army: -100, prestige: 1 }, null)
@@ -417,7 +417,7 @@
       special: "attack",
       character: "趙雲",
       title: "柴桑門外小衝突",
-      dialogue: "門外有江東兵同你嘅人爭執。趙雲問你要唔要出面壓住。",
+      dialogue: "門出面有江東兵同你啲人嘈交，趙雲問你要唔要出面壓住佢哋。",
       choices: [
         opt("喺出面頂住先，千祈唔好同佢哋開大仗。", { army: -100 }, null),
         opt("叫自己人先退後", { people: 1 }, null)
@@ -431,7 +431,7 @@
       special: "attack",
       character: "周瑜",
       title: "哨船撞見北船",
-      dialogue: "一隻哨船撞見曹操探船。周瑜話可以打沉，亦可以跟住睇佢去邊。",
+      dialogue: "一隻哨船撞見曹操探路船，周瑜話可以打沉佢，亦可以跟住睇吓佢去邊。",
       choices: [
         opt("打沉探船", { army: -100 }, null),
         opt("跟住睇，唔好先動手", { food: 1 }, null)
@@ -445,7 +445,7 @@
       special: "fork",
       character: "劉備",
       title: "開船前祭旗",
-      dialogue: "有人話要祭旗。周瑜覺得多餘，你班老兵就想拜一拜。",
+      dialogue: "有人話要拜祭軍旗，周瑜覺得多餘，你班老兵就想拜一拜。",
       choices: [
         opt("祭旗，等老兵安心", { people: 1, food: -1 }, null),
         opt("唔祭，直接點兵", { prestige: 1 }, null)
@@ -459,7 +459,7 @@
       special: "fork",
       character: "周瑜",
       title: "營裡有人賭風向",
-      dialogue: "有人開賭東南風幾時到。你可以禁賭，或者由得佢哋講。",
+      dialogue: "有人開賭估東南風幾時吹到，你可以禁賭，或者由得佢哋講。",
       choices: [
         opt("禁賭，軍令先要清", { army: 100 }, null),
         opt("由得佢哋講，你去看船", { food: -1, people: 1 }, null)
@@ -473,7 +473,7 @@
       special: "attack",
       character: "黃蓋",
       title: "對岸試射一輪",
-      dialogue: "黃蓋想對住連環船試射一輪，看看鐵索響唔響。射完先返正路。",
+      dialogue: "黃蓋想對住連環船試射一輪，睇吓條鐵鏈撞唔撞得響，射完先返去正路。",
       choices: [
         opt("准佢試射", { army: -100, food: -1 }, null),
         opt("唔准，留箭畀正戰", { food: 1 }, null)
@@ -487,7 +487,7 @@
       special: "fork",
       character: "劉備",
       title: "開打前最後一句",
-      dialogue: "船要撞上去之前，你仲可以同身邊人講最後一句。講完就返正路。",
+      dialogue: "啲船撞上去之前，你仲可以同身邊人講最後一句，講完就返去正路。",
       choices: [
         opt("叫大家保命，打完再聚", { people: 1 }, null),
         opt("叫大家唔好退，退就散", { prestige: 1, food: -1 }, null)
@@ -584,9 +584,9 @@
       "張飛": { name: "張飛", role: "武將", portrait: "assets/portraits/張飛.webp", birthplace: "涿郡", background: "賣酒屠戶出身，把聲音大過鼓。衝陣永遠排第一。", personality: "直腸直肚。對兄弟真心，一發起上嚟連你都要拉住。" },
       "趙雲": { name: "趙雲", role: "武將", portrait: "assets/portraits/趙雲.webp", birthplace: "常山真定", background: "本來喺公孫瓚手下，後來睇中你先跟過嚟。衝陣係為護人。", personality: "穩陣、乾淨。唔肯用百姓擋刀。" },
       "諸葛亮": { name: "諸葛亮", role: "軍師", portrait: "assets/portraits/諸葛亮.webp", birthplace: "琅琊陽都", background: "避亂去荊州種田，人叫佢臥龍。未出山已經有人話佢睇得透三分。", personality: "腦轉得快，說話直接。你夠誠意先肯落場。" },
-      "徐庶": { name: "徐庶", role: "軍師", portrait: "assets/portraits/徐庶.webp", birthplace: "潁川", background: "後生時喺江湖打滾，後來先讀書。人稱單福，識兵亦識做人。", personality: "講義氣。一講到阿媽同舊交情就軟，軍令就唔會亂。" },
-      "司馬徽": { name: "司馬徽", role: "軍師", portrait: "assets/portraits/司馬徽.webp", birthplace: "潁川陽翟", background: "人稱水鏡，隱喺荊州識人。臥龍、鳳雛都係佢講出口。", personality: "說話留半句。你問一句，佢先肯再講多半句。" },
-      "龐統": { name: "龐統", role: "軍師", portrait: "assets/portraits/龐統.webp", birthplace: "襄陽", background: "水鏡話佢係鳳雛。樣貌普通，所以好多人第一眼睇走寶。", personality: "計謀狠、性子直。最憎人只睇樣。" },
+      "徐庶": { name: "徐庶", role: "軍師", portrait: "assets/portraits/徐庶.webp", birthplace: "潁川", background: "後生時喺江湖打滾，後來先讀書。人稱單福，識兵亦識做人。", personality: "講義氣。一講到阿媽同舊交情就心軟，佢做軍師，軍令就唔會亂。" },
+      "司馬徽": { name: "司馬徽", role: "軍師", portrait: "assets/portraits/司馬徽.webp", birthplace: "潁川陽翟", background: "人稱水鏡先生，隱喺荊州識人。臥龍、鳳雛都係佢講出口。", personality: "說話留半句。你問一句，佢先肯再講多半句。" },
+      "龐統": { name: "龐統", role: "軍師", portrait: "assets/portraits/龐統.webp", birthplace: "襄陽", background: "水鏡先生話佢係鳳雛。樣貌普通，所以好多人第一眼睇走寶。", personality: "計謀狠、性子直。最憎人只睇樣。" },
       "法正": { name: "法正", role: "軍師", portrait: "assets/portraits/法正.webp", birthplace: "扶風郿縣", background: "益州來嘅謀士，對城門同人情都熟，想搵個肯信佢嘅主。", personality: "有仇必報，計策偏陰。你信佢，佢就幫你開路。" },
       "張遼": { name: "張遼", role: "武將", portrait: "assets/portraits/張遼.webp", birthplace: "雁門馬邑", background: "曹操手下大將，打過好多場硬仗。敵人聽到個名都會停一停。", personality: "戰場清醒。唔食空話，但食誠意同勝算。" },
       "荀攸": { name: "荀攸", role: "軍師", birthplace: "潁川", background: "曹操身邊嘅軍師，好多仗未打已經喺佢盤度算完。", personality: "笑面，算數算到你底褲都乾。" },
@@ -673,7 +673,7 @@
         year: 208,
         character: "劉琦",
         title: "百姓舊願",
-        dialogue: "劉琦望住跟你入城嘅街坊：「使君把人帶到江夏。當日應承過唔丟低佢哋。倉可以開一截，或者留一隊守住。你而家點落實。」",
+        dialogue: "劉琦望住跟你入城班街坊：「使君將啲人帶到嚟江夏，當日應承過唔會丟低佢哋。個倉可以開一截，或者留一隊人守住，你依家點樣落實？」",
         choices: [
           opt("開倉，先安頓跟到嘅人", { food: -2 }, null, {
             flags: ["led_debt_done"],
@@ -697,7 +697,7 @@
         year: 208,
         character: "父老",
         title: "百姓舊願",
-        dialogue: "城門口幾個跟到嚟嘅父老攔住：「使君，我哋跟你由新野走到呢度。倉開唔開，人留唔留，你當日有過一句。而家要有個實。」",
+        dialogue: "城門口幾個跟到嚟嘅父老攔住：「使君，我哋跟你由新野行到嚟呢度，個倉開唔開、啲人留唔留，你當日講過一句話，依家要有個實質交代。」",
         choices: [
           opt("開倉，先安頓跟到嘅人", { food: -2 }, null, {
             flags: ["led_debt_done"],
@@ -721,7 +721,7 @@
         year: 208,
         character: "周瑜",
         title: "聯盟舊願",
-        dialogue: "周瑜收起糧單，望你一眼：「廳上聯盟定咗。荊州若打下來，點分，你讓唔讓一步。而家要有一句。」",
+        dialogue: "周瑜收埋張糧單，望你一眼：「大廳上面結盟已經定咗，荊州如果打得落嚟，點樣分，你讓唔讓一步？依家要有一句話。」",
         choices: [
           opt("照舊約，讓一步", { food: -2 }, null, {
             flags: ["alliance_debt_done"],
@@ -741,7 +741,7 @@
         year: 208,
         character: "魯肅",
         title: "聯盟舊願",
-        dialogue: "魯肅喺船頭攔住：「當日廳上稱過聯盟。荊州打完點分，開船之前要有一句。」",
+        dialogue: "魯肅喺船頭攔住：「當日大廳上面講過結盟，荊州打完點樣分，開船之前要有一句話。」",
         choices: [
           opt("照舊約，讓一步", { food: -2 }, null, {
             flags: ["alliance_debt_done"],
@@ -761,7 +761,7 @@
         year: 208,
         character: "諸葛亮",
         title: "歸帳",
-        dialogue: "諸葛亮入帳，把扇一收：「江夏倉我理過一輪。該帶走嘅米，我帶返帳。」",
+        dialogue: "諸葛亮行入營帳，收埋把扇：「江夏個糧倉我執理過一轉，應該帶走啲米，我帶返入營帳。」",
         beatResolve: { effect: { food: 2 }, rejoin: "諸葛亮", flags: ["zhuge_returned"] },
         choices: []
       },
@@ -773,7 +773,7 @@
         year: 208,
         character: "諸葛亮",
         title: "歸帳",
-        dialogue: "諸葛亮入帳：「新野我守過。城頭嘅旗還在。該帶走嘅米，我帶返帳。」",
+        dialogue: "諸葛亮行入營帳：「新野我守過，城頭支旗仲喺度，應該帶走啲米，我帶返入營帳。」",
         beatResolve: { effect: { food: 2 }, rejoin: "諸葛亮", flags: ["zhuge_returned"] },
         choices: []
       }

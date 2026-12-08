@@ -13,12 +13,12 @@
         needsAdvisor: true,
         character: "張飛",
         title: "夏侯惇殺到",
-        dialogue: "夏侯惇帶兵摸到博望坡。帳裡邊個出計，坡上就點打。你亦可以守住坡口，或者開仗前再拉人。",
+        dialogue: "夏侯惇帶兵殺到埋博望坡。營帳入面邊個出計，個坡就點樣打。你亦可以守住個坡口，或者開打前再搵人幫拖。",
         voice: [
           {
             has: ["諸葛亮"],
             character: "諸葛亮",
-            dialogue: "夏侯惇殺到博望坡。孔明話坡窄，可以伏。火燒博望係佢嘅計。你亦可以守住坡口，或者開仗前再拉人。"
+            dialogue: "夏侯惇殺到博望坡。孔明話條坡路窄，可以設埋伏。火燒博望就係佢條計。你亦可以守住個坡口，或者開打前再搵人幫拖。"
           },
           {
             has: ["龐統"],
@@ -30,39 +30,39 @@
             has: ["徐庶"],
             lacks: ["諸葛亮"],
             character: "徐庶",
-            dialogue: "夏侯惇殺到博望坡。徐庶話新野糧少。夏侯惇嘅糧車先係目標。"
+            dialogue: "夏侯惇殺到博望坡。徐庶話新野唔夠糧，夏侯惇批糧車先係目標。"
           },
           {
             has: ["法正"],
             lacks: ["諸葛亮"],
             character: "法正",
-            dialogue: "夏侯惇殺到博望坡。法正話佢識一條小路，可以摸到背後。"
+            dialogue: "夏侯惇殺到博望坡。法正話佢識得一條暗路，可以繞去敵軍背後。"
           },
           {
             has: ["司馬徽"],
             lacks: ["諸葛亮"],
             character: "司馬徽",
-            dialogue: "夏侯惇殺到博望坡。水鏡先生唔落場。佢留一句：坡窄，火會燒返自己。收起火把。"
+            dialogue: "夏侯惇殺到博望坡。水鏡先生唔落場，淨係留低一句：個坡太窄，放火會燒返自己人，收起啲火把。"
           }
         ],
         entryCheck: {
           hasFlags: ["wild_path"],
           pass: {
             character: "劉備",
-            title: "坡上唔跟兵書",
-            dialogue: "夏侯惇殺到博望坡。你可以推石頭，或者照張飛嘅說話衝落去殺敵。",
+            title: "唔跟兵書硬打",
+            dialogue: "夏侯惇殺到博望坡。你可以叫人推石頭落去，或者照張飛講嘅咁衝落去劈友。",
             voice: [
               {
                 has: ["李鐵"],
                 lacks: ["胡三"],
                 character: "李鐵",
-                dialogue: "夏侯惇殺到博望坡。李鐵話可以埋土炮同火雷。你亦可以照張飛咁衝。"
+                dialogue: "夏侯惇殺到博望坡。李鐵話可以埋土炮同火雷炸佢哋，你亦可以照張飛咁直接衝落去。"
               },
               {
                 has: ["胡三"],
                 lacks: ["李鐵"],
                 character: "胡三",
-                dialogue: "夏侯惇殺到博望坡。胡三話裝醉引佢入坡。你亦可以照張飛咁衝。"
+                dialogue: "夏侯惇殺到博望坡。胡三話可以扮醉引佢入坡，你亦可以照張飛咁直接衝落去。"
               }
             ],
             /* 換計例外：人唔在場就換另一條唔靠佢出手嘅計，可以無 lock。唔好用嚟換成「你自己頂」。 */
@@ -87,7 +87,7 @@
             ]
           }
         },
-        planDialogue: "坡上有幾個人都想出計。你揀一個聽，唔好叫遊戲幫你揀。",
+        planDialogue: "坡上有幾個人都想出計。你揀一個嚟聽，唔好叫系統幫你揀。",
         planTitle: "你揀邊個嘅計",
         planMore: opt("再聽另一個軍師", { prestige: 1 }, "p3_more"),
         planTail: opt("開仗前再拉一個人入帳", { prestige: 1 }, "p3_recruit", { flags: ["seek_more"], skipIfFlags: ["seek_more"] }),
@@ -99,8 +99,8 @@
           {
             need: "諸葛亮",
             character: "諸葛亮",
-            title: "火要沿坡走",
-            dialogue: "夏侯惇殺到博望坡。諸葛亮把扇一合：「坡頂放火，風會幫你。火燒博望。」",
+            title: "火勢順住個坡燒",
+            dialogue: "夏侯惇殺到博望坡。諸葛亮收埋把扇：「喺坡頂放火，風勢會幫我哋。火燒博望。」",
             choice: opt("設伏燒坡", { army: -700, prestige: 2 }, "p3_ambush", {
               flags: ["ambush_bowang"],
               holdStep: 7,
@@ -112,29 +112,29 @@
           {
             need: "龐統",
             character: "龐統",
-            title: "險路分兵",
-            dialogue: "夏侯惇殺到博望坡。龐統話坡頂一放火，會燒到自己人。佢要分兵走險路。",
+            title: "分兵行險路",
+            dialogue: "夏侯惇殺到博望坡。龐統話坡頂一放火，實會燒親自己人。佢主張分兵行險路。",
             choice: opt("龐統分兵走險路", { army: -400, prestige: 2 }, "p3_pangtong", { flags: ["pangtong_risk"] })
           },
           {
             need: "徐庶",
             character: "徐庶",
-            title: "奪糧唔放火",
-            dialogue: "夏侯惇殺到博望坡。徐庶話火會燒到坡下村。佢要夜奪糧車，唔燒坡。",
+            title: "搶糧唔放火",
+            dialogue: "夏侯惇殺到博望坡。徐庶話放火會波及坡下面條村。佢話要夜晚去搶糧車，唔好燒坡。",
             choice: opt("徐庶夜奪糧車", { army: -300, food: 2, prestige: 1 }, "p3_xushu", { flags: ["xushu_grain"] })
           },
           {
             need: "法正",
             character: "法正",
-            title: "小路夾後",
-            dialogue: "夏侯惇殺到博望坡。法正話佢識一條小路，可以摸到背後。",
+            title: "暗路包抄",
+            dialogue: "夏侯惇殺到博望坡。法正話佢識得一條暗路，可以繞去敵軍背後。",
             choice: opt("法正抄小路夾後", { army: -500, prestige: 2 }, "p3_fazheng", { flags: ["fazheng_path"] })
           },
           {
             need: "司馬徽",
             character: "司馬徽",
-            title: "收起火把",
-            dialogue: "夏侯惇殺到博望坡。水鏡先生唔落場。佢留一句：坡窄，火會燒返自己。收起火把。",
+            title: "收起啲火把",
+            dialogue: "夏侯惇殺到博望坡。水鏡先生唔落場，淨係留低一句：個坡太窄，放火會燒返自己人，收起啲火把。",
             choice: opt("水鏡叫你收起火把", { people: 1, food: -1, prestige: 1 }, "p3_sima", { flags: ["sima_quiet"] })
           }
         ],
@@ -157,17 +157,17 @@
         special: "attack",
         character: "張飛",
         title: "火燒博望",
-        dialogue: "火沿坡走。夏侯惇嘅前隊亂咗。張飛問你追唔追。追就殺多一陣，收兵就留力畀新野。",
+        dialogue: "火勢順住個坡燒落去，夏侯惇嘅前鋒亂晒大龍。張飛問你追唔追。追就殺多一輪，收兵就留返啖氣守新野。",
         voice: [
           {
             has: ["諸葛亮"],
-            dialogue: "孔明把扇一收，火就沿坡走。夏侯惇嘅前隊亂咗。張飛問你追唔追。追就殺多一陣，收兵就留力畀新野。"
+            dialogue: "孔明收埋把扇，火勢就順住個坡燒落去，夏侯惇嘅前鋒亂晒大龍。張飛問你追唔追。追就殺多一輪，收兵就留返啖氣守新野。"
           }
         ],
         whenGone: {
           "張飛": {
             character: "劉備",
-            dialogue: "火沿坡走。夏侯惇前隊亂咗。張飛已經倒咗，追唔追你自己決。"
+            dialogue: "火勢順住個坡燒落去，夏侯惇前鋒亂晒大龍。張飛已經戰死咗，追唔追你自己話事。"
           }
         },
         choices: [
@@ -193,11 +193,11 @@
         special: "attack",
         character: "關羽",
         title: "坡口死守",
-        dialogue: "關羽守住坡口，曹軍撞咗三次都未入。你可以夜襲佢營，或者等到佢自己亂。",
+        dialogue: "關羽死守住個坡口，曹軍衝咗三次都攻唔入。你可以夜晚去偷襲佢個營，或者等佢哋自己亂陣腳。",
         whenGone: {
           "關羽": {
             character: "劉備",
-            dialogue: "關羽已經倒咗。坡口換咗另一隊頂住，曹軍撞咗三次都未入。你可以夜襲，或者等到佢自己亂。"
+            dialogue: "關羽已經戰死咗。坡口換咗另一隊人頂住，曹軍衝咗三次都攻唔入。你可以夜晚去偷襲，或者等佢哋自己亂陣腳。"
           }
         },
         choices: [
@@ -215,7 +215,7 @@
         special: "attack",
         character: "李鐵",
         title: "土炮震坡",
-        dialogue: "土炮一響，坡石崩落。夏侯惇前隊亂咗。",
+        dialogue: "土炮一響，山坡啲大石冧晒落嚟，夏侯惇前鋒即刻亂晒大龍。",
         choices: [
           opt("趁亂追一截", { army: -400, prestige: 2, food: 1 }, "p3_after", {
             flags: ["chased_xiahou"],
@@ -233,7 +233,7 @@
         special: "attack",
         character: "劉備",
         title: "推石堵坡",
-        dialogue: "你叫人推落石頭，堵住坡口。",
+        dialogue: "你叫人推啲大石落去，塞死個坡口。",
         choices: [
           opt("推完就守住", { army: -200, people: 1, prestige: 1 }, "p3_after"),
           opt("再推一輪，然後收兵", { army: -300, food: 1 }, "p3_after", { flags: ["rock_twice"] })
@@ -246,7 +246,7 @@
         special: "attack",
         character: "胡三",
         title: "醉步引敵",
-        dialogue: "胡三掛住酒葫蘆走出坡口，腳步浮。夏侯惇以為你軍心散。",
+        dialogue: "胡三掛住個酒葫蘆行出坡口，行到腳步浮浮。夏侯惇以為你軍心散晒。",
         choices: [
           opt("等佢入坡，兩邊合圍", { army: -400, prestige: 2 }, "p3_after", { flags: ["drunk_pocket"] }),
           opt("叫胡三快退，唔好玩盡", { army: 100, people: 1 }, "p3_after")
@@ -259,7 +259,7 @@
         special: "attack",
         character: "劉備",
         title: "乾柴堵路",
-        dialogue: "你叫人喺路口堆乾柴，只堵路，唔點火。夏侯惇嘅馬要慢下來。",
+        dialogue: "你叫人喺路口堆滿乾柴，淨係塞住條路，唔點火。夏侯惇啲戰馬焗住要減慢。",
         choices: [
           opt("堵完就守", { army: -200, people: 1 }, "p3_after"),
           opt("收柴回城", { food: 1, army: 100 }, "p3_after")
@@ -275,10 +275,10 @@
         whenGone: {
           "張飛": {
             character: "劉備",
-            dialogue: "張飛已經戰死。你自己帶人衝落坡。冇人放火，同夏侯惇硬碰。"
+            dialogue: "張飛已經戰死咗。你自己帶人衝落坡，冇人放火，直接同夏侯惇硬碰硬。"
           }
         },
-        dialogue: "張飛唔等計。佢帶人衝落坡。冇人放火，夏侯惇同你硬碰。",
+        dialogue: "張飛唔等出計，直接帶人衝落坡。冇人放火，夏侯惇就同你硬碰硬。",
         choices: [
           opt("跟住衝", { army: -500, prestige: 1 }, "p3_after", {
             flags: ["charged_with_fei"],
@@ -296,7 +296,7 @@
         special: "attack",
         character: "龐統",
         title: "險路分兵",
-        dialogue: "龐統唔肯放火。佢話夏侯惇性急，你露一隊做餌，另一隊抄坡後。",
+        dialogue: "龐統唔肯放火。佢話夏侯惇份人急躁，你派一隊人露面做餌，另一隊繞去山坡後面夾擊。",
         choices: [
           opt("露一隊引佢，另一隊抄後", { army: -400, prestige: 2 }, "p3_after", {
             flags: ["decoy_rear"],
@@ -314,7 +314,7 @@
         special: "attack",
         character: "徐庶",
         title: "奪糧唔放火",
-        dialogue: "徐庶指住坡下嘅糧車。佢話新野最缺米。你搶糧，唔搶場面。",
+        dialogue: "徐庶指住坡下面批糧車。佢話新野最缺米，我哋要搶糧，唔係搶風頭。",
         choices: [
           opt("夜奪糧車", { army: -300, food: 5, prestige: 2 }, "p3_after", { flags: ["took_grain_cart"] }),
           opt("只截前隊，糧車留低", { army: -200, prestige: 1 }, "p3_after")
@@ -327,7 +327,7 @@
         special: "attack",
         character: "法正",
         title: "小路夾後",
-        dialogue: "法正帶你行一條唔見得光嘅小路。出到夏侯惇背後，先出手。",
+        dialogue: "法正帶你行條見唔得光嘅暗路，繞到出夏侯惇背後先至郁手。",
         choices: [
           opt("背後一擊就走", { army: -400, prestige: 2, food: 1 }, "p3_after", { flags: ["rear_strike"] }),
           opt("小路只探，唔交戰", { army: 100, prestige: 1 }, "p3_after")
@@ -340,7 +340,7 @@
         special: "fork",
         character: "司馬徽",
         title: "收起火把",
-        dialogue: "水鏡先生拂袖。坡窄，火會燒返自己人。你收起所有火把，叫關羽守口，用鼓聲嚇散前隊。",
+        dialogue: "水鏡先生拂一拂袖，話個坡太窄，放火會燒返自己人。你收起晒所有火把，叫關羽守住坡口，用鼓聲嚇散佢哋前鋒。",
         choices: [
           opt("擂鼓，亂佢前隊", { army: -200, prestige: 2 }, "p3_after", { flags: ["drum_line"] }),
           opt("熄火把，等到天光", { people: 2, food: -2, army: 100 }, "p3_after")
@@ -353,7 +353,7 @@
         special: "recruit",
         character: "劉備",
         title: "開仗前補人",
-        dialogue: "博望未開打，帳外仲有人肯見你。人若已喺營，可以叫佢點一次兵。",
+        dialogue: "博望坡仲未開打，營帳出面仲有人肯見你。如果人已經喺營入面，可以叫佢點一次兵先。",
         introduce: ["龐統", "徐庶", "法正"],
         choices: [
           opt("請龐統入帳", { prestige: 2 }, "p3_bowang", {
@@ -382,21 +382,21 @@
         year: 208,
         character: "劉備",
         title: "博望之後",
-        dialogue: "博望坡打完一場。曹操唔會停。補兵、安撫坡下、把糧搬入城，三樣任一，都算整軍。下一場要點行，先有本錢。",
+        dialogue: "博望坡打完一場，曹操唔會停手。補兵、安撫坡下面、搬啲糧返入城，三樣揀一樣都算整軍。下一場要點行，先有本錢。",
         voice: [
           {
             has: ["諸葛亮"],
-            dialogue: "博望坡打完一場。孔明話曹操唔會停。補兵、安撫、搬糧，三樣揀一樣，整軍呢一格就齊。下一場要點行，先有本錢。"
+            dialogue: "博望坡打完一場，孔明話曹操唔會停手。補兵、安撫、搬糧，三樣揀一樣，整軍呢一格就搞掂。下一場要點行，先有本錢。"
           }
         ],
         grief: {
           mourning: {
-            title: "營裡少咗個人",
-            dialogue: "博望坡打完，席上有個位空咗。你食唔落飯。補兵、安民、搬糧都仲要做，但把聲已經低咗。"
+            title: "營帳入面少咗個人",
+            dialogue: "博望坡打完，席上有個位吉咗。你食唔落飯。補兵、安民、搬糧都仲要做，但把聲已經低咗好多。"
           },
           broken: {
-            title: "你想衝返去",
-            dialogue: "兩個兄弟都冇喺席。你握刀握到白。有人拉你，話新野仲要人。你可以咬實牙關，或者由得怒火帶住你。"
+            title: "你想衝返去搵佢",
+            dialogue: "兩個兄弟都唔喺度。你揸實把刀揸到手指節發白。有人拉住你，話新野仲要人。你可以咬實牙關忍住，或者畀怒火沖昏頭腦衝出去。"
           }
         },
         choices: [
@@ -426,10 +426,10 @@
         year: 208,
         character: "劉備",
         title: "另一個計",
-        dialogue: "頭兩個講完。仲有人想出計，你再揀。",
+        dialogue: "前面兩個講完喇，仲有人想出計，你再揀過。",
         planSource: "p3_bowang",
         planOffset: 2,
-        planDialogue: "仲有人想出計。你揀一個，然後先開打。",
+        planDialogue: "仲有人想出計。你揀一個嚟聽，跟住先開打。",
         planTitle: "另一個計",
         planMore: opt("再聽下一個", { prestige: 1 }, "p3_more2"),
         planExtras: [
@@ -446,7 +446,7 @@
         year: 208,
         character: "劉備",
         title: "最後一個計",
-        dialogue: "最後嗰個仲未講。聽完先開打。",
+        dialogue: "最後嗰個仲未出聲，聽埋佢講先開打。",
         planSource: "p3_bowang",
         planOffset: 4,
         planExtras: [
@@ -457,9 +457,9 @@
           opt("照張飛咁衝出去", { army: -800, prestige: 1 }, "p3_charge", { flags: ["brothers_charge"] })
         ]
       },
-wake("die_bowang_fei", 3, 208, "張飛追擊戰死", "張飛追出博望坡之後冇再返來。關羽聽到，刀都拔出一半。", "p3_after", "兄弟暴怒，反撲一陣"),
-wake("die_bowang_guan", 3, 208, "關羽夜襲戰死", "關羽夜襲後隊，人留喺坡外。張飛喺營門吼到沙啞。", "p3_after", "兄弟暴怒，反撲一陣"),
-wake("die_lei_bowang", 3, 208, "李鐵埋炮戰死", "土炮一響，李鐵自己被火雷掀低。火藥味仲留喺坡上。", "p3_after", "少咗匠人，逼住改打法"),
-wake("die_hu_bowang", 3, 208, "胡三醉誘戰死", "胡三裝醉引敵，酒葫蘆碎咗，人亦冇再返營。", "p3_after", "少咗奇人，逼住改打法")
+wake("die_bowang_fei", 3, 208, "張飛追擊戰死", "張飛衝出博望坡之後就冇再返嚟，關羽聽到消息，連把刀都拔咗一半出嚟。", "p3_after", "兄弟暴怒，反撲一陣"),
+wake("die_bowang_guan", 3, 208, "關羽夜襲戰死", "關羽夜晚偷襲後軍，人留咗喺山坡出面，張飛喺營門嗌到聲沙。", "p3_after", "兄弟暴怒，反撲一陣"),
+wake("die_lei_bowang", 3, 208, "李鐵埋炮戰死", "土炮一響，李鐵自己畀火雷炸到飛起，火藥味仲留喺山坡上面。", "p3_after", "少咗匠人，逼住改打法"),
+wake("die_hu_bowang", 3, 208, "胡三醉誘戰死", "胡三扮醉引敵人，個酒葫蘆碎埋，人亦冇再返營。", "p3_after", "少咗奇人，逼住改打法")
   ]);
 })();
