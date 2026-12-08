@@ -92,9 +92,9 @@
     "諸葛亮": ["webp"],
     "趙雲": ["webp"],
     "關羽": ["webp"],
-    "劉琦": ["webp"],
-    "周瑜": ["webp"],
-    "魯肅": ["webp"],
+    "劉琦": ["webp", "jpg"],
+    "周瑜": ["webp", "jpg"],
+    "魯肅": ["webp", "jpg"],
     "孫權": ["webp", "jpg"],
     "曹操": ["webp", "jpg"]
   };
@@ -681,6 +681,12 @@
     });
   }
 
+  function thumbExts(name) {
+    var listed = name && NOTICE_THUMBS[name];
+    if (listed && listed.length) return listed;
+    return ["webp"];
+  }
+
   function portraitNode(info, unlocked) {
     var frame = document.createElement("div");
     var art = portraitArt(info);
@@ -688,13 +694,28 @@
     frame.className = "portrait" + (unlocked ? "" : " is-empty") + (showPhoto ? " has-photo" : "");
     if (showPhoto) {
       var img = document.createElement("img");
-      img.src = info.portrait ? encodeURI("assets/portraits/thumbs/" + info.name + ".webp") : art.thumb;
       img.alt = info.name || "";
-      img.addEventListener("error", function () {
-        if (img.dataset.fallback === "jpg") return;
-        img.dataset.fallback = "jpg";
-        img.src = info.portrait ? encodeURI("assets/portraits/thumbs/" + info.name + ".jpg") : art.thumbJpg;
-      });
+      if (info.portrait) {
+        /* 只跟 NOTICE_THUMBS 列明嘅副檔名，冇 jpg 就唔好再問一次。 */
+        var exts = thumbExts(info.name);
+        var step = 0;
+        img.onerror = function () {
+          step += 1;
+          if (step >= exts.length) {
+            img.onerror = null;
+            return;
+          }
+          img.src = encodeURI("assets/portraits/thumbs/" + info.name + "." + exts[step]);
+        };
+        img.src = encodeURI("assets/portraits/thumbs/" + info.name + "." + exts[0]);
+      } else {
+        img.src = art.thumb;
+        img.addEventListener("error", function () {
+          if (img.dataset.fallback === "jpg") return;
+          img.dataset.fallback = "jpg";
+          img.src = art.thumbJpg;
+        });
+      }
       frame.appendChild(img);
       return frame;
     }
@@ -1457,7 +1478,7 @@
     "sw_lose_watch", "sw_lose_aid", "sw_lose_after", "av_retreat"
   ], "jiangxia");
   paintScenes([
-    "ins7_tea", "ins7_gate",
+    "p7_tea", "ins7_gate",
     "p7_city_name", "p7_city_hall", "p7_chai", "p7_debate", "p7_quan", "p7_yu", "p7_hall",
     "av_void", "av_beg", "av_beg_terms", "av_follow", "av_solo_gate",
     "p8_grain_ship", "p8_two_cities", "p8_prep", "p8_split",

@@ -69,8 +69,8 @@
         },
         dialogue: "柴桑廳裡一班謀士輪住問你。你可以逐個駁，或者只講一件事：曹操過江，江東都冇命。",
         choices: [
-          opt("逐個駁回去", { prestige: 2, people: 1 }, "p7_hall", { flags: ["won_debate"] }),
-          opt("只講曹操威脅", { prestige: 1, food: 1 }, "p7_hall")
+          opt("逐個駁回去", { prestige: 2, people: 1 }, "p7_tea", { flags: ["won_debate"] }),
+          opt("只講曹操威脅", { prestige: 1, food: 1 }, "p7_tea")
         ]
       },
 {
@@ -83,8 +83,8 @@
         title: "孫權帳中",
         dialogue: "孫權聽完曹操有幾多兵馬，個樣仲十五十六緊。你可以揀激將法挑佢機，或者同佢講清楚，兩家拍住上先有命。",
         choices: [
-          opt("激將：你守得住江東咩", { prestige: 2 }, "p7_hall", { flags: ["provoked_quan"], hardLine: "people" }),
-          opt("講交情同勝算", { people: 1, prestige: 1, food: 1 }, "p7_hall")
+          opt("激將：你守得住江東咩", { prestige: 2 }, "p7_tea", { flags: ["provoked_quan"], hardLine: "people" }),
+          opt("講交情同勝算", { people: 1, prestige: 1, food: 1 }, "p7_tea")
         ]
       },
 {
@@ -96,8 +96,21 @@
         introduce: ["周瑜"],
         dialogue: "周瑜睇住你笑。佢肯打，但帥印喺佢度。你可以示好，或者試探佢會唔會同你分功。",
         choices: [
-          opt("示好，話前鋒你帶", { army: 200, prestige: 1 }, "p7_hall", { flags: ["yu_friendly"] }),
-          opt("試探佢肯唔肯分功", { prestige: -1, people: 1 }, "p7_hall", { flags: ["tested_yu"] })
+          opt("示好，話前鋒你帶", { army: 200, prestige: 1 }, "p7_tea", { flags: ["yu_friendly"] }),
+          opt("試探佢肯唔肯分功", { prestige: -1, people: 1 }, "p7_tea", { flags: ["tested_yu"] })
+        ]
+      },
+{
+        id: "p7_tea",
+        stage: 7,
+        year: 208,
+        special: "fork",
+        character: "魯肅",
+        title: "舌戰前飲一杯",
+        dialogue: "入大廳之前，魯肅遞杯茶。你可以飲完再入，或者即刻入去。",
+        choices: [
+          opt("飲完再入，氣順啲", { people: 1 }, "p7_hall"),
+          opt("即刻入去，唔好等人", { people: 1 }, "p7_hall")
         ]
       },
 {

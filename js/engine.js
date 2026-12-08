@@ -2245,10 +2245,9 @@
     view.choices = choices;
   }
 
-  /* 華容派將：死人隱藏，唔變灰。三人齊就收起「自己去」。 */
+  /* 華容派將：死人隱藏，唔變灰。自己去一路留低，關張趙齊人亦在。 */
   function applyHuarongDispatch(view, event) {
     if (!event || event.id !== "p14_order") return;
-    var allThree = living("關羽") && living("張飛") && living("趙雲");
     var selfChoice = null;
     var rest = [];
     var i;
@@ -2258,7 +2257,7 @@
       if (!choice) continue;
       if (choice.hideWhenDead && choice.locked) continue;
       if (choice.text === "自己帶人去華容") {
-        if (!allThree) selfChoice = choice;
+        selfChoice = choice;
         continue;
       }
       rest.push(choice);

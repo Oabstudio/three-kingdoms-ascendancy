@@ -410,20 +410,6 @@
       ]
     },
     {
-      id: "ins7_tea",
-      stage: 7,
-      year: 208,
-      insert: true,
-      special: "fork",
-      character: "魯肅",
-      title: "舌戰前飲一杯",
-      dialogue: "入大廳之前，魯肅遞杯茶。你可以飲完再入，或者即刻入去。",
-      choices: [
-        opt("飲完再入，氣順啲", { people: 1 }, null),
-        opt("即刻入去，唔好等人", { people: 1 }, null)
-      ]
-    },
-    {
       id: "ins7_gate",
       stage: 7,
       year: 208,
@@ -862,6 +848,7 @@
     "p7_debate",
     "p7_quan",
     "p7_yu",
+    "p7_tea",
     "p7_hall",
     "sw_open",
     "sw_watch1",
