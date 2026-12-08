@@ -132,7 +132,7 @@
   var retreat = { id: "liubei_retreat", category: "death", title: "兵敗退守江夏", epithet: "江上未守住，只保得返城門", desc: "江上頂唔住。你帶住殘兵退返江夏，城門還開，但赤壁呢一仗你輸咗。", requireFlags: ["fell_back"] };
   var deathBattle = { id: "liubei_death_battle", category: "death", title: "戰死沙場", epithet: "船未回岸，人已留喺火裡", desc: "你衝入火海唔再退。船沉之前，軍中都見到你仲企喺船頭。", requireFlags: ["died_fighting"] };
   var truth = { id: "liubei_true", category: "glory", title: "江面未分勝負", epithet: "踢完半場當完場，自己吹雞收工", desc: "火光停咗，兩邊都未追盡。你仲守住江夏，赤壁只係打完上半場。" };
-  var noAdvisor = { id: "liubei_no_advisor", category: "death", title: "冇軍師敗亡", epithet: "帳裡冇人出計，令未出已亂", desc: "帳裡一個能出計嘅人都冇。仗一開，令出唔到，前軍自己亂。未見到赤壁火，你已經敗喺冇人獻策。" };
+  var noAdvisor = { id: "liubei_no_advisor", category: "death", title: "冇軍師敗亡", epithet: "帳裡冇人出計，令未出已亂", desc: "帳裡一個能出計嘅人都冇。要出計嘅一程，冇軍師獻策，令出唔到，前軍自己亂。你敗喺冇人獻策，唔係敗喺兵力。" };
   var moodBreak = { id: "liubei_mood_break", category: "death", title: "情緒崩潰", epithet: "兄弟倒得太密，令下唔出", desc: "關羽、張飛、趙雲倒得太密。你企喺營中，令都下唔出。呢仗唔再係打仗，係你自己先崩。" };
   var griefEnd = { id: "liubei_grief", category: "death", title: "悲憤失算", epithet: "血未乾就衝出去，輸喺怒", desc: "兄弟嘅血未乾，你就揮軍衝出去。曹軍等緊呢一下。你輸喺自己嘅怒，唔係輸喺兵力。" };
   var warlord = { id: "liubei_warlord", category: "path", title: "西南軍閥", epithet: "仁義道德派完街坊，轉頭西南做土皇帝", desc: "你同張飛講明：佢帶十萬人向東南引開曹操，之後返到江陵。你佔住江陵同武陵，沙摩柯嘅人跟住你。曹操後路一斷就崩，周瑜喺江上收成。東吳同你翻臉。你守住西南，靠結拜同刀，兄弟仲喺你身邊。", addRoster: ["張飛"] };

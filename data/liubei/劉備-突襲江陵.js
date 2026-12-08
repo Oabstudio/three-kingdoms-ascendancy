@@ -77,6 +77,9 @@
         title: "前後夾擊",
         setHere: "jiangling",
         dialogue: "東邊夜空紅咗一截。周瑜嘅火船貼住曹操連環，你唔喺船上。曹操得知江陵失守、糧路斷，軍心即崩，同東吳一齊被夾住。天未光，東吳使者已經趕到，話你半路搶走佢哋用命換嘅城。孫劉聯盟，就喺呢座城門前斷。",
+        append: [
+          { hasFlags: ["chibi_wu_won_offscreen"], text: "江上那一仗，離線軍情早已報過：東吳打贏。今日城門前翻臉，佢哋帶住完勝嘅帳來。" }
+        ],
         choices: [
           opt("佔住江陵，同東吳翻臉", { people: -6, prestige: -8 }, "p16_dawn", {
             flags: ["broke_sun_liu", "held_jiangling"],

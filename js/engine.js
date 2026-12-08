@@ -1357,7 +1357,7 @@
         var ash = hasFlag("raid_ambushed") ? "raid" : (hasFlag("bitter_fight") ? "melee" : "fire");
         view.dialogue = scriptLine(event, living("諸葛亮") ? ash : ash + "solo");
       }
-      if (hasFlag("held_xinye")) view.dialogue += scriptLine(event, "held");
+      if (hasFlag("held_xinye")) view.dialogue += scriptLine(event, coldAsh ? "heldCold" : "held");
       if (hasFlag("held_jiangxia")) view.dialogue += scriptLine(event, "jx");
     }
     if (key === "p15_sun") {
@@ -1367,21 +1367,29 @@
       else if (hasFlag("asked_yu_next")) view.dialogue = scriptLine(event, living("諸葛亮") ? "asked" : "askedSolo");
       else view.dialogue = scriptLine(event, living("諸葛亮") ? "main" : "solo");
       if (!coldSun && hasFlag("broke_alliance")) view.dialogue += scriptLine(event, "broke");
-      if (hasFlag("probed_north")) view.dialogue += scriptLine(event, "probed");
+      if (hasFlag("probed_north")) view.dialogue += scriptLine(event, coldSun ? "probedCold" : "probed");
       if (hasFlag("yu_leads")) view.dialogue += scriptLine(event, "leads");
       if (hasFlag("argued_yu")) view.dialogue += scriptLine(event, "argued");
       if (!coldSun && hasFlag("solo_war")) view.dialogue += scriptLine(event, "soloWar");
     }
     if (key === "p15_city") {
-      view.dialogue = scriptLine(event, hasFlag("held_xinye") ? "held" : "plain");
+      var coldCity = coldRiver("city");
+      if (coldCity) {
+        view.dialogue = scriptLine(event, coldCity);
+        if (hasFlag("held_xinye")) view.dialogue += scriptLine(event, "heldColdCity");
+      } else {
+        view.dialogue = scriptLine(event, hasFlag("held_xinye") ? "held" : "plain");
+      }
       if (hasFlag("camp_counted")) view.dialogue += scriptLine(event, "counted");
       if (hasFlag("pledged_second")) view.dialogue += scriptLine(event, "pledged");
       if (hasFlag("hold_first") || hasFlag("self_first")) view.dialogue += scriptLine(event, "hold");
     }
     if (key === "p15_fork") {
       view.character = living("諸葛亮") ? "諸葛亮" : "劉備";
-      view.dialogue = scriptLine(event, living("諸葛亮") ? "main" : "solo");
-      if (hasFlag("pledged_second")) view.dialogue += scriptLine(event, "pledged");
+      var coldFork = coldRiver("fork");
+      if (coldFork) view.dialogue = scriptLine(event, coldFork);
+      else view.dialogue = scriptLine(event, living("諸葛亮") ? "main" : "solo");
+      if (hasFlag("pledged_second")) view.dialogue += scriptLine(event, coldFork ? "pledgedCold" : "pledged");
       else if (hasFlag("hold_first")) view.dialogue += scriptLine(event, "hold");
       else if (hasFlag("self_first")) view.dialogue += scriptLine(event, "self");
       else if (hasFlag("split_xinye")) view.dialogue += scriptLine(event, "split");
@@ -1389,10 +1397,12 @@
     }
     if (key === "p15_wave") {
       view.character = living("諸葛亮") ? "諸葛亮" : "劉備";
-      view.dialogue = scriptLine(event, "main");
-      if (hasFlag("fire_short")) view.dialogue += scriptLine(event, "fire");
-      if (hasFlag("raid_ambushed")) view.dialogue += scriptLine(event, "raid");
-      if (hasFlag("bitter_fight")) view.dialogue += scriptLine(event, "melee");
+      var coldWave = coldRiver("wave");
+      if (coldWave) view.dialogue = scriptLine(event, coldWave);
+      else view.dialogue = scriptLine(event, "main");
+      if (!coldWave && hasFlag("fire_short")) view.dialogue += scriptLine(event, "fire");
+      if (!coldWave && hasFlag("raid_ambushed")) view.dialogue += scriptLine(event, "raid");
+      if (!coldWave && hasFlag("bitter_fight")) view.dialogue += scriptLine(event, "melee");
       if (hasFlag("split_xinye")) view.dialogue += scriptLine(event, "split");
       if (hasFlag("self_first")) view.dialogue += scriptLine(event, "self");
       view.choices = (view.choices || []).map(function (choice) {
@@ -1496,15 +1506,141 @@
     }
     tuneBrokeHall(view, event);
     applyWuChoiceTone(view, event);
+    tuneColdP15Choices(view, event);
   }
 
   function coldRiver(which) {
-    if (hasFlag("wu_lost_chibi") && hasFlag("aid_failed")) return which === "ash" ? "coldLoseAid" : "sunLoseAid";
-    if (hasFlag("wu_lost_chibi")) return which === "ash" ? "coldLose" : "sunLose";
-    if (hasFlag("wu_won_alone") && hasFlag("aid_helped_wu")) return which === "ash" ? "coldWinAid" : "sunWinAid";
-    if (hasFlag("wu_won_alone")) return which === "ash" ? "coldWin" : "sunWin";
-    if (hasFlag("retreated_jiangxia") && hasFlag("alliance_void")) return which === "ash" ? "coldRetreat" : "sunRetreat";
+    var kind = "";
+    if (hasFlag("wu_lost_chibi") && hasFlag("aid_failed")) kind = "loseAid";
+    else if (hasFlag("wu_lost_chibi")) kind = "lose";
+    else if (hasFlag("wu_won_alone") && hasFlag("aid_helped_wu")) kind = "winAid";
+    else if (hasFlag("wu_won_alone")) kind = "win";
+    else if (hasFlag("retreated_jiangxia") && hasFlag("alliance_void")) kind = "retreat";
+    if (!kind) return "";
+    if (which === "ash") {
+      if (kind === "loseAid") return "coldLoseAid";
+      if (kind === "lose") return "coldLose";
+      if (kind === "winAid") return "coldWinAid";
+      if (kind === "win") return "coldWin";
+      return "coldRetreat";
+    }
+    if (which === "sun") {
+      if (kind === "loseAid") return "sunLoseAid";
+      if (kind === "lose") return "sunLose";
+      if (kind === "winAid") return "sunWinAid";
+      if (kind === "win") return "sunWin";
+      return "sunRetreat";
+    }
+    if (which === "city") {
+      if (kind === "lose" || kind === "loseAid") return "coldLoseCity";
+      if (kind === "winAid") return "coldWinAidCity";
+      if (kind === "win") return "coldWinCity";
+      return "coldRetreatCity";
+    }
+    if (which === "fork") {
+      if (kind === "lose" || kind === "loseAid") return "coldLoseFork";
+      if (kind === "winAid") return "coldWinAidFork";
+      if (kind === "win") return "coldWinFork";
+      return "coldRetreatFork";
+    }
+    if (which === "wave") {
+      if (kind === "lose" || kind === "loseAid") return "coldLoseWave";
+      if (kind === "win" || kind === "winAid") return "coldWinWave";
+      return "coldRetreatWave";
+    }
     return "";
+  }
+
+  function coldBucket() {
+    var name = coldRiver("ash");
+    if (name.indexOf("coldLose") === 0) return "lose";
+    if (name.indexOf("coldWinAid") === 0) return "aid";
+    if (name.indexOf("coldWin") === 0) return "win";
+    if (name.indexOf("coldRetreat") === 0) return "retreat";
+    return "";
+  }
+
+  function tuneColdP15Choices(view, event) {
+    if (!event || !view) return;
+    var bucket = coldBucket();
+    if (!bucket) return;
+    var lines = {
+      p15_ash: {
+        "先清點傷兵同餘糧": {
+          win: "先數自己人。江面已定，我自己嘅帳都要對過。",
+          aid: "先數自己人。江面已定，我自己嘅帳都要對過。",
+          lose: "先數自己人。江東先折，糧同傷兵更要對清楚。",
+          retreat: "先數自己人。盟紙揭走，糧同傷兵都要自己對過。"
+        },
+        "派人再探北岸": {
+          win: "北岸殘軍向北退去，對岸只剩燒過嘅空營。江面，係東吳嘅。",
+          aid: "北岸殘軍向北退去，對岸只剩燒過嘅空營。江面，係東吳嘅。",
+          lose: "對岸營未撤，船仍泊住。北岸仲強，唔好當佢散。",
+          retreat: "對岸動靜未明。我只記低，唔派人過江。"
+        },
+        "先問周瑜點打算": {
+          win: "勝帳在柴桑，冇我聯名。佢點打算，我要聽清楚。",
+          aid: "偏師之勞佢知道，盟卻冇。佢點打算，我要聽清楚。",
+          lose: "江東先折，柴桑自顧不暇。佢仲有咩打算，我都要聽。",
+          retreat: "盟紙揭走。佢點打算，我照聽，只係唔再當自己有份。"
+        }
+      },
+      p15_sun: {
+        "答應再出江，等東吳一齊": {
+          win: "江面已定在東吳手上。我若再出江，唔係為分勝負，係為唔好白白睇住。",
+          aid: "江面已定在東吳手上。我若再出江，唔係為分勝負，係為唔好白白睇住。",
+          lose: "江東先折。我若再出江，就係自己頂北岸。",
+          retreat: "盟紙揭走，船未必再同我一齊。我若出江，先問自己夠唔夠。"
+        },
+        "先守，唔好再折兵": {
+          win: "東吳已經打完佢嘅仗。我先守江夏，唔為別人嘅勝帳再折兵。",
+          aid: "東吳已經打完佢嘅仗。我先守江夏，唔為別人嘅勝帳再折兵。",
+          lose: "江東先折，北岸仍強。我先守江夏。",
+          retreat: "盟紙揭走。我閉門守江夏，唔再折兵。"
+        },
+        "同東吳講清楚：我先顧自己座城": {
+          win: "冇盟可提。江夏同我自己嘅人，要先顧。",
+          aid: "助過，冇盟。江夏同我自己嘅人，要先顧。",
+          lose: "冇盟可提。江夏同我自己嘅人，要先顧。",
+          retreat: "盟紙揭走。江夏同我自己嘅人，要先顧。"
+        }
+      },
+      p15_city: {
+        "堅守江夏，糧先留城裡": {
+          win: "糧留城裡，人守門。江面已定，更唔使空城去賭。",
+          aid: "糧留城裡，人守門。江面已定，更唔使空城去賭。",
+          lose: "糧留城裡，人守門。北岸仍強，唔好空城去賭。",
+          retreat: "糧留城裡，人守門。盟紙揭走，更唔好空城去賭。"
+        }
+      },
+      p15_fork: {
+        "再出江，打過第二場": {
+          win: "江面已定。我再出江，唔係為争功，係唔好白白守喺岸上。",
+          aid: "江面已定。我再出江，唔係為争功，係唔好白白守喺岸上。",
+          lose: "北岸仍強。我再出江，就係自己頂。"
+        },
+        "收兵守城，呢一段先到此": {
+          win: "江夏先守住。江面已定，唔係我定嘅，我唔把人再送去江上。",
+          aid: "江夏先守住。江面已定，唔係我定嘅，我唔把人再送去江上。",
+          lose: "江夏先守住。江東先折，我唔把人再送去江上。",
+          retreat: "江夏先守住。盟紙揭走，我唔把人再送去江上。"
+        },
+        "同東吳各守各岸，不再強求一齊打": {
+          win: "冇盟可撕。我守我嘅城，東吳收佢嘅兵。",
+          aid: "冇盟可撕。我守我嘅城，東吳收佢嘅兵。",
+          lose: "冇盟可撕。我守我嘅城，東吳收佢嘅兵。",
+          retreat: "盟紙揭走，往後各行各路。我守我嘅城，東吳收佢嘅兵。"
+        }
+      }
+    };
+    var page = lines[event.id];
+    if (!page) return;
+    view.choices = (view.choices || []).map(function (choice) {
+      if (!choice || !page[choice.text]) return choice;
+      var line = page[choice.text][bucket];
+      if (!line) return choice;
+      return paintToneChoice(choice, "", line, null);
+    });
   }
 
   function toneBucket() {
