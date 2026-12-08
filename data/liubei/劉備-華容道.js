@@ -25,8 +25,8 @@
           opt("派張飛去華容截住", { army: -200, prestige: 1 }, "p14_pass", { need: "張飛", hideWhenDead: true, flags: ["sent_fei_huarong"], afterLine: { who: "張飛", text: "截住就斬。大哥若要留人，到時自己拉我。" }, ifGone: gone("張飛已倒，呢招冇咗", {}, null, { lock: true }) }),
           opt("派趙雲去華容截住", { army: -200, prestige: 1 }, "p14_pass", { need: "趙雲", hideWhenDead: true, flags: ["sent_yun_huarong"], afterLine: { who: "趙雲", text: "我去封路口。放定斬，等你一句。" }, ifGone: gone("趙雲已倒，呢招冇咗", {}, null, { lock: true }) }),
           opt("自己帶人去華容", { army: -300, prestige: 1 }, "p14_pass", { flags: ["liu_at_huarong"], afterLine: { who: "劉備", text: "呢一截路，我自己去睇。" } }),
-          opt("唔追，呢一仗計到江上", { people: 1, food: 1 }, null, { ending: "liubei_east_wind", needFlags: ["claimed_fire"], afterLine: { who: "劉備", text: "殘軍交俾泥路。我哋收兵。" } }),
-          opt("唔追，呢一仗計到江上", { people: 1, food: 1 }, null, { ending: "liubei_raid", needFlags: ["claimed_raid"], afterLine: { who: "劉備", text: "殘軍交俾泥路。我哋收兵。" } })
+          opt("唔追，呢一仗計到江上", { people: 1, food: 1 }, null, { ending: "liubei_east_wind", needFlags: ["claimed_fire"], afterLine: { who: "劉備", text: "華容泥路，我不追。江上呢一仗，就計到江上。" } }),
+          opt("唔追，呢一仗計到江上", { people: 1, food: 1 }, null, { ending: "liubei_raid", needFlags: ["claimed_raid"], afterLine: { who: "劉備", text: "華容泥路，我不追。江上呢一仗，就計到江上。" } })
         ]
       },
 {

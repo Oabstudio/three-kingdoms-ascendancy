@@ -123,7 +123,8 @@
           opt("火攻收科，睇住北軍崩潰", { army: -200, prestige: 1 }, "p14_order", {
             flags: ["claimed_fire"],
             needFlags: ["fire_attack"],
-            map: { chibi: "allied", wulin: "allied" }
+            map: { chibi: "allied", wulin: "allied" },
+            afterLine: { who: "劉備", text: "江上火已收科。殘軍不走大路，改入華容小道。追，定唔追，下一場我定。" }
           }),
           opt("先收兵回江夏，唔即刻追", { people: 1, food: 1 }, null, {
             ending: "liubei_east_wind",
@@ -143,7 +144,8 @@
           opt("夜襲得手，收埋呢一仗", { people: 1, food: 1, prestige: 1 }, "p14_order", {
             flags: ["claimed_raid"],
             needFlags: ["raid_success"],
-            map: { wulin: "allied", chibi: "allied" }
+            map: { wulin: "allied", chibi: "allied" },
+            afterLine: { who: "劉備", text: "烏林夜襲已收科。曹操殘騎改走華容泥路。截，定唔截，下一場我定。" }
           }),
           opt("先收兵回江夏，唔即刻追", { people: 1, food: 1 }, null, {
             ending: "liubei_raid",

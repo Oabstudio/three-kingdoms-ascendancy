@@ -266,7 +266,29 @@ h3 { margin: 0; font-size: 0.95rem; color: var(--gold-dim); letter-spacing: 0.12
 
 .lead { margin: 0 0 8px; color: var(--paper-dim); }
 
-body.is-front .topbar { display: none; }
+body.is-front .topbar,
+body.is-ending .topbar { display: none; }
+
+body.is-ending {
+  min-height: 100dvh;
+}
+
+body.is-ending .app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-ending .stage,
+body.is-ending #screen-ending {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-ending .ending-panel {
+  flex: 1;
+}
 
 body.is-front {
   min-height: 100dvh;

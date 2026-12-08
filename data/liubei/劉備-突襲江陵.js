@@ -27,6 +27,9 @@
           }
         ],
         dialogue: "探子回嚟。曹操已經佔咗江陵，大軍順流東下，同周瑜喺赤壁對峙。你引開主力嗰隊，而家只剩敗訊。",
+        append: [
+          { hasFlags: ["chibi_wu_won_offscreen"], text: "離線軍情已經先到：東吳打贏咗赤壁。完勝帳在柴桑，你不在那一冊船上。" }
+        ],
         choices: [
           opt("由武陵殺出，直取江陵", { army: -500, food: -1 }, "p13_fall", { flags: ["struck_jiangling"] }),
           opt("先送一句畀周瑜：我攻江陵", { army: -400, prestige: -1 }, "p13_fall", { flags: ["struck_jiangling", "warned_zhou"] }),
@@ -74,6 +77,9 @@
         title: "前後夾擊",
         setHere: "jiangling",
         dialogue: "東邊夜空紅咗一截。周瑜嘅火船貼住曹操連環，你唔喺船上。曹操得知江陵失守、糧路斷，軍心即崩，同東吳一齊被夾住。天未光，東吳使者已經趕到，話你半路搶走佢哋用命換嘅城。孫劉聯盟，就喺呢座城門前斷。",
+        append: [
+          { hasFlags: ["chibi_wu_won_offscreen"], text: "江上那一仗，離線軍情早已報過：東吳打贏。今日城門前翻臉，佢哋帶住完勝嘅帳來。" }
+        ],
         choices: [
           opt("佔住江陵，同東吳翻臉", { people: -6, prestige: -8 }, "p16_dawn", {
             flags: ["broke_sun_liu", "held_jiangling"],

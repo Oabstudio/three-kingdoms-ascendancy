@@ -116,6 +116,7 @@
     });
     document.body.classList.toggle("is-front", name === "select");
     document.body.classList.toggle("is-playing", name === "play");
+    document.body.classList.toggle("is-ending", name === "ending");
     if (name !== "play") hideScene();
     if (name !== "select") hideFrontScene();
   }
@@ -146,7 +147,10 @@
     applyDebug();
   }
 
-  function endingSoonText(endingId) {
+  function endingSoonText(endingId, flags) {
+    flags = flags || [];
+    var enteredHuarong = flags.indexOf("entered_huarong") !== -1;
+    var chibiWin = ["liubei_east_wind", "liubei_raid", "liubei_city_fire", "liubei_city_raid"];
     var chibi = [
       "liubei_east_wind", "liubei_raid", "liubei_retreat", "liubei_death_battle",
       "liubei_true", "liubei_city_fire", "liubei_city_raid", "liubei_city_retreat"
@@ -158,11 +162,26 @@
     var huarongE = ["liubei_huarong_slay", "liubei_huarong_capture", "liubei_city_huarong_slay", "liubei_city_huarong_capture"];
     var stalemateF = ["liubei_true_hold", "liubei_true_rift", "liubei_true_press", "liubei_true_press_gain", "liubei_city_true_hold", "liubei_city_true_rift", "liubei_city_true_press", "liubei_city_true_press_gain"];
     var jianglingG = ["liubei_jl_stand", "liubei_jl_truce", "liubei_jl_fei_leave", "liubei_jl_wuxi_still", "liubei_jl_wuxi_ease", "liubei_jl_fall"];
-    if (huarongD.indexOf(endingId) !== -1) return "華容呢一段收到呢度。南郡尚未寫入。";
-    if (huarongE.indexOf(endingId) !== -1) return "華容呢一段收到呢度。曹操已唔再係北軍之主，往後尚未寫入。";
-    if (stalemateF.indexOf(endingId) !== -1) return "江上未分勝負呢一段，收到呢度。南郡尚未寫入。";
+    if (huarongD.indexOf(endingId) !== -1) return "華容呢一段收到呢度。南郡一路，往後另寫。";
+    if (huarongE.indexOf(endingId) !== -1) return "華容呢一段收到呢度。曹操已唔再係北軍之主。往後另寫。";
+    if (stalemateF.indexOf(endingId) !== -1) {
+      if (flags.indexOf("wu_won_alone") !== -1) {
+        return "江面已定，東吳獨力打完赤壁。你自保江夏，呢一段收到呢度。南郡一路，往後另寫。";
+      }
+      if (flags.indexOf("retreated_jiangxia") !== -1 && flags.indexOf("alliance_void") !== -1 &&
+          flags.indexOf("wu_won_alone") === -1 && flags.indexOf("wu_lost_chibi") === -1) {
+        return "江夏自守呢一段，收到呢度。南郡一路，往後另寫。";
+      }
+      return "江上未分勝負呢一段，收到呢度。南郡尚未寫入。";
+    }
     if (jianglingG.indexOf(endingId) !== -1) return "江陵斷盟呢一段，收到呢度。往後尚未寫入。";
-    if (chibi.indexOf(endingId) !== -1) return "江上呢一段收到呢度。華容同南郡，尚未寫入。";
+    if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
+      return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
+    }
+    if (chibiWin.indexOf(endingId) !== -1) {
+      return "江上呢一段已收科。你沒有追擊北退嘅殘軍，先收兵回江夏。南郡一路，往後另寫。";
+    }
+    if (chibi.indexOf(endingId) !== -1) return "江上呢一段收到呢度。南郡一路，往後另寫。";
     if (west.indexOf(endingId) !== -1) return "你冇行赤壁江上，而係由漢水入武陵、取江陵。呢條路到呢度收科。";
     if (endingId) return "呢一鋪到此為止。";
     return "";
@@ -472,7 +491,7 @@
     });
 
     var soon = byId("ending-soon");
-    if (soon) soon.textContent = endingSoonText(ending && ending.endingId);
+    if (soon) soon.textContent = endingSoonText(ending && ending.endingId, state && state.flags);
     setDelta(lastDelta);
     var notice = byId("notice-modal");
     if (notice) notice.hidden = true;
@@ -1382,16 +1401,21 @@
     "ins6_ahai", "ins6_rain",
     "p6_from_xinye", "p6_south_meet", "p6_jiangxia", "p6_qi", "p6_own", "p6_levy", "p6_meet",
     "beat_led_qi", "beat_led_meet",
-    "p15_ash", "p15_sun", "p15_city", "p15_fork"
+    "p15_ash", "p15_sun", "p15_city", "p15_fork",
+    "sw_open", "sw_watch1", "sw_watch2", "sw_watch_fork", "sw_win_watch", "sw_win_aid",
+    "sw_lose_watch", "sw_lose_aid", "sw_lose_after", "av_retreat"
   ], "jiangxia");
   paintScenes([
     "ins7_tea", "ins7_gate",
     "p7_city_name", "p7_city_hall", "p7_chai", "p7_debate", "p7_quan", "p7_yu", "p7_hall",
+    "av_void", "av_beg", "av_beg_terms", "av_follow", "av_solo_gate",
     "p8_grain_ship", "p8_two_cities", "p8_prep", "p8_split",
     "beat_ally_prep", "beat_ally_cities", "beat_zhuge_prep", "beat_zhuge_cities"
   ], "chaisang");
   paintScenes([
     "p8_water", "p8_poach", "p8_eve", "ins8_boat", "ins8_rite",
+    "sw_aid1", "sw_aid2", "sw_aid_fork",
+    "p8b_order", "p8b_plan", "p8b_fog", "p8b_return", "p8b_fail_fog", "p8b_no_zhuge", "p8b_no_zhuge_result",
     "ins9_bet", "ins9_shot",
     "p9_chain", "p9_wind", "p9_grain", "p9_fake", "p9_ready",
     "die_pang_oil", "die_huang_grain", "die_fa_fake", "die_lei_chibi", "die_hu_chibi",
