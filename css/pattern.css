@@ -326,3 +326,149 @@ body.is-playing #bio-modal.modal {
     width: min(100%, 22rem);
   }
 }
+
+/* ===== 天下大事・聖旨戰報：只綁 .is-edict ===== */
+
+/* 遮罩：同入章一樣暗＋輕糊，只喺 edict 開 */
+#notice-modal.is-edict-open {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* 卷軸本體：窄、直長；暗底＋頂部淡金暈＋淡墨暈＋極淡絲絹縱橫紋 */
+#notice-modal .notice-card.is-edict {
+  position: relative;
+  isolation: isolate;
+  width: min(26rem, 100%);
+  padding: 46px 34px 34px;
+  border: 1px solid var(--gold-dim);
+  border-radius: 6px;
+  color: var(--paper);
+  background:
+    /* 四角 L 形角飾：12px 長、1px 金；上下離開軸頭 */
+    linear-gradient(var(--gold), var(--gold)) left 14px top 22px     / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 14px top 22px     / 1px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 14px top 22px    / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 14px top 22px    / 1px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 14px bottom 22px  / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) left 14px bottom 22px  / 1px 12px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 14px bottom 22px / 12px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right 14px bottom 22px / 1px 12px no-repeat,
+    /* 極淡絲絹紋（縱、橫） */
+    repeating-linear-gradient(90deg, rgba(230, 201, 138, 0.030) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(0deg,  rgba(246, 237, 217, 0.022) 0 1px, transparent 1px 5px),
+    /* 頂部淡金暈 */
+    radial-gradient(ellipse at 50% -6%, rgba(230, 201, 138, 0.16), transparent 55%),
+    /* 淡墨暈（兩側、底部） */
+    radial-gradient(ellipse at 8% 92%,  rgba(0, 0, 0, 0.55), transparent 48%),
+    radial-gradient(ellipse at 96% 60%, rgba(0, 0, 0, 0.40), transparent 45%),
+    /* 暗底 */
+    linear-gradient(180deg, #221b15, var(--ink-2) 55%, var(--ink));
+  box-shadow:
+    0 22px 48px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 4px rgba(18, 16, 14, 0.9),
+    inset 0 0 0 5px var(--line);            /* 內層暗金線＝雙線 */
+}
+
+/* 卷軸上下軸頭：貼卡片上、下邊內側嘅橫金軸（唔外凸，免被 overflow 裁走） */
+#notice-modal .notice-card.is-edict::before,
+#notice-modal .notice-card.is-edict::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  border-radius: 7px;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    #6b4f2a 0%, var(--gold-dim) 38%, var(--gold) 50%, var(--gold-dim) 62%, #5a3f20 100%);
+  opacity: 0.9;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+}
+#notice-modal .notice-card.is-edict::before { top: 0; }
+#notice-modal .notice-card.is-edict::after  { bottom: 0; }
+
+/* kicker：小字淡金，似報頭 */
+#notice-modal .notice-card.is-edict #notice-kicker {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+  color: var(--gold-dim);
+}
+
+/* 標題「天下大事」：金、大、寬字距；底下一條淡金中線 */
+#notice-modal .notice-card.is-edict h2 {
+  margin: 0 0 18px;
+  font-size: clamp(2.2rem, 7vw, 3rem);
+  letter-spacing: 0.30em;
+  text-indent: 0.30em;
+  color: var(--gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+#notice-modal .notice-card.is-edict h2::after {
+  content: "";
+  display: block;
+  width: 5.2rem;
+  height: 1px;
+  margin: 14px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* 正文 lede：米黃、行距闊、靠左（古籍報章感） */
+#notice-modal .notice-card.is-edict #notice-body,
+#notice-modal .notice-card.is-edict .edict-lede {
+  margin: 0 0 22px;
+  font-size: 1rem;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  text-align: left;
+  color: var(--paper-dim);
+}
+
+/* 戰果：獨立區，上下淡硃紅細線分隔；朱紅大字 */
+#notice-modal .notice-card.is-edict #notice-result,
+#notice-modal .notice-card.is-edict .edict-result {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 16px 6px 18px;
+  border-top: 1px solid rgba(196, 90, 72, 0.45);
+  border-bottom: 1px solid rgba(196, 90, 72, 0.45);
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-indent: 0.08em;
+  white-space: nowrap;               /* 免「壁。」跌落第二行 */
+  text-align: center;
+  color: #c45a48;                                   /* 比 --cinnabar 亮一檔 */
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* 戰果重影：同色系半透明，微錯位、微放大，放喺字後面 */
+#notice-modal .notice-card.is-edict #notice-result::before,
+#notice-modal .notice-card.is-edict .edict-result::before {
+  content: attr(data-echo);
+  position: absolute;
+  inset: 16px 6px auto 6px;
+  z-index: -1;
+  transform: translate(4px, 4px) scale(1.05);
+  color: rgba(196, 90, 72, 0.5);                     /* 同 #c45a48 同色系半透明 */
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+
+/* 冇 result（空元素）時收埋；唔靠 hidden */
+#notice-modal .notice-card.is-edict #notice-result:empty,
+#notice-modal .notice-card.is-edict .edict-result:empty { display: none; }
+
+/* 按鈕：保留現有金條 solid-btn，只收窄 */
+#notice-modal .notice-card.is-edict #dismiss-notice {
+  min-width: 9rem;
+}
+
+/* 手機：縮 padding */
+@media (max-width: 420px) {
+  #notice-modal .notice-card.is-edict { padding: 34px 22px 28px; }
+}

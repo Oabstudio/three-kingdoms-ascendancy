@@ -49,3 +49,46 @@
 .scene-bg.is-flash::after,
 .choice-btn.is-tense { animation: none; }
 }
+
+/* ===== 天下大事・聖旨由上而下飄落攤開 ===== */
+@keyframes edict-unfurl {
+  0% {
+    opacity: 0;
+    transform: translateY(-36px) scaleY(0.18);
+    clip-path: inset(0 0 82% 0);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(4px) scaleY(1.02);
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+/* 動畫掛點：modal 開 edict ＋ 卡片係 edict，兩個同時成立先播 */
+#notice-modal.is-edict-open .notice-card.is-edict {
+  transform-origin: 50% 0;
+  animation: edict-unfurl 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both;
+}
+
+/* 戰果遲半拍淡入，攤開完先「蓋印」 */
+@keyframes edict-result-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#notice-modal.is-edict-open .notice-card.is-edict #notice-result,
+#notice-modal.is-edict-open .notice-card.is-edict .edict-result {
+  animation: edict-result-in 0.5s ease-out 0.7s both;
+}
+
+/* 減動效：全部熄 */
+@media (prefers-reduced-motion: reduce) {
+  #notice-modal.is-edict-open .notice-card.is-edict,
+  #notice-modal.is-edict-open .notice-card.is-edict #notice-result,
+  #notice-modal.is-edict-open .notice-card.is-edict .edict-result {
+    animation: none;
+  }
+}

@@ -2432,9 +2432,10 @@
     return open || event;
   }
 
-  var OFFSCREEN_CHIBI = "你熄燈西行之後，江東仍喺下流同北軍對住。東風夜起，焰沿連環船燒過去。曹營崩過一截，人馬奪路北退。呢一仗你無旗在冊、無船在陣——只係離線傳到山路嘅一句。最後標明：東吳打贏咗赤壁。";
+  var OFFSCREEN_CHIBI_LEDE = "你熄燈西行之後，江東仍喺下流同北軍對住。東南風夜間起，火船沿連環燒過去，北岸營帳連成一條火龍。曹軍崩過一截，人馬奪路北退；周瑜帳上記勝，柴桑旗滿江。北人收攏殘力退返中原，一時難再南壓；江東獨攬呢一仗功名，荊江沿線話語權亦隨之傾斜。呢一仗你無旗在冊、無船在陣——只係離線傳到山路嘅一句軍情。";
+  var OFFSCREEN_CHIBI_RESULT = "東吳打贏咗赤壁。";
 
-  /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。 */
+  /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。戰果另欄，唔拼入正文。 */
   function noteOffscreenChibi(event) {
     if (!event || event.id !== "p11_shan") return;
     if (!hasFlag("west_han") || hasFlag("chibi_wu_won_offscreen")) return;
@@ -2444,7 +2445,9 @@
       kind: "line",
       kicker: "離線軍情",
       title: "天下大事",
-      body: OFFSCREEN_CHIBI
+      lede: OFFSCREEN_CHIBI_LEDE,
+      body: OFFSCREEN_CHIBI_LEDE,
+      result: OFFSCREEN_CHIBI_RESULT
     });
   }
 
@@ -3320,14 +3323,17 @@
     for (i = 0; i < list.length; i++) {
       var item = list[i];
       if (!item) continue;
-      copy.push({
+      var note = {
         kind: item.kind || "",
         kicker: item.kicker || "",
         title: item.title || "",
         epithet: item.epithet || "",
         epithetExtra: item.epithetExtra || "",
-        body: item.body || ""
-      });
+        body: item.body || item.lede || ""
+      };
+      if (item.lede) note.lede = item.lede;
+      if (item.result) note.result = item.result;
+      copy.push(note);
     }
     return copy;
   }
