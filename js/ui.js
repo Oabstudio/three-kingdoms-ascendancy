@@ -91,7 +91,12 @@
     "胡三": ["webp"],
     "諸葛亮": ["webp"],
     "趙雲": ["webp"],
-    "關羽": ["webp"]
+    "關羽": ["webp"],
+    "劉琦": ["webp"],
+    "周瑜": ["webp"],
+    "魯肅": ["webp"],
+    "孫權": ["webp", "jpg"],
+    "曹操": ["webp", "jpg"]
   };
   var sceneKeyShown = "";
   var sceneKeyPending = "";
