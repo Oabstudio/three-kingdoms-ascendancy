@@ -605,13 +605,16 @@
       "張遼": { name: "張遼", role: "武將", portrait: "assets/portraits/張遼.webp", birthplace: "雁門馬邑", background: "曹操手下大將，打過好多場硬仗。敵人聽到個名都會停一停。", personality: "戰場清醒。唔食空話，但食誠意同勝算。" },
       "荀攸": { name: "荀攸", role: "軍師", birthplace: "潁川", background: "曹操身邊嘅軍師，好多仗未打已經喺佢盤度算完。", personality: "笑面，算數算到你底褲都乾。" },
       "徐晃": { name: "徐晃", role: "武將", portrait: "assets/portraits/徐晃.webp", birthplace: "河東楊縣", background: "曹操陣裡用大斧嘅穩陣大將，行軍唔易亂。", personality: "唔易被人煽動。酒可以飲，最後只跟道理走。" },
-      "魯肅": { name: "魯肅", role: "軍師", birthplace: "臨淮東城", background: "孫權手下嘅謀士，主張聯劉抗曹。人未到，信先到江夏。", personality: "厚道、睇得遠。唔鐘意兩邊一齊爛。", },
-      "周瑜": { name: "周瑜", role: "武將", birthplace: "廬江舒縣", background: "江東大都督，水軍係佢帶大。柴桑營裡把聲音好細，但令好硬。", personality: "傲、精明。肯同你聯盟，唔肯將帥印分你。" },
+      "魯肅": { name: "魯肅", role: "軍師", portrait: "assets/portraits/魯肅.webp", birthplace: "臨淮東城", background: "孫權手下嘅謀士，主張聯劉抗曹。人未到，信先到江夏。", personality: "厚道、睇得遠。唔鐘意兩邊一齊爛。", },
+      "周瑜": { name: "周瑜", role: "武將", portrait: "assets/portraits/周瑜.webp", birthplace: "廬江舒縣", background: "江東大都督，水軍係佢帶大。柴桑營裡把聲音好細，但令好硬。", personality: "傲、精明。肯同你聯盟，唔肯將帥印分你。" },
       "李鐵": { name: "李鐵", role: "軍師", portrait: "assets/portraits/李鐵.webp", birthplace: "南陽西山", background: "山寨匠人，寨裡專門整土炮同火雷。火藥味未散就肯跟你出山。", personality: "手穩、話少。一講到火器就眼亮。專長：土炮、火雷。" },
       "胡三": { name: "胡三", role: "軍師", portrait: "assets/portraits/胡三.webp", birthplace: "荊州山中", background: "江湖奇人，腰間永遠掛住酒葫蘆。酒未落肚，唔肯講正路。", personality: "飲酒之後先肯出怪招。專長：誘敵、亂陣。" },
       "周倉": { name: "周倉", role: "武將", portrait: "assets/portraits/周倉.webp", birthplace: "常山", background: "黑面大漢，本來喺山寨攔路。聽過你個名，就想跟住行。", personality: "力大、話直。專長：搬糧、開路。" },
       "阿海": { name: "阿海", role: "武將", portrait: "assets/portraits/阿海.webp", birthplace: "江夏", background: "江夏漁家出身，細個就識水性，船仔比刀熟。", personality: "嘴快、膽細，但水裡唔會慌。專長：夜航、探水。" },
-      "沙摩柯": { name: "沙摩柯", role: "武將", portrait: "assets/portraits/沙摩柯.webp", birthplace: "武陵五溪", background: "五溪蠻首領。山洪同外族佢都見過，刀係最後先出。後尾肯帶山林精兵跟你出武陵。", personality: "話少、記仇亦記恩。鹽同鐵器說得動佢，空頭宗親就唔得。專長：山林奇襲。" }
+      "沙摩柯": { name: "沙摩柯", role: "武將", portrait: "assets/portraits/沙摩柯.webp", birthplace: "武陵五溪", background: "五溪蠻首領。山洪同外族佢都見過，刀係最後先出。後尾肯帶山林精兵跟你出武陵。", personality: "話少、記仇亦記恩。鹽同鐵器說得動佢，空頭宗親就唔得。專長：山林奇襲。" },
+      "劉琦": { name: "劉琦", role: "武將", portrait: "assets/portraits/劉琦.webp", background: "江夏劉表長子，開倉安頓過你嘅人。", personality: "城主架子，記帳分明。" },
+      "孫權": { name: "孫權", role: "主公", portrait: "assets/portraits/孫權.webp" },
+      "曹操": { name: "曹操", role: "主公", portrait: "assets/portraits/曹操.webp" }
     },
     extremeEndings: {
       army_0: army0,
