@@ -1045,29 +1045,74 @@
     photo.src = encodeURI("assets/portraits/thumbs/" + name + "." + exts[0]);
   }
 
+  /* 聖旨戰報只認標題「天下大事」或報頭「離線軍情」。其他 kind 唔會帶呢兩個字。 */
+  function isEdictNotice(note) {
+    if (!note) return false;
+    return note.title === "天下大事" || note.kicker === "離線軍情";
+  }
+
+  function syncEdictChrome(modal, card, on) {
+    if (modal) modal.classList.toggle("is-edict-open", !!on);
+    if (card) card.classList.toggle("is-edict", !!on);
+    var body = byId("notice-body");
+    if (body) body.classList.toggle("edict-lede", !!on);
+  }
+
+  function ensureNoticeResult() {
+    var node = byId("notice-result");
+    if (node) return node;
+    var body = byId("notice-body");
+    if (!body || !body.parentNode) return null;
+    node = document.createElement("p");
+    node.id = "notice-result";
+    node.className = "edict-result";
+    body.parentNode.insertBefore(node, body.nextSibling);
+    return node;
+  }
+
+  /* 有戰果先輸出 #notice-result，並把同一句寫入 data-echo。冇就唔留空元素。 */
+  function paintNoticeResult(text) {
+    var value = text || "";
+    var node = byId("notice-result");
+    if (!value) {
+      if (node) node.remove();
+      return;
+    }
+    node = ensureNoticeResult();
+    if (!node) return;
+    node.textContent = value;
+    node.setAttribute("data-echo", value);
+  }
+
   function renderNotice(state) {
     var modal = byId("notice-modal");
     if (!modal) return;
+    var card = modal.querySelector(".notice-card");
     if (state && state.ending) {
       modal.hidden = true;
+      syncEdictChrome(modal, card, false);
+      paintNoticeResult("");
       return;
     }
     var note = state && state.notices && state.notices[0];
     if (!note) {
       modal.hidden = true;
+      syncEdictChrome(modal, card, false);
+      paintNoticeResult("");
       return;
     }
     modal.hidden = false;
-    var card = modal.querySelector(".notice-card");
     var chapter = note.kind === "chapter";
     var title = note.title || "";
     var kicker = note.kicker || "";
+    var edict = isEdictNotice(note);
     if (card) {
       card.classList.toggle("is-loss", note.kind === "loss");
       card.classList.toggle("is-occupy", note.kind === "occupy" || note.kind === "hold");
       card.classList.toggle("is-chapter", chapter);
     }
     modal.classList.toggle("is-chapter-open", chapter);
+    syncEdictChrome(modal, card, edict);
     var kickerNode = byId("notice-kicker");
     var showKicker = !chapter && !!kicker && kicker !== title;
     if (kickerNode) {
@@ -1077,7 +1122,8 @@
     byId("notice-title").textContent = title;
     paintNoticeLine("notice-epithet", note.epithet);
     paintNoticeLine("notice-epithet-extra", note.epithetExtra);
-    byId("notice-body").textContent = note.body || "";
+    byId("notice-body").textContent = note.lede || note.body || "";
+    paintNoticeResult(edict ? (note.result || "") : "");
     var seal = byId("notice-seal");
     if (seal) {
       var glyph = chapter ? chapterSealGlyph(title) : "";
@@ -2074,7 +2120,11 @@
     var bio = byId("bio-modal");
     if (bio) bio.hidden = true;
     var notice = byId("notice-modal");
-    if (notice) notice.hidden = true;
+    if (notice) {
+      notice.hidden = true;
+      syncEdictChrome(notice, notice.querySelector(".notice-card"), false);
+      paintNoticeResult("");
+    }
     renderRunLabel(null);
     renderMeters(null);
     showScreen("select");
