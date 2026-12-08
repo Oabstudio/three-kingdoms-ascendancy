@@ -66,7 +66,7 @@ window.SCENARIOS.caocao = {
       stage: 1,
       year: 200,
       character: "許攸",
-      dialogue: "許攸自袁營來投，叩帳而言：「袁紹輜重盡在烏巢，守將淳于瓊嗜酒。今夜若以輕騎潛襲，官渡之圍可立解；猶豫至曉，吾命休矣。」",
+      dialogue: "許攸由袁紹個營走過嚟投靠，喺營帳出面叩頭話：「袁紹啲軍需物資全部喺烏巢，守將淳于瓊好鍾意飲酒。今晚如果派輕騎兵靜靜雞偷襲，官渡個圍可以即刻解開；如果猶豫到天光，我條命就玩完喇。」",
       requireFlags: [],
       choices: [
         {
@@ -94,7 +94,7 @@ window.SCENARIOS.caocao = {
       stage: 2,
       year: 207,
       character: "郭嘉",
-      dialogue: "袁氏殘部投奔烏桓，邊患未已。郭嘉力主輕兵出盧龍塞，襲柳城於不備。諸將皆言道遠糧難，宜持重緩圖。",
+      dialogue: "袁紹啲敗兵走去投靠烏桓，邊境禍患未完。郭嘉力主派輕兵出盧龍塞，趁柳城冇防備去偷襲；班將領就全部話路途咁遠、糧草難運，應該穩陣啲慢慢圖謀。",
       requireFlags: [],
       choices: [
         {
@@ -116,7 +116,7 @@ window.SCENARIOS.caocao = {
       stage: 2,
       year: 207,
       character: "郭嘉",
-      dialogue: "奉孝吐血不起，仍憑几而言：「南征之機，稍縱即逝。」醫者卻曰，若再鞍馬勞頓，此命不過旬日。主公當如何取捨？",
+      dialogue: "奉孝吐血起唔到身，依然挨住張矮枱講：「向南征伐嘅時機，一閃即逝。」但大夫就話，如果再騎馬奔波勞碌，呢條命過唔到十日。主公應該點樣揀？",
       requireFlags: [],
       choices: [
         {
@@ -138,7 +138,7 @@ window.SCENARIOS.caocao = {
       stage: 3,
       year: 208,
       character: "龐統",
-      dialogue: "龐統進言：「曹軍不習水戰。若以鐵索連舟，則如履平地，可避風浪。」帳中亦有人低語：江上風烈，連環最怕火攻。",
+      dialogue: "龐統進言：「曹軍唔熟水戰，如果用鐵鏈鎖埋啲船，就會好似行平地咁，避得開風浪。」營帳入面亦有人細細聲講：江上面好大風，鎖埋一齊最驚火攻。",
       requireFlags: [],
       choices: [
         {
@@ -166,7 +166,7 @@ window.SCENARIOS.caocao = {
       stage: 3,
       year: 208,
       character: "程昱",
-      dialogue: "東南風起，東吳火船順風而來。程昱急入帳：「連環之舟，最怕一炬。主公是解索西撤，還是反燒其營？」",
+      dialogue: "東南風起，東吳啲火船順住風吹過嚟。程昱急住入營帳：「鎖埋一齊啲船，最驚一把火燒著，主公係解開鐵鏈向西撤退，定係掉轉頭燒返佢哋個營？」",
       requireFlags: [],
       choices: [
         {
@@ -194,7 +194,7 @@ window.SCENARIOS.caocao = {
       stage: 4,
       year: 219,
       character: "夏侯惇",
-      dialogue: "夏侯惇率群臣進言：「主公功德巍巍，漢祚已盡。請正大位，以安天下。公若不許，何以服眾？」",
+      dialogue: "夏侯惇帶住班群臣進言：「主公功德咁高，漢朝氣數已盡，請登基做皇帝，安撫天下。主公如果唔答應，點可以服眾？」",
       requireFlags: [],
       choices: [
         {
@@ -216,7 +216,7 @@ window.SCENARIOS.caocao = {
       stage: 4,
       year: 220,
       character: "賈詡",
-      dialogue: "賈詡進策：「江南未定。若奉孝仍在，必請乘其內隙，一鼓而收荊揚。主公欲盡全國力南下，還是先安北方、留待後世？」",
+      dialogue: "賈詡獻計：「江南未平定，如果奉孝仲喺度，實會請命趁佢哋內部有牙齒印，一鼓作氣收復荊州同揚州。主公想用盡全國力量向南打，定係安頓好北方先，留返畀後世？」",
       requireFlags: [],
       choices: [
         {

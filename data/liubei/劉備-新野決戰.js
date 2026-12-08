@@ -13,25 +13,25 @@
         needsAdvisor: true,
         character: "劉備",
         title: "新野要燒",
-        dialogue: "曹操大軍壓到新野外。有人話燒城再走，有人話先送街坊。",
+        dialogue: "曹操大軍壓到埋新野出面。有人話燒咗座城先走，有人話送走班街坊先。",
         entryCheck: {
           hasFlags: ["wild_path"],
           pass: {
             character: "劉備",
-            title: "火器先響",
-            dialogue: "曹操壓到新野。出山嗰個人如果仲喺，就可以用佢嘅方法。你亦可以先送百姓。",
+            title: "火器炸先",
+            dialogue: "曹操壓到埋新野。出山嗰個人如果仲喺度，就可以用佢嗰招；你亦可以安排班百姓走先。",
             voice: [
               {
                 has: ["李鐵"],
                 lacks: ["胡三"],
                 character: "李鐵",
-                dialogue: "曹操壓到新野。李鐵話可以炸開西門再走。"
+                dialogue: "曹操壓到埋新野。李鐵話可以炸開西門先走。"
               },
               {
                 has: ["胡三"],
                 lacks: ["李鐵"],
                 character: "胡三",
-                dialogue: "曹操壓到新野。胡三話西門可以堆酒壇放火再走。你亦可以先送百姓。"
+                dialogue: "曹操壓到埋新野。胡三話可以喺西門堆滿酒壇，放火再走；你亦可以安排班百姓走先。"
               }
             ],
             choices: [
@@ -50,8 +50,8 @@
             ]
           }
         },
-        planDialogue: "城下有幾個人都想出計。燒城係孔明先至有。你揀一個聽。",
-        planTitle: "新野用邊個嘅計",
+        planDialogue: "城出面有幾個人都想出計，得孔明先有燒城呢條計。你揀一個嚟聽。",
+        planTitle: "新野用邊個條計",
         planMore: opt("再聽另一個軍師", { prestige: 1 }, "p4_more"),
         planTail: opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] }),
         planExtras: [
@@ -61,8 +61,8 @@
           {
             need: "諸葛亮",
             character: "諸葛亮",
-            title: "新野要燒",
-            dialogue: "曹操大軍壓到新野外。諸葛亮話可以燒城再走，或者先送街坊。",
+            title: "新野要放火燒",
+            dialogue: "曹操大軍壓到埋新野出面。諸葛亮話可以燒咗座城再走，或者送走班街坊先。",
             choice: opt("燒新野，帶人過河", { army: -900, people: 1, food: -3, prestige: 2 }, "p4_flee", {
               flags: ["burned_xinye"],
               map: { xinye: "cao", fancheng: "cao" }
@@ -71,29 +71,29 @@
           {
             need: "龐統",
             character: "龐統",
-            title: "窄巷守險",
-            dialogue: "曹操壓到新野。龐統話呢座城唔好燒。巷窄，可以引佢入嚟再夾。",
+            title: "窄巷守住險要",
+            dialogue: "曹操壓到埋新野。龐統話呢座城唔好燒，啲巷仔咁窄，可以引佢入嚟再夾擊。",
             choice: opt("龐統守險，唔燒城", { army: -200, prestige: 1 }, "p4_pangtong", { flags: ["pang_xinye"] })
           },
           {
             need: "徐庶",
             character: "徐庶",
-            title: "糧先走",
-            dialogue: "曹操壓到新野。徐庶話米比城重要。",
+            title: "搬走啲糧先",
+            dialogue: "曹操壓到埋新野。徐庶話啲米緊要過座城。",
             choice: opt("徐庶搬糧，城可以後算", { food: 2, army: -200, people: 1 }, "p4_xushu", { flags: ["xu_xinye"] })
           },
           {
             need: "法正",
             character: "法正",
-            title: "小路出城",
-            dialogue: "曹操壓到新野。法正話正門唔好硬碰。呢條計有兩條路：小路出城，唔放火；或者閉城堅守。",
+            title: "走暗路出城",
+            dialogue: "曹操壓到埋新野。法正話正門唔好硬碰硬。呢條計有兩個做法：行暗路出城唔放火，或者閂埋城門死守。",
             choice: opt("法正帶你行小路", { army: -200, prestige: 1 }, "p4_fazheng", { flags: ["fa_xinye"] })
           },
           {
             need: "司馬徽",
             character: "司馬徽",
-            title: "收火守城",
-            dialogue: "曹操壓到新野。水鏡話火會燒返街坊。收起火把，再算守唔守。",
+            title: "收起啲火守城",
+            dialogue: "曹操壓到埋新野。水鏡話放火會燒返自己街坊。收起啲火把，先再諗守唔守得住。",
             choice: opt("水鏡叫你收火", { people: 2, food: -1 }, "p4_sima", { flags: ["sima_xinye"] })
           }
         ],
@@ -108,7 +108,7 @@
         year: 208,
         character: "劉備",
         title: "另一個計",
-        dialogue: "頭兩個講完。仲有人想講新野點算。",
+        dialogue: "前面兩個講完喇，仲有人想講新野點算。",
         planSource: "p4_fire",
         planOffset: 2,
         planDialogue: "仲有人想出計。你揀一個。",
@@ -127,7 +127,7 @@
         year: 208,
         character: "劉備",
         title: "最後一個計",
-        dialogue: "最後嗰個仲未講新野點算。",
+        dialogue: "最後嗰個仲未講新野應該點算。",
         planSource: "p4_fire",
         planOffset: 4,
         planExtras: [
@@ -143,7 +143,7 @@
         year: 208,
         character: "龐統",
         title: "窄巷守險",
-        dialogue: "龐統話新野唔好燒。巷窄，引曹軍入嚟再夾，或者守到佢自己退。",
+        dialogue: "龐統話新野唔好燒，啲巷仔咁窄，引曹軍入嚟再夾擊，或者頂到佢哋自己退返去。",
         choices: [
           opt("巷尾撤走，城唔燒", { army: -400, people: 1, food: 1 }, "p4_xiang", {
             flags: ["pang_leave"],
@@ -158,7 +158,7 @@
         year: 208,
         character: "徐庶",
         title: "糧先走",
-        dialogue: "徐庶話米比城重要。你搬糧，人可以跟住走，亦可以搬完再守一陣。",
+        dialogue: "徐庶話啲米緊要過座城。你搬走啲糧，啲人可以跟住走，亦可以搬完再頂一陣先。",
         choices: [
           opt("帶糧離開，屋唔燒", { food: 5, army: -300, people: 2 }, "p4_xiang", {
             flags: ["xu_leave"],
@@ -172,7 +172,7 @@
         year: 208,
         character: "法正",
         title: "小路定守城",
-        dialogue: "正門唔好硬碰。我有兩條計。一條係小路出城，唔放火。另一條係閉城堅守，糧同人收進城，等曹軍糧盡。兩條都係我出嘅。守得住，就要睇你喺城裡做咗幾多準備。",
+        dialogue: "正門唔好硬碰硬。我有兩條計：一條係走暗路出城，唔放火；另一條係閂埋城門死守，將啲糧同人收返入城，等曹軍斷糧。兩條都係我諗出嚟嘅。守唔守得住，就要睇你喺城入面做咗幾多準備。",
         choices: [
           opt("小路出城，唔燒屋", { army: -200, prestige: 1, people: 1 }, "p4_xiang", {
             flags: ["fa_path"],
@@ -191,7 +191,7 @@
         year: 208,
         character: "司馬徽",
         title: "收火守城",
-        dialogue: "水鏡話火會燒返街坊。收起火把。你可以先送人。",
+        dialogue: "水鏡話放火會燒返自己街坊，收起啲火把。你可以安排啲人走先。",
         choices: [
           opt("送街坊，自己殿後", { army: -300, people: 3, food: -1 }, "p4_people", { flags: ["led_people"] })
         ]
@@ -207,10 +207,10 @@
         whenGone: {
           "關羽": {
             character: "劉備",
-            dialogue: "關羽已經戰死，白河只剩殘兵。上游有水，卻再沒有人守閘。你可以快馬走，亦可以拆渡口擋一擋。"
+            dialogue: "關羽已經戰死咗，白河得返啲殘兵。上游雖然有水，但已經冇人守住水閘。你可以快馬走佬，亦可以拆咗個渡口擋一擋。"
           }
         },
-        dialogue: "關羽守住白河。上游有水，可以淹追兵；你亦可以快馬走，唔再回頭。",
+        dialogue: "關羽守住白河。上游有水，可以決堤淹浸啲追兵；你亦可以快馬走佬，唔好再回頭。",
         choices: [
           opt("開水淹追兵", { army: -300, prestige: 2, food: -1 }, "p4_xiang", {
             flags: ["flooded_baihe"],
@@ -231,10 +231,10 @@
         whenGone: {
           "張飛": {
             character: "劉備",
-            dialogue: "張飛已經戰死。巷口換咗殘兵擋人。城守唔住，你要突圍，定係留一隊斷後。"
+            dialogue: "張飛已經戰死咗，巷口換咗班殘兵頂住。座城守唔住，你要揀突圍走，定係留一隊人喺後面斷後？"
           }
         },
-        dialogue: "張飛喺巷口擋人。城守唔住，你要突圍，定係留一隊斷後。",
+        dialogue: "張飛喺巷口頂住。座城守唔住，你要揀突圍走，定係留一隊人喺後面斷後？",
         choices: [
           opt("突圍出西門", { army: -800, prestige: 1 }, "p4_xiang", { flags: ["broke_out"], map: { xinye: "cao" } }),
           opt("留下斷後再走", { army: -1200, people: 1, prestige: 2 }, "p4_xiang", {
@@ -252,7 +252,7 @@
         special: "fork",
         character: "劉備",
         title: "帶街坊走",
-        dialogue: "老百姓拖老攜幼跟住你。行慢就護到人，行快就要分兵斷後。新野城已經保唔住。",
+        dialogue: "班街坊拖男帶女跟住你。行慢啲就護到佢哋，行快啲就要分兵斷後。新野城已經保唔住喇。",
         choices: [
           opt("慢行，邊個都唔好丟", { army: -200, people: 2, food: -3, prestige: 2 }, "p4_xiang", { map: { xinye: "cao" } }),
           opt("分兵斷後，大隊先走", { army: -700, people: 1, prestige: 1 }, "p4_xiang", {
@@ -271,7 +271,7 @@
         title: "襄陽城下",
         setHere: "xiangyang",
         setControl: { xiangyang: "cao", xinye: "cao" },
-        dialogue: "襄陽城門關住。劉琮已經降曹。你可以叫門、繞城走，或者搶一隊曹軍糧再走。",
+        dialogue: "襄陽城門閂實咗，劉琮已經投降曹操。你可以去嗌門、繞住座城走，或者打劫一隊曹軍糧草先走。",
         choices: [
           opt("叫門，話你係劉使君", { people: -1, prestige: -1, army: -200 }, "p4_refused", { flags: ["knocked_xiang"] }),
           opt("唔入城，直走當陽", { army: 100, people: 1, food: -2 }, null, { flags: ["skipped_xiang"] }),
@@ -285,12 +285,12 @@
         character: "劉備",
         title: "城門不開",
         setHere: "xiangyang",
-        dialogue: "叫到半夜，城上先應你。劉琮已經降曹，門唔開。十萬百姓坐喺城外，火把照住一張張面。帳裡冇孔明，冇人敢另出一條路。你可以帶住百姓照舊走當陽，或者再求一次。",
+        dialogue: "嗌到半夜，城樓上面先至有人應你。劉琮已經降曹，度門唔會開。十萬百姓坐喺城出面，火把照住一張張面孔。營帳入面冇孔明，冇人敢另外諗條路出嚟。你可以帶住啲百姓照舊向當陽走，或者再求多一次。",
         voice: [
           {
             has: ["諸葛亮"],
             character: "諸葛亮",
-            dialogue: "叫到半夜，城上先應你。劉琮已經降曹，門唔開。十萬百姓坐喺城外，火把照住一張張面。孔明拉你去暗處：照舊向東南走，曹操騎兵會喺當陽追上你。佢要你把百姓交俾張飛，旌旗打響，引開主力；你自己帶精騎熄燈，沿漢水支流西走。"
+            dialogue: "嗌到半夜，城樓上面先至有人應你。劉琮已經降曹，度門唔會開。十萬百姓坐喺城出面，火把照住一張張面孔。孔明拉你去埋一邊暗處，話如果照舊向東南走，曹操騎兵實會喺當陽追到你。佢叫你將班百姓交畀張飛，敲鑼打鼓揚起旗號引開主力；你自己就帶精銳騎兵熄晒燈，沿住漢水支流向西走。"
           }
         ],
         choices: [
@@ -311,7 +311,7 @@
         title: "新野守住",
         setHere: "xinye",
         setControl: { xinye: "liubei" },
-        dialogue: "城牆頂住。曹軍前鋒衝咗三次都未入到城。新野仲係你嘅，街坊未走，糧倉都仲喺。你可以反擊、守倉，或者上城安民。",
+        dialogue: "城牆頂得住，曹軍前鋒衝咗三次都攻唔入座城。新野仲係你嘅，街坊未走，糧倉都仲喺度。你可以揀反擊、守住個糧倉，或者上城牆安撫街坊。",
         choices: [
           opt("反擊曹軍前鋒", { army: -500, prestige: 2 }, "p4_counter", { flags: ["counter_cao"] }),
           opt("守住糧倉，唔俾人搶", { food: 3, army: -200, people: 1 }, "p4_held_after", { flags: ["saved_granary"], guardGranary: true }),
@@ -329,10 +329,10 @@
         whenGone: {
           "張飛": {
             character: "劉備",
-            dialogue: "張飛已經戰死。你自己帶人衝出城門。曹軍前隊亂咗一截，未有後軍跟上。你可以追一小段，或者收兵回城。"
+            dialogue: "張飛已經戰死咗。你自己帶人衝出城門，曹軍前鋒亂咗一陣，後面啲大軍未跟得切。你可以追一小段路，或者收兵返入城。"
           }
         },
-        dialogue: "張飛帶人衝出城門。曹軍前隊亂咗一截，未有後軍跟上。你可以追一小段，或者收兵回城。",
+        dialogue: "張飛帶人衝出城門，曹軍前鋒亂咗一陣，後面啲大軍未跟得切。你可以追一小段路，或者收兵返入城。",
         choices: [
           opt("追一小段就收", { army: -300, prestige: 2, food: 1 }, "p4_held_after", { flags: ["chased_vanguard"] }),
           opt("收兵，城門即刻關", { army: 100, people: 1 }, "p4_held_after")
@@ -346,19 +346,19 @@
         title: "新野未失",
         setHere: "xinye",
         setControl: { xinye: "liubei" },
-        dialogue: "曹操大軍未散，但新野今晚仲亮住燈。你可以補城、分糧，或者派人探曹軍下一程。下一仗你由城裡出，唔使帶住街坊逃去長坂。",
+        dialogue: "曹操大軍未散，但新野今晚仲著住燈。你可以修補城防、分發糧草，或者派人去探吓曹軍下一步點行。下一場仗你由城入面出擊，唔使帶住班街坊逃去長坂。",
         choices: [
           opt("補城牆，等下一輪", { army: 200, people: 1, food: -2 }, null, { flags: ["repaired_xinye"] }),
           opt("開倉分糧，街坊先穩", { people: 2, food: -3, prestige: 1 }, null),
           opt("派人探曹軍下一程", { army: -100, prestige: 1 }, null, { flags: ["scouted_cao"] })
         ]
       },
-wake("die_xinye_guan", 4, 208, "關羽白河戰死", "白河水一開，關羽冇再上到岸。營裡先靜咗好耐。", "p4_xiang", "兄弟暴怒，反撲一陣"),
-wake("die_xinye_fei", 4, 208, "張飛巷戰戰死", "張飛留喺新野巷口斷後，再冇人見佢出城。", "p4_xiang", "兄弟暴怒，反撲一陣"),
-wake("die_xinye_zhao", 4, 208, "趙雲斷後戰死", "趙雲分兵斷後，盾都碎埋，人冇跟住大隊。", "p4_xiang", "少咗子龍，逼住改打法"),
-wake("die_lei_xinye", 4, 208, "李鐵火雷戰死", "火雷炸開西門，李鐵企得太近，再冇走出新野。", "p4_xiang", "少咗匠人，逼住改打法"),
-wake("die_hu_xinye", 4, 208, "胡三守城戰死", "城牆守唔住。胡三留喺最後一排，再冇跟大隊。", "p4_xiang", "少咗奇人，逼住改打法"),
-wake("die_hu_hold", 4, 208, "胡三守城戰死", "胡三留喺城牆上面。亂陣擋完一輪，人就冇再落城。新野仲係你嘅。", "p4_hold_win", "少咗奇人，逼住改打法"),
-wake("die_lei_hold", 4, 208, "李鐵守城戰死", "李鐵留喺城牆上面。火器擋完一輪，人就冇再落城。新野仲係你嘅。", "p4_hold_win", "少咗匠人，逼住改打法")
+wake("die_xinye_guan", 4, 208, "關羽白河戰死", "白河水閘一開，關羽就冇再上返岸，營帳入面靜咗好耐。", "p4_xiang", "兄弟暴怒，反撲一陣"),
+wake("die_xinye_fei", 4, 208, "張飛巷戰戰死", "張飛留喺新野巷口斷後，再冇人見過佢行出城。", "p4_xiang", "兄弟暴怒，反撲一陣"),
+wake("die_xinye_zhao", 4, 208, "趙雲斷後戰死", "趙雲分兵斷後，連塊盾都碎埋，人冇跟住大隊。", "p4_xiang", "少咗子龍，逼住改打法"),
+wake("die_lei_xinye", 4, 208, "李鐵火雷戰死", "火雷炸開西門，李鐵企得太近，冇再行得出新野。", "p4_xiang", "少咗匠人，逼住改打法"),
+wake("die_hu_xinye", 4, 208, "胡三守城戰死", "道城牆守唔住，胡三留喺最後嗰排，冇再跟住大隊。", "p4_xiang", "少咗奇人，逼住改打法"),
+wake("die_hu_hold", 4, 208, "胡三守城戰死", "胡三留喺城牆上面，亂陣頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗奇人，逼住改打法"),
+wake("die_lei_hold", 4, 208, "李鐵守城戰死", "李鐵留喺城牆上面，火器頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗匠人，逼住改打法")
   ]);
 })();

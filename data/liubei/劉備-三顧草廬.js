@@ -10,7 +10,7 @@
         year: 207,
         character: "諸葛亮",
         title: "三顧草廬",
-        dialogue: "你第三次行到草廬門前。入面有人彈琴，門還未開。",
+        dialogue: "你第三次行到草廬門口。入面有人彈緊琴，度門仲未開。",
         entryCheck: {
           tests: [
             { stat: "people", gte: 60 },
@@ -19,7 +19,7 @@
           pass: {
             setFlags: ["zhuge_accept"],
             addRoster: ["諸葛亮"],
-            dialogue: "諸葛亮開門，睇完你身後嗰班肯跟你嘅街坊。佢收起扇：「新野真係有人信你，個名亦立咗。我出山。」",
+            dialogue: "諸葛亮打開門，望完你身後嗰班肯跟你嘅街坊，佢收起把扇：「新野真係有人信你，個名亦穩陣。好啦 ! 我出山。」",
             choices: [
               opt("請孔明即刻睇曹操點打", { army: 100, people: 1, food: -2, prestige: 2 }, "p2_plan", { flags: ["listen_zhuge"], holdStep: 4, policyLabel: "準備・請賢完成" }),
               opt("請佢先安頓新野百姓", { people: 2, food: 2, prestige: 1 }, "p2_plan", {
@@ -60,7 +60,7 @@
         year: 207,
         character: "諸葛亮",
         title: "改日再訪",
-        dialogue: "你依先前約，再上隆中。諸葛亮立喺門前：「你差嘅一截，而家補咗未？門，我仍然要睇新野有冇人信你，同你個名立咗未。只呢一次。」",
+        dialogue: "你照返之前嘅約定，再上隆中。諸葛亮企喺門口：「你爭嗰一截，依家補返未？度門開唔開，我依然要睇新野有冇人信你，同你個名立咗未。得呢一次機會。」",
         choices: [
           opt("再貼安民榜，把名做響", { army: 300, people: 2, food: 2, prestige: 1 }, "p2_visits", {
             policy: { track: "anmin", delta: 1 },
@@ -153,7 +153,7 @@
         character: "張飛",
         title: "兄弟自己頂",
         requireFlags: ["zhuge_refused"],
-        dialogue: "草廬門掩返。你冇再請人。關羽、張飛、趙雲圍住你。下一場仗冇人獻策。",
+        dialogue: "草廬度門掩返埋。你冇再請人。關羽、張飛、趙雲圍埋喺你身邊。下一場仗冇人幫你出計。",
         choices: [
           opt("叫兄弟聽令", { army: 300, prestige: 1 }, "p2_ready", { flags: ["brothers_ready"] }),
           opt("自己默好打法", { army: 200, food: 1 }, "p2_ready"),
@@ -166,7 +166,7 @@
         year: 208,
         character: "趙雲",
         title: "曹軍探子",
-        dialogue: "趙雲捉到一個曹操探子。個探子話大軍已經過河，新野係第一口。你點處理佢，博望坡就點開場。",
+        dialogue: "趙雲捉到隻曹操探子。個探子話大軍已經過咗河，新野係頭啖湯。你點處置佢，博望坡就點開波。",
         choices: [
           opt("放佢走，叫佢帶話：新野有備", { people: 2, prestige: -1 }, null, {
             flags: ["spared_spy"],
