@@ -46,6 +46,20 @@
       choice.deathNext = extra.death.next || "";
       if (extra.death.holdNext) choice.deathHoldNext = extra.death.holdNext;
     }
+    if (extra.routeLiving && extra.routeLiving.name) {
+      choice.routeLiving = {
+        name: extra.routeLiving.name,
+        yes: extra.routeLiving.yes || "",
+        no: extra.routeLiving.no || ""
+      };
+    }
+    if (extra.fork && typeof extra.fork.chance === "number") {
+      choice.fork = {
+        chance: extra.fork.chance,
+        failNext: extra.fork.failNext || "",
+        failFlags: extra.fork.failFlags ? extra.fork.failFlags.slice() : []
+      };
+    }
     return choice;
   }
 
@@ -566,7 +580,9 @@
       { stage: 5, name: "長坂坡", heldName: "新野出兵", startEventId: "p5_changban", here: "changban" },
       { stage: 6, name: "退守江夏", heldName: "帶城南下", startEventId: "p6_jiangxia", here: "jiangxia" },
       { stage: 7, name: "舌戰群儒", heldName: "以城會孫權", startEventId: "p7_chai", here: "chaisang" },
+      { stage: 7.5, name: "東吳獨戰", startEventId: "sw_open", here: "jiangxia" },
       { stage: 8, name: "柴桑結盟", heldName: "兩城結盟", startEventId: "p8_prep", here: "chaisang" },
+      { stage: 8.5, name: "草船借箭", startEventId: "p8b_order", here: "chibi" },
       { stage: 9, name: "赤壁佈陣", startEventId: "p9_chain", here: "chibi" },
       { stage: 10, name: "赤壁之戰", startEventId: "p10_battle", here: "chibi" },
       { stage: 11, name: "暗渡漢水", startEventId: "p11_split", here: "xiangyang" },
@@ -844,11 +860,36 @@
     "p7_quan",
     "p7_yu",
     "p7_hall",
+    "sw_open",
+    "sw_watch1",
+    "sw_watch2",
+    "sw_watch_fork",
+    "sw_aid1",
+    "sw_aid2",
+    "sw_aid_fork",
+    "sw_win_watch",
+    "sw_win_aid",
+    "sw_lose_watch",
+    "sw_lose_aid",
+    "sw_lose_after",
     "p8_prep",
     "p8_water",
     "p8_poach",
     "p8_split",
     "p8_eve",
+    "p8b_order",
+    "p8b_plan",
+    "p8b_fog",
+    "p8b_return",
+    "p8b_fail_fog",
+    "p8b_no_zhuge",
+    "p8b_no_zhuge_result",
+    "av_void",
+    "av_beg",
+    "av_beg_terms",
+    "av_retreat",
+    "av_follow",
+    "av_solo_gate",
     "p9_chain",
     "p9_wind",
     "p9_grain",

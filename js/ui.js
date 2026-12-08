@@ -1382,16 +1382,21 @@
     "ins6_ahai", "ins6_rain",
     "p6_from_xinye", "p6_south_meet", "p6_jiangxia", "p6_qi", "p6_own", "p6_levy", "p6_meet",
     "beat_led_qi", "beat_led_meet",
-    "p15_ash", "p15_sun", "p15_city", "p15_fork"
+    "p15_ash", "p15_sun", "p15_city", "p15_fork",
+    "sw_open", "sw_watch1", "sw_watch2", "sw_watch_fork", "sw_win_watch", "sw_win_aid",
+    "sw_lose_watch", "sw_lose_aid", "sw_lose_after", "av_retreat"
   ], "jiangxia");
   paintScenes([
     "ins7_tea", "ins7_gate",
     "p7_city_name", "p7_city_hall", "p7_chai", "p7_debate", "p7_quan", "p7_yu", "p7_hall",
+    "av_void", "av_beg", "av_beg_terms", "av_follow", "av_solo_gate",
     "p8_grain_ship", "p8_two_cities", "p8_prep", "p8_split",
     "beat_ally_prep", "beat_ally_cities", "beat_zhuge_prep", "beat_zhuge_cities"
   ], "chaisang");
   paintScenes([
     "p8_water", "p8_poach", "p8_eve", "ins8_boat", "ins8_rite",
+    "sw_aid1", "sw_aid2", "sw_aid_fork",
+    "p8b_order", "p8b_plan", "p8b_fog", "p8b_return", "p8b_fail_fog", "p8b_no_zhuge", "p8b_no_zhuge_result",
     "ins9_bet", "ins9_shot",
     "p9_chain", "p9_wind", "p9_grain", "p9_fake", "p9_ready",
     "die_pang_oil", "die_huang_grain", "die_fa_fake", "die_lei_chibi", "die_hu_chibi",

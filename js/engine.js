@@ -970,10 +970,16 @@
       guard += 1;
     }
     if (choice.recruit && state.fallen.indexOf(choice.recruit) !== -1 && choice.ifGone) {
-      return overlayGone(choice, choice.ifGone);
+      choice = overlayGone(choice, choice.ifGone);
+    } else if (choice.recruit && choice.fallback && personUnavailable(choice.recruit)) {
+      choice = overlayFallback(choice);
     }
-    if (!choice.recruit || !choice.fallback || !personUnavailable(choice.recruit)) return choice;
-    return overlayFallback(choice);
+    if (choice && choice.routeLiving && choice.routeLiving.name) {
+      var routed = copyChoice(choice);
+      routed.nextEventId = living(choice.routeLiving.name) ? choice.routeLiving.yes : choice.routeLiving.no;
+      return routed;
+    }
+    return choice;
   }
 
   function copyNames(list) {
@@ -1249,6 +1255,33 @@
     return book && book[key] ? book[key] : "";
   }
 
+  function applyAppend(view, event) {
+    var list = event && event.append;
+    if (!view || !list || !list.length) return;
+    var i;
+    for (i = 0; i < list.length; i++) {
+      var line = list[i];
+      if (!line || !line.text) continue;
+      if (line.hasFlags && !hasAllFlags(line.hasFlags)) continue;
+      if (line.hasAny && !hasAnyFlag(line.hasAny)) continue;
+      if (line.has && !allLiving(line.has)) continue;
+      if (line.lacks && anyLiving(line.lacks)) continue;
+      view.dialogue += line.text;
+    }
+  }
+
+  function applyAidForkLine(view, event) {
+    if (!event || event.id !== "sw_aid_fork") return;
+    if (!hasFlag("aid_feint")) return;
+    if (!hasFlag("aid_burn_grain") && !hasFlag("aid_intel")) return;
+    view.choices = (view.choices || []).map(function (choice) {
+      if (!choiceHasFlag(choice, "aid_helped_wu")) return choice;
+      var next = copyChoice(choice);
+      next.afterLine = { who: "劉備", text: "第二拍令火勢更穩。" };
+      return next;
+    });
+  }
+
   function applyFollowupView(view, event) {
     if (!event || !event.follow) return;
     var key = event.follow;
@@ -1318,20 +1351,26 @@
     }
     if (key === "p15_ash") {
       view.character = living("諸葛亮") ? "諸葛亮" : "劉備";
-      var ash = hasFlag("raid_ambushed") ? "raid" : (hasFlag("bitter_fight") ? "melee" : "fire");
-      view.dialogue = scriptLine(event, living("諸葛亮") ? ash : ash + "solo");
+      var coldAsh = coldRiver("ash");
+      if (coldAsh) view.dialogue = scriptLine(event, coldAsh);
+      else {
+        var ash = hasFlag("raid_ambushed") ? "raid" : (hasFlag("bitter_fight") ? "melee" : "fire");
+        view.dialogue = scriptLine(event, living("諸葛亮") ? ash : ash + "solo");
+      }
       if (hasFlag("held_xinye")) view.dialogue += scriptLine(event, "held");
       if (hasFlag("held_jiangxia")) view.dialogue += scriptLine(event, "jx");
     }
     if (key === "p15_sun") {
       view.character = living("諸葛亮") ? "諸葛亮" : "劉備";
-      if (hasFlag("asked_yu_next")) view.dialogue = scriptLine(event, living("諸葛亮") ? "asked" : "askedSolo");
+      var coldSun = coldRiver("sun");
+      if (coldSun) view.dialogue = scriptLine(event, coldSun);
+      else if (hasFlag("asked_yu_next")) view.dialogue = scriptLine(event, living("諸葛亮") ? "asked" : "askedSolo");
       else view.dialogue = scriptLine(event, living("諸葛亮") ? "main" : "solo");
-      if (hasFlag("broke_alliance")) view.dialogue += scriptLine(event, "broke");
+      if (!coldSun && hasFlag("broke_alliance")) view.dialogue += scriptLine(event, "broke");
       if (hasFlag("probed_north")) view.dialogue += scriptLine(event, "probed");
       if (hasFlag("yu_leads")) view.dialogue += scriptLine(event, "leads");
       if (hasFlag("argued_yu")) view.dialogue += scriptLine(event, "argued");
-      if (hasFlag("solo_war")) view.dialogue += scriptLine(event, "soloWar");
+      if (!coldSun && hasFlag("solo_war")) view.dialogue += scriptLine(event, "soloWar");
     }
     if (key === "p15_city") {
       view.dialogue = scriptLine(event, hasFlag("held_xinye") ? "held" : "plain");
@@ -1407,8 +1446,13 @@
       }
     }
     if (key === "p16_wu") {
-      if (hasFlag("broke_alliance")) view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wroteBroke") : scriptLine(event, "mainBroke");
+      var toneNow = toneBucket();
+      if (toneNow === "aid") view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wroteAid") : scriptLine(event, "mainAid");
+      else if (toneNow === "alone") view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wroteAlone") : scriptLine(event, "mainAlone");
+      else if (toneNow === "off") view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wroteOff") : scriptLine(event, "mainOff");
+      else if (hasFlag("broke_alliance")) view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wroteBroke") : scriptLine(event, "mainBroke");
       else view.dialogue = hasFlag("wrote_wu") ? scriptLine(event, "wrote") : scriptLine(event, "main");
+      view.dialogue = insertBeforeYield(view.dialogue);
       if (hasFlag("shared_gates") || hasFlag("man_settled")) view.dialogue += scriptLine(event, "shared");
       if (hasFlag("fei_core") || hasFlag("gave_fei_gate")) view.dialogue += scriptLine(event, "core");
       if (hasFlag("went_to_fei")) view.dialogue += scriptLine(event, "went");
@@ -1418,8 +1462,14 @@
     }
     if (key === "p16_gate") {
       var group = hasFlag("parley_wu") ? "parley" : (hasFlag("strike_wu") ? "strike" : "hold");
-      view.dialogue = scriptLine(event, group);
-      if (group === "parley" && hasFlag("broke_alliance")) view.dialogue = scriptLine(event, "parleyBroke");
+      var gateTone = toneBucket();
+      if (group === "parley" && gateTone === "aid") view.dialogue = scriptLine(event, "parleyAid");
+      else if (group === "parley" && gateTone === "alone") view.dialogue = scriptLine(event, "parleyAlone");
+      else if (group === "parley" && gateTone === "off") view.dialogue = scriptLine(event, "parleyOff");
+      else view.dialogue = scriptLine(event, group);
+      if (group === "parley" && !gateTone && hasFlag("broke_alliance")) view.dialogue = scriptLine(event, "parleyBroke");
+      if (group === "parley" && gateTone === "aid" && hasFlag("claimed_no_merit")) view.dialogue += scriptLine(event, "noMerit");
+      if (group === "parley" && (hasFlag("alliance_harsh") || hasFlag("begged_alliance"))) view.dialogue += scriptLine(event, "harshDue");
       view.choices = (view.choices || []).filter(function (choice) {
         if (!choice || choice.gateGroup !== group) return false;
         if (choice.needFlags && !hasAllFlags(choice.needFlags)) return false;
@@ -1445,6 +1495,138 @@
       });
     }
     tuneBrokeHall(view, event);
+    applyWuChoiceTone(view, event);
+  }
+
+  function coldRiver(which) {
+    if (hasFlag("wu_lost_chibi") && hasFlag("aid_failed")) return which === "ash" ? "coldLoseAid" : "sunLoseAid";
+    if (hasFlag("wu_lost_chibi")) return which === "ash" ? "coldLose" : "sunLose";
+    if (hasFlag("wu_won_alone") && hasFlag("aid_helped_wu")) return which === "ash" ? "coldWinAid" : "sunWinAid";
+    if (hasFlag("wu_won_alone")) return which === "ash" ? "coldWin" : "sunWin";
+    if (hasFlag("retreated_jiangxia") && hasFlag("alliance_void")) return which === "ash" ? "coldRetreat" : "sunRetreat";
+    return "";
+  }
+
+  function toneBucket() {
+    if (hasFlag("wu_won_alone") && hasFlag("aid_helped_wu")) return "aid";
+    if (hasFlag("wu_won_alone")) return "alone";
+    if (hasFlag("chibi_wu_won_offscreen")) return "off";
+    return "";
+  }
+
+  function wuLightLines() {
+    var lines = [];
+    if (hasFlag("alliance_void")) lines.push("來使補一句：盟紙早就揭走，今日到城下，無緩和可講。");
+    if (hasFlag("alliance_harsh") || hasFlag("begged_alliance")) lines.push("來使挖苦：你求過續盟、讓過米同人前驅——而家仲想把城寫在自己帳上？");
+    if (hasFlag("followed_fireship") || hasFlag("degraded_ally")) lines.push("來使冷認：火船邊見過你降一格——唔等於今日有權分城。");
+    if (hasFlag("retreated_jiangxia")) lines.push("來使追問：赤壁你收旗返江夏，城點解忽然係你的？");
+    if (hasFlag("refused_harsh")) lines.push("來使私怨半句：當日條件你扔返過帥案，今日唔使再望客氣。");
+    if (lines.length > 2) return lines.slice(0, 2);
+    return lines;
+  }
+
+  function insertBeforeYield(text) {
+    var extra = wuLightLines().join("");
+    if (!extra) return text || "";
+    var mark = "交，定不交，仍要你答。";
+    var source = text || "";
+    var at = source.lastIndexOf(mark);
+    if (at === -1) return source + extra;
+    return source.slice(0, at) + extra + source.slice(at);
+  }
+
+  function choiceHasFlag(choice, name) {
+    var flags = choice && choice.setFlags ? choice.setFlags : [];
+    return flags.indexOf(name) !== -1;
+  }
+
+  function sourceEffectByFlag(event, name) {
+    var list = event && event.choices ? event.choices : [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (choiceHasFlag(list[i], name)) return list[i].effect || {};
+    }
+    return null;
+  }
+
+  function sourceEffectByJl(event, jlKind) {
+    var list = event && event.choices ? event.choices : [];
+    var i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i] && list[i].gateGroup === "parley" && list[i].jlKind === jlKind) return list[i].effect || {};
+    }
+    return null;
+  }
+
+  function paintToneChoice(choice, text, afterText, effect) {
+    var next = copyOpt(choice);
+    if (text) next.text = text;
+    if (afterText) next.afterLine = { who: "劉備", text: afterText };
+    if (effect) next.effect = effect;
+    return next;
+  }
+
+  /* 獨勝／有助／離線完勝只換對白同 afterLine，數值沿用原場。唔讀 broke。 */
+  function applyWuChoiceTone(view, event) {
+    var tone = toneBucket();
+    if (!tone || !event) return;
+    if (event.id === "p16_wu") {
+      view.choices = (view.choices || []).map(function (choice) {
+        if (!choice) return choice;
+        if (choiceHasFlag(choice, "parley_wu")) {
+          var parleyAfter = tone === "aid"
+            ? "我出城見使。城不交。助過唔等於有盟——開價只會更硬。"
+            : (tone === "off"
+              ? "我出城見使。城不交。完勝在佢哋那邊，開價只會硬。"
+              : "我出城見使。城不交。佢哋獨勝過一場，開價只會當我無功。");
+          return paintToneChoice(choice, "出城見使，唔交城，先聽收兵條件", parleyAfter, sourceEffectByFlag(event, "parley_wu"));
+        }
+        if (choiceHasFlag(choice, "strike_wu")) {
+          var strikeAfter = tone === "aid"
+            ? "與其等人圍實，不如我先出。有助無盟，呢一仗我仍當自己的仗。"
+            : (tone === "off"
+              ? "與其等人圍實，不如我先出。離線那一仗無我，呢一仗我自己打。"
+              : "與其等人圍實，不如我先出。冊上無我，呢一仗我就當自己的仗。");
+          return paintToneChoice(choice, "", strikeAfter, sourceEffectByFlag(event, "strike_wu"));
+        }
+        if (choiceHasFlag(choice, "hold_vs_wu")) {
+          var held = paintToneChoice(choice, "", "", sourceEffectByFlag(event, "hold_vs_wu"));
+          return held;
+        }
+        return choice;
+      });
+    }
+    if (event.id === "p16_gate" && hasFlag("parley_wu")) {
+      view.choices = (view.choices || []).map(function (choice) {
+        if (!choice || choice.gateGroup !== "parley") return choice;
+        var effect = sourceEffectByJl(event, choice.jlKind);
+        if (choice.jlKind === "rice") {
+          var riceAfter = tone === "aid"
+            ? "米我可以分一截。助過那一筆，換唔到城。"
+            : (tone === "off"
+              ? "米我可以分一截。城，仍然不寫在你的完勝帳上。"
+              : "米我可以分一截。城，仍然不寫在你的獨勝帳上。");
+          return paintToneChoice(choice, "開倉分一截米，城不交，換雙方收兵", riceAfter, effect);
+        }
+        if (choice.jlKind === "hold") {
+          var holdAfter = tone === "aid"
+            ? "話我聽完。知道也好，謝也好，我都不收。城同倉，我都不開。"
+            : (tone === "off"
+              ? "話我聽完。完勝係你的。城同倉，我都不開。呢席到此為止。"
+              : "話我聽完。獨勝係你的。城同倉，我都不開。呢席到此為止。");
+          return paintToneChoice(choice, "", holdAfter, effect);
+        }
+        if (choice.jlKind === "later") {
+          var laterAfter = tone === "aid"
+            ? "城今日是我的。日後再議，我認。有助無盟，我唔再提。你先退。"
+            : (tone === "off"
+              ? "城今日是我的。日後再議，我認這一句。完勝那一筆，我唔同你争。你先退。"
+              : "城今日是我的。日後再議，我認這一句。獨勝那一筆，我唔同你争。你先退。");
+          return paintToneChoice(choice, "", laterAfter, effect);
+        }
+        return choice;
+      });
+    }
   }
 
   function withBrokeEffect(choice, effect) {
@@ -1712,6 +1894,8 @@
     appendDeclareHold(view, event);
     ensureStageHold(view, event);
     applyFollowupView(view, event);
+    applyAppend(view, event);
+    applyAidForkLine(view, event);
     applyBannerSplit(view, event);
     relabelNightChild(view, event);
     applyDeathSubstitutes(view, event);
@@ -2101,7 +2285,35 @@
     });
   }
 
+  /* 談崩之後唔再滑入聯軍點兵、借箭或赤壁主線。 */
+  function skipCoalition(event) {
+    if (!event || !hasFlag("solo_war")) return event;
+    var id = event.id || "";
+    var blocked = id.indexOf("p8") === 0 || id.indexOf("p9_") === 0 || id.indexOf("p10_") === 0;
+    if (!blocked) return event;
+    if (state.historyIds.indexOf("sw_open") !== -1) return event;
+    var open = findEventById("sw_open");
+    return open || event;
+  }
+
+  var OFFSCREEN_CHIBI = "你熄燈西行之後，江東仍喺下流同北軍對住。東風夜起，焰沿連環船燒過去。曹營崩過一截，人馬奪路北退。呢一仗你無旗在冊、無船在陣——只係離線傳到山路嘅一句。最後標明：東吳打贏咗赤壁。";
+
+  /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。 */
+  function noteOffscreenChibi(event) {
+    if (!event || event.id !== "p11_shan") return;
+    if (!hasFlag("west_han") || hasFlag("chibi_wu_won_offscreen")) return;
+    if (state.historyIds.indexOf("p11_night") === -1) return;
+    addFlags(["chibi_wu_won_offscreen"]);
+    state.notices.unshift({
+      kind: "line",
+      kicker: "離線軍情",
+      title: "天下大事",
+      body: OFFSCREEN_CHIBI
+    });
+  }
+
   function presentEvent(event) {
+    event = skipCoalition(event);
     var lead = event && !event.beat ? leadingBeat(event) : null;
     var hostId = "";
     var previousId = state.currentEvent && state.currentEvent.id ? state.currentEvent.id : "";
@@ -2132,6 +2344,7 @@
     var achievementNote = onFollowupEntry(event);
     noteChapter(event);
     if (achievementNote) state.notices.unshift(achievementNote);
+    noteOffscreenChibi(event);
     if (state.ending) {
       state.currentEvent = null;
       return;
@@ -2751,7 +2964,12 @@
 
       clampStats();
       noteThresholds();
-      addFlags(choice.setFlags);
+      var flagsToAdd = choice.setFlags;
+      if (choice.fork && typeof choice.fork.chance === "number" && Math.random() < choice.fork.chance) {
+        nextOverride = choice.fork.failNext || nextOverride;
+        flagsToAdd = choice.fork.failFlags || [];
+      }
+      addFlags(flagsToAdd);
       if (choice.reopenZhuge) reopenZhuge();
       if (choice.decoyLeader) state.decoyLeader = choice.decoyLeader;
       applyPolicy(choice);

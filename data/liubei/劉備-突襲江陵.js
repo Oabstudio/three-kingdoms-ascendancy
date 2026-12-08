@@ -27,6 +27,9 @@
           }
         ],
         dialogue: "探子回嚟。曹操已經佔咗江陵，大軍順流東下，同周瑜喺赤壁對峙。你引開主力嗰隊，而家只剩敗訊。",
+        append: [
+          { hasFlags: ["chibi_wu_won_offscreen"], text: "離線軍情已經先到：東吳打贏咗赤壁。完勝帳在柴桑，你不在那一冊船上。" }
+        ],
         choices: [
           opt("由武陵殺出，直取江陵", { army: -500, food: -1 }, "p13_fall", { flags: ["struck_jiangling"] }),
           opt("先送一句畀周瑜：我攻江陵", { army: -400, prestige: -1 }, "p13_fall", { flags: ["struck_jiangling", "warned_zhou"] }),

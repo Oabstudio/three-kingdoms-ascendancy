@@ -111,7 +111,7 @@
         choices: [
           opt("聯盟定咗，一齊抗曹", { army: 300, prestige: 2, food: 2 }, null, { flags: ["alliance_sun"] }),
           opt("只借兵，唔稱聯盟", { army: 500, prestige: -1, food: -1 }, null, { flags: ["borrowed_troops"], hardLine: "people" }),
-          opt("談崩，準備單打", { army: -200, prestige: -2, people: -1 }, null, { flags: ["solo_war"], hardLine: "people" })
+          opt("談崩，準備單打", { army: -200, prestige: -2, people: -1 }, "sw_open", { flags: ["solo_war"], hardLine: "people" })
         ]
       }
   ]);

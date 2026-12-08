@@ -114,9 +114,9 @@
         title: "戰前夜",
         dialogue: "赤壁對岸燈火成排。你可以寫軍令、叫人看風，或者加派探子去烏林。",
         choices: [
-          opt("寫定軍令，天光就開船", { army: 100, prestige: 1, food: -1 }, null, { flags: ["orders_set"] }),
-          opt("叫人看風向", { prestige: 2, food: -1 }, null, { flags: ["watched_wind"] }),
-          opt("加派探子去烏林", { army: -100, food: 2, prestige: 1 }, null, { flags: ["scouted_wulin"] })
+          opt("寫定軍令，天光就開船", { army: 100, prestige: 1, food: -1 }, "p8b_order", { flags: ["orders_set"] }),
+          opt("叫人看風向", { prestige: 2, food: -1 }, "p8b_order", { flags: ["watched_wind"] }),
+          opt("加派探子去烏林", { army: -100, food: 2, prestige: 1 }, "p8b_order", { flags: ["scouted_wulin"] })
         ]
       }
   ]);
