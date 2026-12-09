@@ -53,6 +53,10 @@
         no: extra.routeLiving.no || ""
       };
     }
+    if (extra.clear) choice.clearFlags = extra.clear.slice();
+    if (extra.needAny) choice.needAnyFlags = extra.needAny.slice();
+    if (extra.nextIf) choice.nextIf = extra.nextIf;
+    if (extra.effectIf) choice.effectIf = extra.effectIf;
     if (extra.fork && typeof extra.fork.chance === "number") {
       choice.fork = {
         chance: extra.fork.chance,
@@ -176,6 +180,21 @@
   var jlWuxiStill = { id: "liubei_jl_wuxi_still", category: "path", title: "武陵一山之隔", epithet: "五溪記仇未消，江陵獨自守", desc: "沙摩柯沒有回來。武陵不歸你，五溪記仇未消。你擋過東吳一程，江陵還在，山界那一側卻始終不是自己人。你在江陵做一邊的主，背後是一層未合的傷口。", setHere: "jiangling", setControl: { wuling: "man" } };
   var jlWuxiEase = { id: "liubei_jl_wuxi_ease", category: "path", title: "記仇未消，刀暫時未出", epithet: "倉搶過，鹽同鐵先送返一截", desc: "你沒有當五溪已經算完。鹽鐵送上山，沙摩柯沒有立刻回來，武陵亦沒有歸你。可係山路暫時冇夜襲。江陵你守住，東吳亦未破門。記仇未消，刀暫時未出。", setHere: "jiangling", setControl: { wuling: "man" } };
   var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你的。你曾斷過曹操的後路，亦同東吳翻過臉，而家連腳下呢座城都沒有了。武陵若本就不歸你，山亦不是退路；若武陵仍在，你也只是從一座守不住的城向外走。", setControl: { jiangling: "sun" } };
+  var c14West = { id: "liubei_c14_west_gate", category: "path", title: "西望門開", epithet: "峽口外見門，未入先留一縫", desc: "你沒有攻入益州。遣使問峽，來得門檻的形狀。荊上有基，或東邊暫緩，令你敢把「西望」寫進帳冊。成都仍遠，劉璋的城門未因你這一眼而開。前奏止步於此——門開一線，正文他日。" };
+  var c14Hold = { id: "liubei_c14_hold_jing", category: "path", title: "守荊不西", epithet: "西風入耳，腳仍在荊", desc: "你收下西面的議論，沒有遣大隊問峽。荊南或眼前城的佈局繼續，降將與鄰聲留在本章之後的日子裡慢慢熬。入蜀未開篇。你選的是厚基，不是捷徑。" };
+  var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望沒有在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有的只是把刀放低一寸的時間。" };
+  var c14Alone = { id: "liubei_c14_alone_probe", category: "path", title: "孤軍探蜀", epithet: "無伴問峽，路瘦仍標在圖", desc: "你少帶人，止於峽口外見。無東吳旗在側，回報瘦，路卻標進自己圖裡。益州腹地未入，成都未望見城磚。前奏以探路收束——孤軍二字，既是無奈，亦是決心。" };
+  var c14Back = { id: "liubei_c14_back_pressed", category: "path", title: "腹背未解", epithet: "西面記下，身後仍熱", desc: "你望過西面，或只聽過風聲，卻承認腹背未解——東鄰仍熱，或內裂未消，或山界不友善。西望沒有寫成開門，只寫成警惕。荊還在手上；入蜀正文，仍被擋在門檻之外。" };
+  var cityC14West = { id: "liubei_city_c14_west_gate", category: "path", title: "西望門開·新野仲在", epithet: "峽口外見門，未入先留一縫", desc: c14West.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
+  var cityC14Hold = { id: "liubei_city_c14_hold_jing", category: "path", title: "守荊不西·新野仲在", epithet: "西風入耳，腳仍在荊", desc: c14Hold.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
+  var cityC14Pause = { id: "liubei_city_c14_wu_pause", category: "path", title: "聯吳暫緩·新野仲在", epithet: "刀放低一寸，峽口暫不叩", desc: c14Pause.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
+  var cityC14Alone = { id: "liubei_city_c14_alone_probe", category: "path", title: "孤軍探蜀·新野仲在", epithet: "無伴問峽，路瘦仍標在圖", desc: c14Alone.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
+  var cityC14Back = { id: "liubei_city_c14_back_pressed", category: "path", title: "腹背未解·新野仲在", epithet: "西面記下，身後仍熱", desc: c14Back.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
+  c14West.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_west_gate" }];
+  c14Hold.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_hold_jing" }];
+  c14Pause.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_wu_pause" }];
+  c14Alone.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_alone_probe" }];
+  c14Back.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_back_pressed" }];
   warlord.alts = [
     { flags: ["robbed_tribe"], id: "liubei_wuxi_grudge" },
     { flags: ["lied_to_people"], id: "liubei_lied_brother" }
@@ -576,7 +595,10 @@
       { stage: 13, name: "突襲江陵", startEventId: "p13_news", here: "wuling" },
       { stage: 14, name: "華容道", heldName: "帶城追至華容", startEventId: "p14_order", here: "huarong" },
       { stage: 15, name: "江面未收", startEventId: "p15_ash", here: "jiangxia" },
-      { stage: 16, name: "江陵斷盟", startEventId: "p16_dawn", here: "jiangling" }
+      { stage: 16, name: "江陵斷盟", startEventId: "p16_dawn", here: "jiangling" },
+      { stage: 17, name: "借荊立基", heldName: "帶城借荊", displayChapter: 12, startEventId: "c12_open_win", here: "jiangxia" },
+      { stage: 18, name: "荊南佈局", heldName: "帶城佈局", displayChapter: 13, startEventId: "c13_open", here: "jiangling" },
+      { stage: 19, name: "入蜀前奏", heldName: "帶城西望", displayChapter: 14, startEventId: "c14_open", here: "jiangling" }
     ],
     bios: {
       "劉備": { name: "劉備", role: "主公", portrait: "assets/portraits/劉備.webp" },
@@ -600,7 +622,9 @@
       "沙摩柯": { name: "沙摩柯", role: "武將", portrait: "assets/portraits/沙摩柯.webp", birthplace: "武陵五溪", background: "五溪蠻首領。山洪同外族佢都見過，刀係最後先出。後尾肯帶山林精兵跟你出武陵。", personality: "話少、記仇亦記恩。鹽同鐵器說得動佢，空頭宗親就唔得。專長：山林奇襲。" },
       "劉琦": { name: "劉琦", role: "武將", portrait: "assets/portraits/劉琦.webp", background: "江夏劉表長子，開倉安頓過你嘅人。", personality: "城主架子，記帳分明。" },
       "孫權": { name: "孫權", role: "主公", portrait: "assets/portraits/孫權.webp" },
-      "曹操": { name: "曹操", role: "主公", portrait: "assets/portraits/曹操.webp" }
+      "曹操": { name: "曹操", role: "主公", portrait: "assets/portraits/曹操.webp" },
+      "黃忠": { name: "黃忠", role: "武將", noArt: true, birthplace: "不詳", background: "長沙方向來見的老將。荊南郡城易主之後，願意把刀橫過嚟。弓馬仍在，語短，不亢。", personality: "語短。城在，弓在。" },
+      "魏延": { name: "魏延", role: "武將", noArt: true, birthplace: "不詳", background: "自荊南郡兵中出列。眼亮、語急，求一個能戰的位置。", personality: "語急。給路就開。" }
     },
     extremeEndings: {
       army_0: army0,
@@ -661,7 +685,17 @@
       tagged(jlFeiLeave, "城在人走"),
       tagged(jlWuxiStill, "五溪未消"),
       tagged(jlWuxiEase, "刀未出"),
-      tagged(jlFall, "江陵不守")
+      tagged(jlFall, "江陵不守"),
+      tagged(c14West, "西望門開"),
+      tagged(c14Hold, "守荊不西"),
+      tagged(c14Pause, "聯吳暫緩"),
+      tagged(c14Alone, "孤軍探蜀"),
+      tagged(c14Back, "腹背未解"),
+      tagged(cityC14West, "帶城西望"),
+      tagged(cityC14Hold, "帶城守荊"),
+      tagged(cityC14Pause, "帶城暫緩"),
+      tagged(cityC14Alone, "帶城探蜀"),
+      tagged(cityC14Back, "帶城腹背")
     ],
     events: [],
     scriptBeats: [
@@ -945,7 +979,35 @@
     "die_liao_ambush",
     "die_chibi_zhao",
     "die_han_zhao",
-    "die_shamoke"
+    "die_shamoke",
+    "c12_open_win",
+    "c12_ransom",
+    "c12_wei_ash",
+    "c12_open_hold",
+    "c12_open_broke",
+    "c12_open_rift",
+    "c12_footing",
+    "c12_south",
+    "c12_south_camp",
+    "c12_hold_city",
+    "c12_borrow_wu",
+    "c12_north",
+    "c12_north_camp",
+    "c12_settle",
+    "c13_open",
+    "c13_people",
+    "c13_generals",
+    "c13_fei",
+    "c13_fei_back",
+    "c13_wuxi",
+    "c13_sun",
+    "c13_layout",
+    "c14_open",
+    "c14_council",
+    "c14_hold_end",
+    "c14_wu_pause",
+    "c14_probe",
+    "c14_threshold"
   ];
   var eventById = {};
   var eventOrderIndex = {};
