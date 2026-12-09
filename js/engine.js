@@ -53,7 +53,19 @@
     return "第" + n + "章";
   }
 
+  function periodRecord() {
+    var periods = state.scenario && state.scenario.periods;
+    if (!periods) return null;
+    var i;
+    for (i = 0; i < periods.length; i++) {
+      if (periods[i] && periods[i].stage === state.period) return periods[i];
+    }
+    return null;
+  }
+
   function chapterIndex() {
+    var rec = periodRecord();
+    if (rec && typeof rec.displayChapter === "number") return rec.displayChapter;
     var at = state.seenStages.indexOf(state.period);
     if (at !== -1) return at + 1;
     return state.seenStages.length || 1;
@@ -831,7 +843,25 @@
       if (periods[i] && periods[i].stage === event.stage && periods[i].here) spot = periods[i].here;
     }
     if (spot) state.here = spot;
-    if (event.setHere) state.here = event.setHere;
+    var here = resolveSetHere(event);
+    if (here) state.here = here;
+  }
+
+  function resolveSetHere(event) {
+    if (!event) return "";
+    var rules = event.hereIf;
+    var i;
+    if (rules && rules.length) {
+      for (i = 0; i < rules.length; i++) {
+        var rule = rules[i];
+        if (!rule) continue;
+        if (rule.any && !hasAnyFlag(rule.any)) continue;
+        if (rule.all && !hasAllFlags(rule.all)) continue;
+        if (rule.lacks && hasAnyFlag(rule.lacks)) continue;
+        if (rule.here) return rule.here;
+      }
+    }
+    return event.setHere || "";
   }
 
   function personUnavailable(name) {
@@ -977,9 +1007,17 @@
     if (choice && choice.routeLiving && choice.routeLiving.name) {
       var routed = copyChoice(choice);
       routed.nextEventId = living(choice.routeLiving.name) ? choice.routeLiving.yes : choice.routeLiving.no;
-      return routed;
+      return tuneEffect(routed);
     }
-    return choice;
+    return tuneEffect(choice);
+  }
+
+  function tuneEffect(choice) {
+    if (!choice || !choice.effectIf || !choice.effectIf.flags || !choice.effectIf.effect) return choice;
+    if (!hasAllFlags(choice.effectIf.flags)) return choice;
+    var tuned = copyChoice(choice);
+    tuned.effect = choice.effectIf.effect;
+    return tuned;
   }
 
   function copyNames(list) {
@@ -1122,6 +1160,7 @@
     if (!alt || living(name)) return;
     /* 臨時離帳唔好套用戰死換詞。群儒呢場原句冇寫戰死，可以共用。 */
     if (name === "諸葛亮" && zhugeRearActive() && event.id !== "p7_debate") return;
+    if (alt.keepVoice && view.dialogue && event.dialogue && view.dialogue !== event.dialogue) return;
     if (alt.character) view.character = alt.character;
     if (alt.title) view.title = alt.title;
     if (alt.dialogue) view.dialogue = alt.dialogue;
@@ -1264,6 +1303,7 @@
       if (!line || !line.text) continue;
       if (line.hasFlags && !hasAllFlags(line.hasFlags)) continue;
       if (line.hasAny && !hasAnyFlag(line.hasAny)) continue;
+      if (line.lacksFlags && hasAnyFlag(line.lacksFlags)) continue;
       if (line.has && !allLiving(line.has)) continue;
       if (line.lacks && anyLiving(line.lacks)) continue;
       view.dialogue += line.text;
@@ -2370,6 +2410,7 @@
       if (choice && choice.need === "張飛" && state.flags.indexOf("fei_estranged") !== -1 && !choice.allowEstranged) continue;
       if (choice && choice.skipIfFlags && hasAllFlags(choice.skipIfFlags)) continue;
       if (choice && choice.needFlags && !hasAllFlags(choice.needFlags)) continue;
+      if (choice && choice.needAnyFlags && !hasAnyFlag(choice.needAnyFlags)) continue;
       if (choice && choice.hideFlags && hasAnyFlag(choice.hideFlags)) continue;
       if (choice && typeof choice.anminBelow === "number" && (state.anminPoints || 0) >= choice.anminBelow) continue;
       next.push(choice);
@@ -2378,7 +2419,7 @@
     var gated = false;
     for (i = 0; i < choices.length; i++) {
       var item = choices[i];
-      if (item && (item.needFlags || item.hideFlags || typeof item.anminBelow === "number")) gated = true;
+      if (item && (item.needFlags || item.needAnyFlags || item.hideFlags || typeof item.anminBelow === "number")) gated = true;
     }
     return gated ? [] : choices;
   }
@@ -2414,7 +2455,7 @@
     state.notices.unshift({
       kind: "chapter",
       kicker: "進入章節",
-      title: chapterWords(state.seenStages.length),
+      title: chapterWords(chapterIndex()),
       body: periodName()
     });
   }
@@ -2482,6 +2523,7 @@
     noteChapter(event);
     if (achievementNote) state.notices.unshift(achievementNote);
     noteOffscreenChibi(event);
+    noteJingnanEdict(event);
     if (state.ending) {
       state.currentEvent = null;
       return;
@@ -2754,8 +2796,27 @@
     finishEnding(truth, (truth && (truth.category || truth.type)) || "true");
   }
 
+  function nextIdFromChoice(choice) {
+    if (!choice) return "";
+    var rules = choice.nextIf;
+    var i;
+    if (rules && rules.length) {
+      for (i = 0; i < rules.length; i++) {
+        var rule = rules[i];
+        if (!rule) continue;
+        if (rule.any && !hasAnyFlag(rule.any)) continue;
+        if (rule.all && !hasAllFlags(rule.all)) continue;
+        if (rule.lacks && hasAnyFlag(rule.lacks)) continue;
+        if (rule.notFallen && state.fallen.indexOf(rule.notFallen) !== -1) continue;
+        if (rule.living && !living(rule.living)) continue;
+        return rule.next || "";
+      }
+    }
+    return choice.nextEventId || "";
+  }
+
   function resolveNextEvent(choice, nextOverride) {
-    var nextId = nextOverride || choice.nextEventId;
+    var nextId = nextOverride || nextIdFromChoice(choice);
     if (nextId) {
       var linked = findEventById(nextId);
       if (linked && hasAllFlags(linked.requireFlags)) {
@@ -2851,7 +2912,89 @@
     if (state.currentEvent && state.currentEvent.stage <= 3) clearHoldLine();
   }
 
+  var CAO_SLAIN_LEDE = "華容泥路已封。中原驟失主帥，許昌一時無令可宣。曹仁先以監國收攏殘部，曹彰擁兵在外，曹植門下仍有舊客往來——北邊爭位未歇，南線壓力一鬆。呢一變，唔係史冊寫死，係你眼前呢盤局忽然闊咗一截。";
+  var CAO_CAUGHT_LEDE = "華容把人縛返營。北方未定，許昌一日數驚。曹仁暫監國事，各方使人南來探口風——贖、換、抑或再戰，皆未有定數。你帳裡多咗一個活口，亦多咗一把刀柄。";
+  var CAO_SLAIN_RESULT = "曹操死於華容。";
+  var CAO_CAUGHT_RESULT = "曹操被擒，北方未定。";
+
+  var CONTINUE_ENDINGS = {
+    liubei_huarong_release: "c12_open_win",
+    liubei_huarong_fled: "c12_open_win",
+    liubei_huarong_slay: "c12_open_win",
+    liubei_huarong_capture: "c12_open_win",
+    liubei_true_hold: "c12_open_hold",
+    liubei_true_rift: "c12_open_hold",
+    liubei_true_press: "c12_open_hold",
+    liubei_true_press_gain: "c12_open_hold",
+    liubei_jl_stand: "c12_open_broke",
+    liubei_jl_truce: "c12_open_broke",
+    liubei_jl_fei_leave: "c12_open_rift",
+    liubei_jl_wuxi_still: "c12_open_rift",
+    liubei_jl_wuxi_ease: "c12_open_rift"
+  };
+
+  var ENTRY_FLAGS = {
+    liubei_true_rift: ["c12_via_rift"],
+    liubei_true_press: ["c12_via_press"],
+    liubei_true_press_gain: ["c12_via_press"],
+    liubei_jl_stand: ["c12_via_stand"],
+    liubei_jl_truce: ["c12_via_truce"],
+    liubei_jl_fei_leave: ["c12_via_fei"]
+  };
+
+  function caoEdict(lede, result) {
+    return {
+      kind: "line",
+      kicker: "天下戰報",
+      title: "天下戰報",
+      lede: lede,
+      body: lede,
+      result: result
+    };
+  }
+
+  function noteJingnanEdict(event) {
+    if (!event || event.id !== "c12_open_win") return;
+    var note = null;
+    if (hasFlag("cao_slain") && !hasFlag("edict_cao_slain")) {
+      addFlags(["edict_cao_slain"]);
+      note = caoEdict(CAO_SLAIN_LEDE, CAO_SLAIN_RESULT);
+    } else if (hasFlag("cao_caught") && !hasFlag("edict_cao_caught") && !hasFlag("edict_cao_slain")) {
+      addFlags(["edict_cao_caught"]);
+      note = caoEdict(CAO_CAUGHT_LEDE, CAO_CAUGHT_RESULT);
+    }
+    if (note) state.notices.unshift(note);
+  }
+
+  function noteExecutedCao(choice) {
+    var flags = choice && choice.setFlags ? choice.setFlags : [];
+    if (flags.indexOf("executed_hostage") === -1) return;
+    if (hasFlag("edict_cao_slain")) return;
+    addFlags(["edict_cao_slain"]);
+    pushNotice(caoEdict(CAO_SLAIN_LEDE, CAO_SLAIN_RESULT));
+  }
+
+  function continueFromEnding(baseId) {
+    var nextId = CONTINUE_ENDINGS[baseId];
+    if (!nextId) return false;
+    var raw = findStoryEnding(baseId);
+    if (!raw) return false;
+    var picked = resolveEnding(raw);
+    var fresh = [];
+    var unlocked = unlockWithoutFinish(picked.id);
+    if (unlocked) fresh.push(unlocked);
+    applyRosterAndMap(picked);
+    if (ENTRY_FLAGS[baseId]) addFlags(ENTRY_FLAGS[baseId]);
+    var note = achievementNotice(fresh);
+    if (note) pushNotice(note);
+    var next = findEventById(nextId);
+    if (!next) return false;
+    presentEvent(next);
+    return true;
+  }
+
   function finishStory(id) {
+    if (CONTINUE_ENDINGS[id] && continueFromEnding(id)) return;
     var picked = findStoryEnding(id);
     if (!picked) throw new Error("找不到本局結局。");
     picked = resolveEnding(picked);
@@ -3107,6 +3250,8 @@
         flagsToAdd = choice.fork.failFlags || [];
       }
       addFlags(flagsToAdd);
+      if (choice.clearFlags) removeFlags(choice.clearFlags);
+      noteExecutedCao(choice);
       if (choice.reopenZhuge) reopenZhuge();
       if (choice.decoyLeader) state.decoyLeader = choice.decoyLeader;
       applyPolicy(choice);
@@ -3191,6 +3336,11 @@
       }
 
       if (choice.endingId && deathNextId) state.pendingEndingId = choice.endingId;
+      else if (choice.endingId && CONTINUE_ENDINGS[choice.endingId]) {
+        pushAfterLine(choice);
+        if (!continueFromEnding(choice.endingId)) throw new Error("找不到本局結局。");
+        return snapshot();
+      }
       else if (choice.endingId && choice.unlockCard) {
         var card = choice.endingId === "liubei_raid" ? unlockChibiCards(false) : unlockChibiCards(true);
         if (card) {

@@ -180,6 +180,13 @@
       return "江上未分勝負呢一段，收到呢度。南郡尚未寫入。";
     }
     if (jianglingG.indexOf(endingId) !== -1) return "江陵斷盟呢一段，收到呢度。往後尚未寫入。";
+    var preludeH = [
+      "liubei_c14_west_gate", "liubei_c14_hold_jing", "liubei_c14_wu_pause",
+      "liubei_c14_alone_probe", "liubei_c14_back_pressed",
+      "liubei_city_c14_west_gate", "liubei_city_c14_hold_jing", "liubei_city_c14_wu_pause",
+      "liubei_city_c14_alone_probe", "liubei_city_c14_back_pressed"
+    ];
+    if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文他日。";
     if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
       return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
     }
@@ -395,8 +402,10 @@
     renderThreshold(event, state);
     renderStagePortrait(event, state);
 
+    var stageShown = event && event.stage ? event.stage : "—";
+    if (event && typeof event.stage === "number" && event.stage >= 17 && state.chapterLabel) stageShown = state.chapterLabel;
     byId("play-debug").textContent = "回合 " + state.turnCount +
-      " · 階段 " + (event && event.stage ? event.stage : "—") +
+      " · 階段 " + stageShown +
       " · " + (event && event.id ? event.id : "—");
     applyDebug();
 
@@ -536,6 +545,7 @@
   }
 
   function portraitArt(info) {
+    if (info && info.noArt) return { webp: "", jpg: "", thumb: "", thumbJpg: "" };
     if (info && info.portrait) return stageUrls(info.name);
     return {
       webp: encodeURI("assets/portraits/劉備.webp"),
@@ -555,8 +565,8 @@
       return;
     }
       figure.hidden = false;
-      figure.classList.remove("is-empty");
       if (name === shownPortrait) return;
+      figure.classList.remove("is-empty");
     var bios = state && state.scenario && state.scenario.bios ? state.scenario.bios : {};
     var info = bios[name] || {};
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -568,6 +578,27 @@
       var seal = byId("play-portrait-seal");
       var caption = byId("play-portrait-name");
       if (caption) caption.textContent = name;
+      if (info.noArt) {
+        figure.classList.add("is-empty");
+        if (img) {
+          img.hidden = true;
+          img.removeAttribute("src");
+        }
+        if (seal) {
+          seal.hidden = false;
+          seal.textContent = "";
+          var mark = document.createElement("span");
+          mark.textContent = name;
+          seal.appendChild(mark);
+        }
+        figure.classList.remove("is-fading");
+        return;
+      }
+      figure.classList.remove("is-empty");
+      if (seal) {
+        seal.hidden = true;
+        seal.textContent = "";
+      }
       var urls = portraitArt(info);
       if (seal) seal.hidden = true;
       if (img) {
@@ -690,7 +721,7 @@
   function portraitNode(info, unlocked) {
     var frame = document.createElement("div");
     var art = portraitArt(info);
-    var showPhoto = unlocked && (info.portrait || art.thumb);
+    var showPhoto = unlocked && !info.noArt && (info.portrait || art.thumb);
     frame.className = "portrait" + (unlocked ? "" : " is-empty") + (showPhoto ? " has-photo" : "");
     if (showPhoto) {
       var img = document.createElement("img");
@@ -1071,10 +1102,10 @@
     photo.src = encodeURI("assets/portraits/thumbs/" + name + "." + exts[0]);
   }
 
-  /* 聖旨戰報只認標題「天下大事」或報頭「離線軍情」。其他 kind 唔會帶呢兩個字。 */
+  /* 聖旨戰報：離線「天下大事」，同在場「天下戰報」。 */
   function isEdictNotice(note) {
     if (!note) return false;
-    return note.title === "天下大事" || note.kicker === "離線軍情";
+    return note.title === "天下大事" || note.kicker === "離線軍情" || note.title === "天下戰報" || note.kicker === "天下戰報";
   }
 
   function syncEdictChrome(modal, card, on) {
@@ -1509,6 +1540,18 @@
     "p14_pass", "p14_meet", "p14_fight",
     "die_huarong_guan", "die_huarong_fei", "die_huarong_zhao"
   ], "huarong");
+  paintScenes([
+    "c12_open_win", "c12_ransom", "c12_wei_ash", "c12_open_hold",
+    "c12_footing", "c12_hold_city", "c12_borrow_wu", "c12_settle"
+  ], "jiangxia");
+  paintScenes([
+    "c12_open_broke", "c12_open_rift", "c12_south", "c12_south_camp",
+    "c13_open", "c13_people", "c13_generals", "c13_fei", "c13_fei_back",
+    "c13_wuxi", "c13_sun", "c13_layout",
+    "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold"
+  ], "jiangling");
+  paintScenes(["c12_north", "c12_north_camp"], "fancheng");
+  paintScenes(["c14_probe"], "jingshan");
 
   function sceneFor(state) {
     var event = activeEvent(state);
