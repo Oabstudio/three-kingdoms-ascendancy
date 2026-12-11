@@ -115,6 +115,10 @@
     list.push(node(name, "隸屬武將", status));
   }
 
+  function branch(heads, children) {
+    return { heads: heads, children: children || [] };
+  }
+
   function build(state) {
     var flags = state && state.flags ? state.flags : [];
     var roster = state && state.roster ? state.roster : [];
@@ -123,63 +127,60 @@
     var huang = defector("徐晃", roster, fallen);
     var zhuge = zhugePlace(flags, roster, fallen);
     var advisors = advisorNodes(flags, roster, fallen);
-    var shuMid = [node("關羽", "核心大將", coreStatus("關羽", roster, fallen))];
-    if (advisors.length) {
-      var a;
-      for (a = 0; a < advisors.length; a++) shuMid.push(advisors[a]);
-    } else {
-      shuMid.push(emptySeat("軍師", "軍師"));
-    }
-    shuMid.push(node("張飛", "核心大將", feiStatus(flags, roster, fallen)));
+    if (!advisors.length) advisors = [emptySeat("軍師", "軍師")];
 
-    var shuLow = [node("趙雲", "隸屬武將", coreStatus("趙雲", roster, fallen))];
-    pushCamp(shuLow, "周倉", roster, fallen);
-    pushCamp(shuLow, "阿海", roster, fallen);
-    pushCamp(shuLow, "沙摩柯", roster, fallen);
+    /* 主公同時連關羽、軍師位、張飛。軍師下面只接軍師。
+       趙雲、周倉歸關羽。其餘隸屬武將歸張飛，唔掛喺軍師下面。 */
+    var underGuan = [node("趙雲", "隸屬武將", coreStatus("趙雲", roster, fallen))];
+    pushCamp(underGuan, "周倉", roster, fallen);
+    var underFei = [];
+    pushCamp(underFei, "阿海", roster, fallen);
+    pushCamp(underFei, "沙摩柯", roster, fallen);
     if (showJingnan("黃忠", flags, roster, fallen)) {
-      shuLow.push(node("黃忠", "隸屬武將", jingnanStatus("黃忠", flags, roster, fallen)));
+      underFei.push(node("黃忠", "隸屬武將", jingnanStatus("黃忠", flags, roster, fallen)));
     }
     if (showJingnan("魏延", flags, roster, fallen)) {
-      shuLow.push(node("魏延", "隸屬武將", jingnanStatus("魏延", flags, roster, fallen)));
+      underFei.push(node("魏延", "隸屬武將", jingnanStatus("魏延", flags, roster, fallen)));
     }
-    if (liao.shu) shuLow.push(node("張遼", "隸屬武將", liao.shu));
-    if (huang.shu) shuLow.push(node("徐晃", "隸屬武將", huang.shu));
+    if (liao.shu) underFei.push(node("張遼", "隸屬武將", liao.shu));
+    if (huang.shu) underFei.push(node("徐晃", "隸屬武將", huang.shu));
 
     var xun = listed(fallen, "荀攸") ? "戰死" : "在陣";
-    var wuMid = [
-      node("周瑜", "核心大將", listed(fallen, "周瑜") ? "戰死" : "在陣"),
-      node("魯肅", "軍師", listed(fallen, "魯肅") ? "戰死" : "在陣")
-    ];
-    if (zhuge && zhuge.side === "wu") wuMid.push(node("諸葛亮", "軍師", zhuge.status));
+    var wuAdvisors = [node("魯肅", "軍師", listed(fallen, "魯肅") ? "戰死" : "在陣")];
+    if (zhuge && zhuge.side === "wu") wuAdvisors.push(node("諸葛亮", "軍師", zhuge.status));
 
     return {
       wei: {
         id: "wei",
         name: "魏",
         lord: node(weiLord(flags), "主公", "在陣"),
-        mid: [
-          node("荀攸", "軍師", xun),
-          node("張遼", "核心大將", liao.wei),
-          node("徐晃", "核心大將", huang.wei)
-        ],
-        low: [node("曹仁", "隸屬武將", "在陣")]
+        branches: [
+          branch([node("荀攸", "軍師", xun)], []),
+          branch([node("張遼", "核心大將", liao.wei)], [node("曹仁", "隸屬武將", "在陣")]),
+          branch([node("徐晃", "核心大將", huang.wei)], [])
+        ]
       },
       shu: {
         id: "shu",
         name: "蜀",
         lord: node("劉備", "主公", "在陣"),
-        mid: shuMid,
-        low: shuLow
+        branches: [
+          branch([node("關羽", "核心大將", coreStatus("關羽", roster, fallen))], underGuan),
+          branch(advisors, []),
+          branch([node("張飛", "核心大將", feiStatus(flags, roster, fallen))], underFei)
+        ]
       },
       wu: {
         id: "wu",
         name: "吳",
         lord: node("孫權", "主公", "在陣"),
-        mid: wuMid,
-        low: [
-          node("黃蓋", "隸屬武將", listed(fallen, "黃蓋") ? "戰死" : "在陣"),
-          node("呂蒙", "隸屬武將", "在陣"),
-          node("陸遜", "隸屬武將", "在陣")
+        branches: [
+          branch([node("周瑜", "核心大將", listed(fallen, "周瑜") ? "戰死" : "在陣")], [
+            node("黃蓋", "隸屬武將", listed(fallen, "黃蓋") ? "戰死" : "在陣"),
+            node("呂蒙", "隸屬武將", "在陣"),
+            node("陸遜", "隸屬武將", "在陣")
+          ]),
+          branch(wuAdvisors, [])
         ]
       }
     };

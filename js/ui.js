@@ -2248,8 +2248,16 @@
 
   function factionFind(side, name) {
     if (!side || !name) return null;
-    var pools = [side.lord].concat(side.mid || []).concat(side.low || []);
+    var pools = [side.lord];
+    var branches = side.branches || [];
+    var b;
     var i;
+    for (b = 0; b < branches.length; b++) {
+      var heads = branches[b].heads || [];
+      var kids = branches[b].children || [];
+      for (i = 0; i < heads.length; i++) pools.push(heads[i]);
+      for (i = 0; i < kids.length; i++) pools.push(kids[i]);
+    }
     for (i = 0; i < pools.length; i++) {
       if (pools[i] && !pools[i].empty && pools[i].name === name) return pools[i];
     }
@@ -2303,6 +2311,33 @@
     img.src = encodeURI("assets/portraits/" + name + ".webp");
   }
 
+  function factionArtFrame(name, plateText) {
+    var frame = document.createElement("span");
+    frame.className = "faction-node-art";
+    if (!name || FACTION_NO_ART[name]) {
+      frame.classList.add("is-plate");
+      frame.textContent = plateText || name || "";
+      return frame;
+    }
+    var img = document.createElement("img");
+    img.alt = name;
+    img.dataset.fallback = "";
+    img.onerror = function () {
+      if (img.dataset.fallback === "jpg") {
+        img.onerror = null;
+        img.remove();
+        frame.classList.add("is-plate");
+        frame.textContent = name;
+        return;
+      }
+      img.dataset.fallback = "jpg";
+      img.src = encodeURI("assets/portraits/" + name + ".jpg");
+    };
+    img.src = encodeURI("assets/portraits/" + name + ".webp");
+    frame.appendChild(img);
+    return frame;
+  }
+
   function factionNodeButton(person, factionId) {
     var button = document.createElement("button");
     button.type = "button";
@@ -2310,6 +2345,7 @@
     button.setAttribute("data-action", "faction-person");
     button.setAttribute("data-faction", factionId);
     button.setAttribute("data-name", person.name);
+    button.appendChild(factionArtFrame(person.name, person.name));
     var who = document.createElement("span");
     who.className = "faction-node-name";
     who.textContent = person.name;
@@ -2324,6 +2360,10 @@
   function factionEmptyNode(person) {
     var slot = document.createElement("div");
     slot.className = "faction-node is-empty";
+    var frame = document.createElement("span");
+    frame.className = "faction-node-art is-plate";
+    frame.textContent = "師";
+    slot.appendChild(frame);
     var who = document.createElement("span");
     who.className = "faction-node-name";
     who.textContent = person.label || "軍師";
@@ -2335,18 +2375,36 @@
     return slot;
   }
 
-  function fillTier(tier, people, factionId, lord) {
-    clearNode(tier);
-    people.forEach(function (person) {
-      if (!person) return;
-      if (person.empty) {
-        tier.appendChild(factionEmptyNode(person));
-        return;
+  function renderBranch(branch, factionId) {
+    var col = document.createElement("div");
+    col.className = "faction-branch";
+    var heads = branch.heads || [];
+    var h;
+    for (h = 0; h < heads.length; h++) {
+      if (h) {
+        var link = document.createElement("div");
+        link.className = "faction-advisor-link";
+        link.setAttribute("aria-hidden", "true");
+        col.appendChild(link);
       }
-      var button = factionNodeButton(person, factionId);
-      if (lord) button.classList.add("is-lord");
-      tier.appendChild(button);
-    });
+      var person = heads[h];
+      col.appendChild(person && person.empty ? factionEmptyNode(person) : factionNodeButton(person, factionId));
+    }
+    var kids = branch.children || [];
+    if (kids.length) {
+      var box = document.createElement("div");
+      box.className = "faction-kids";
+      var k;
+      for (k = 0; k < kids.length; k++) {
+        var row = document.createElement("div");
+        row.className = "faction-kid";
+        var child = kids[k];
+        row.appendChild(child && child.empty ? factionEmptyNode(child) : factionNodeButton(child, factionId));
+        box.appendChild(row);
+      }
+      col.appendChild(box);
+    }
+    return col;
   }
 
   function renderFactionTree(state) {
@@ -2356,14 +2414,19 @@
     var title = byId("faction-title");
     if (!tree || !side) return;
     if (title) title.textContent = side.name + " · 勢力圖";
-    document.querySelectorAll("[data-action='faction-tab']").forEach(function (button) {
-      var on = button.getAttribute("data-faction") === factionTab;
-      button.classList.toggle("is-on", on);
-      button.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    fillTier(byId("faction-tier-lord"), [side.lord], side.id, true);
-    fillTier(byId("faction-tier-mid"), side.mid || [], side.id, false);
-    fillTier(byId("faction-tier-low"), side.low || [], side.id, false);
+    clearNode(tree);
+    var lordWrap = document.createElement("div");
+    lordWrap.className = "faction-lord";
+    var lordNode = factionNodeButton(side.lord, side.id);
+    lordNode.classList.add("is-lord");
+    lordWrap.appendChild(lordNode);
+    tree.appendChild(lordWrap);
+    var arms = document.createElement("div");
+    arms.className = "faction-arms";
+    var branches = side.branches || [];
+    var i;
+    for (i = 0; i < branches.length; i++) arms.appendChild(renderBranch(branches[i], side.id));
+    tree.appendChild(arms);
     tree.hidden = false;
     var detail = byId("faction-detail");
     if (detail) detail.hidden = true;
@@ -2506,11 +2569,6 @@
     else if (action === "close-map") closeMap();
     else if (action === "open-faction") openFaction(target.getAttribute("data-faction"));
     else if (action === "close-faction") closeFaction();
-    else if (action === "faction-tab") {
-      factionTab = target.getAttribute("data-faction") || "shu";
-      factionPick = "";
-      renderFaction(factionState());
-    }
     else if (action === "faction-person") openFactionPerson(target.getAttribute("data-name"));
     else if (action === "faction-back") {
       factionPick = "";

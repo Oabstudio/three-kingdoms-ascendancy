@@ -2600,22 +2600,42 @@ body.is-playing #faction-rail {
   z-index: 0;
 }
 
-.faction-btn {
-  color: #12100e;
-  border: 1px solid rgba(18, 16, 14, 0.28);
-  border-radius: 4px;
-  letter-spacing: 0.22em;
-  font-weight: 700;
-  line-height: 1;
+.faction-entry {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  flex: none;
 }
 
-.faction-btn.is-wei { background: var(--wei); }
-.faction-btn.is-shu { background: var(--shu); }
-.faction-btn.is-wu { background: var(--wu); }
+.faction-entry-frame {
+  display: block;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid #b8925a;
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(230, 201, 138, 0.16), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(230, 201, 138, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, #2a241c, #12100e);
+  box-shadow:
+    inset 0 0 0 3px #16110c,
+    inset 0 0 14px rgba(0, 0, 0, 0.45);
+}
 
-.faction-btn:hover,
-.faction-btn:focus-visible {
-  filter: brightness(1.08);
+.faction-entry-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.faction-entry:hover .faction-entry-frame,
+.faction-entry:focus-visible .faction-entry-frame {
+  border-color: var(--gold);
 }
 
 #faction-tree[hidden],
@@ -2632,7 +2652,7 @@ body.is-playing #faction-rail {
 }
 
 #faction-modal .faction-card {
-  width: min(26rem, 100%);
+  width: min(44rem, 100%);
   max-height: min(86dvh, 740px);
   padding: 16px 16px 18px;
   color: var(--paper);
@@ -2659,61 +2679,139 @@ body.is-playing #faction-rail {
   min-height: 34px;
 }
 
-.faction-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.faction-tab {
-  min-height: 36px;
-  border: 1px solid #b8925a;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--paper-dim);
-  letter-spacing: 0.2em;
-}
-
-.faction-tab.is-wei.is-on { background: var(--wei); color: #12100e; border-color: var(--wei); }
-.faction-tab.is-shu.is-on { background: var(--shu); color: #12100e; border-color: var(--shu); }
-.faction-tab.is-wu.is-on { background: var(--wu); color: #12100e; border-color: var(--wu); }
-
 .faction-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.faction-lord {
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.faction-stem {
+.faction-lord::after {
+  content: "";
   width: 1px;
-  height: 16px;
-  margin: 2px 0;
+  height: 14px;
   background: #b8925a;
 }
 
-.faction-tier {
+.faction-arms,
+.faction-kids {
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
+  align-items: flex-start;
+}
+
+.faction-kids {
+  position: relative;
+  margin-top: 14px;
+}
+
+.faction-kids::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: #b8925a;
+}
+
+.faction-branch,
+.faction-kid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 6px 0;
+}
+
+.faction-branch::before,
+.faction-kid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: #b8925a;
+}
+
+.faction-branch::after,
+.faction-kid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #b8925a;
+}
+
+.faction-branch:first-child::after,
+.faction-kid:first-child::after { left: 50%; }
+
+.faction-branch:last-child::after,
+.faction-kid:last-child::after { right: 50%; width: auto; }
+
+.faction-branch:only-child::after,
+.faction-kid:only-child::after { display: none; }
+
+.faction-advisor-link {
+  width: 1px;
+  height: 12px;
+  background: #b8925a;
 }
 
 .faction-node {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2px;
-  min-width: 4.4rem;
-  min-height: 3.3rem;
-  padding: 6px 8px;
+  width: 4.6rem;
+  padding: 4px 4px 6px;
   border: 1px solid #b8925a;
   border-radius: 4px;
   background: #1a1612;
   color: var(--paper);
-  line-height: 1.25;
+  line-height: 1.2;
+}
+
+.faction-node-art {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(184, 146, 90, 0.45);
+  background: #16130f;
+}
+
+.faction-node-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.faction-node-art.is-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-size: 0.82rem;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(246, 237, 217, 0.16) 0 10px, transparent 11px),
+    radial-gradient(ellipse at 50% 78%, rgba(246, 237, 217, 0.08) 0 22px, transparent 23px),
+    #16130f;
 }
 
 .faction-node.is-lord {
@@ -2830,10 +2928,9 @@ body.is-playing #faction-rail {
   border-top: 1px solid rgba(184, 146, 90, 0.45);
 }
 
-body.is-playing .faction-btn {
-  flex: 1 1 0;
-  max-width: 7.5rem;
-  min-height: 40px;
+body.is-playing .faction-entry {
+  width: 52px;
+  height: 52px;
 }
 }
 
@@ -2853,9 +2950,8 @@ body.is-playing #faction-rail {
   border-left: 1px solid rgba(184, 146, 90, 0.45);
 }
 
-body.is-playing .faction-btn {
-  width: 3.2rem;
-  min-height: 4.4rem;
-  padding: 8px 0;
+body.is-playing .faction-entry {
+  width: 52px;
+  height: 52px;
 }
 }
