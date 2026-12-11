@@ -2931,8 +2931,8 @@ body.is-playing #faction-rail {
   align-items: center;
   gap: 12px;
   padding: 16px 8px;
-  background: rgba(18, 16, 14, 0.88);
-  border-left: 1px solid rgba(184, 146, 90, 0.45);
+  background: transparent;
+  border: 0;
 }
 
 body.is-playing .faction-entry {
