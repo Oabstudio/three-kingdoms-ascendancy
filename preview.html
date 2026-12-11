@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#12100e">
   <title>三國 : 問鼎</title>
-  <base href="https://cdn.jsdelivr.net/gh/Oabstudio/three-kingdoms-ascendancy@c8fc93fedd4cefdbcb454388374ffe07334d118a/">
-  <link rel="stylesheet" href="css/base.css?v=play24">
-  <link rel="stylesheet" href="css/pattern.css?v=play19">
+  <base href="https://cdn.jsdelivr.net/gh/Oabstudio/three-kingdoms-ascendancy@35b847686b66154c7a22a36cdd5436ee1519ce48/">
+  <link rel="stylesheet" href="css/base.css?v=play29">
+  <link rel="stylesheet" href="css/pattern.css?v=play29">
   <link rel="stylesheet" href="css/fx.css?v=play19">
 </head>
 <body>
@@ -292,7 +292,48 @@
         </div>
       </div>
     </div>
+
+    <div id="faction-modal" class="modal" hidden>
+      <div class="modal-card panel faction-card" role="dialog" aria-modal="true" aria-labelledby="faction-title">
+        <div class="faction-head">
+          <h2 id="faction-title" tabindex="-1">三國勢力圖</h2>
+          <button type="button" class="ghost-btn" data-action="close-faction">關閉</button>
+        </div>
+        <div class="faction-tabs" role="tablist" aria-label="魏蜀吳">
+          <button type="button" class="faction-tab is-wei" role="tab" data-action="faction-tab" data-faction="wei" aria-selected="false">魏</button>
+          <button type="button" class="faction-tab is-shu" role="tab" data-action="faction-tab" data-faction="shu" aria-selected="false">蜀</button>
+          <button type="button" class="faction-tab is-wu" role="tab" data-action="faction-tab" data-faction="wu" aria-selected="false">吳</button>
+        </div>
+        <div id="faction-tree" class="faction-tree">
+          <div id="faction-tier-lord" class="faction-tier faction-tier-lord"></div>
+          <div class="faction-stem" aria-hidden="true"></div>
+          <div id="faction-tier-mid" class="faction-tier faction-tier-mid"></div>
+          <div class="faction-stem" aria-hidden="true"></div>
+          <div id="faction-tier-low" class="faction-tier faction-tier-low"></div>
+        </div>
+        <div id="faction-detail" class="faction-detail" hidden>
+          <button type="button" class="text-btn faction-back" data-action="faction-back">返回勢力</button>
+          <figure class="faction-portrait">
+            <img id="faction-portrait-img" alt="" hidden>
+            <div id="faction-nameplate" class="faction-nameplate" hidden></div>
+          </figure>
+          <h3 id="faction-person-name"></h3>
+          <dl class="faction-facts">
+            <div><dt>定位</dt><dd id="faction-seat"></dd></div>
+            <div><dt>擅長</dt><dd id="faction-role"></dd></div>
+            <div><dt>狀態</dt><dd id="faction-status"></dd></div>
+            <div><dt>簡介</dt><dd id="faction-bio"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <nav id="faction-rail" class="faction-rail" aria-label="魏蜀吳勢力圖">
+    <button type="button" class="faction-btn is-wei" data-action="open-faction" data-faction="wei" aria-label="魏勢力圖">魏</button>
+    <button type="button" class="faction-btn is-shu" data-action="open-faction" data-faction="shu" aria-label="蜀勢力圖">蜀</button>
+    <button type="button" class="faction-btn is-wu" data-action="open-faction" data-faction="wu" aria-label="吳勢力圖">吳</button>
+  </nav>
 
   <script src="data/liubei.js?v=play28"></script>
   <script src="data/liubei/劉備-新野起家.js?v=play18"></script>
@@ -320,6 +361,7 @@
   <script src="js/storage.js?v=play4"></script>
   <script src="js/engine.js?v=play27"></script>
   <script src="js/sound.js?v=play4"></script>
-  <script src="js/ui.js?v=play28"></script>
+  <script src="js/faction.js?v=play29"></script>
+  <script src="js/ui.js?v=play29"></script>
 </body>
 </html>
