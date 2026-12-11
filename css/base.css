@@ -2614,28 +2614,47 @@ body.is-playing #faction-rail {
   width: 52px;
   height: 52px;
   overflow: hidden;
-  border: 1px solid #b8925a;
+  border: 1px solid transparent;
   border-radius: 2px;
-  background:
-    radial-gradient(circle at 28% 18%, rgba(230, 201, 138, 0.16), transparent 42%),
-    repeating-linear-gradient(0deg, rgba(230, 201, 138, 0.05) 0 1px, transparent 1px 4px),
-    linear-gradient(180deg, #2a241c, #12100e);
+  background-color: #12100e;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.06), transparent 46%);
+  box-shadow: inset 0 0 0 3px #12100e;
+}
+
+.faction-entry.is-wei .faction-entry-frame {
+  border-color: #3f6fa8;
   box-shadow:
-    inset 0 0 0 3px #16110c,
-    inset 0 0 14px rgba(0, 0, 0, 0.45);
+    inset 0 0 0 3px #12100e,
+    inset 0 0 16px rgba(63, 111, 168, 0.45);
+}
+
+.faction-entry.is-shu .faction-entry-frame {
+  border-color: #3d8a4e;
+  box-shadow:
+    inset 0 0 0 3px #12100e,
+    inset 0 0 16px rgba(61, 138, 78, 0.45);
+}
+
+.faction-entry.is-wu .faction-entry-frame {
+  border-color: #c4473a;
+  box-shadow:
+    inset 0 0 0 3px #12100e,
+    inset 0 0 16px rgba(196, 71, 58, 0.42);
 }
 
 .faction-entry-frame img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
+  background: transparent;
 }
 
 .faction-entry:hover .faction-entry-frame,
 .faction-entry:focus-visible .faction-entry-frame {
-  border-color: var(--gold);
+  filter: brightness(1.12);
 }
 
 #faction-tree[hidden],
