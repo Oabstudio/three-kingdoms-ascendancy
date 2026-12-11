@@ -96,7 +96,14 @@
     "周瑜": ["webp", "jpg"],
     "魯肅": ["webp", "jpg"],
     "孫權": ["webp", "jpg"],
-    "曹操": ["webp", "jpg"]
+    "曹操": ["webp", "jpg"],
+    "黃忠": ["webp", "jpg"],
+    "父老": ["webp", "jpg"]
+  };
+  /* 黃蓋、父老唔入 bios，避免人物圖鑑多兩人。舞台按人名讀立繪。 */
+  var STAGE_FILE_ART = {
+    "黃蓋": true,
+    "父老": true
   };
   var sceneKeyShown = "";
   var sceneKeyPending = "";
@@ -544,9 +551,10 @@
     };
   }
 
-  function portraitArt(info) {
+  function portraitArt(info, name) {
     if (info && info.noArt) return { webp: "", jpg: "", thumb: "", thumbJpg: "" };
     if (info && info.portrait) return stageUrls(info.name);
+    if (name && STAGE_FILE_ART[name]) return stageUrls(name);
     return {
       webp: encodeURI("assets/portraits/劉備.webp"),
       jpg: encodeURI("assets/portraits/劉備.jpg"),
@@ -599,7 +607,7 @@
         seal.hidden = true;
         seal.textContent = "";
       }
-      var urls = portraitArt(info);
+      var urls = portraitArt(info, name);
       if (seal) seal.hidden = true;
       if (img) {
         img.hidden = false;
@@ -1456,11 +1464,9 @@
     img.src = urls.webp;
   }
 
-  /* 十二個地點按場景 id 對圖，唔再睇 here，避免第2、3章殘留新野。
-     預留檔（assets/backgrounds/，webp 同 jpg，1280×720）未到就當冇圖，保持深色底：
-     bg-bowang、bg-xiangyang、bg-changban、bg-hanjin、bg-chaisang、bg-jiangxia、
-     bg-chibi、bg-huarong、bg-jiangling、bg-jingshan、bg-wuling。
-     已接入：bg-xinye、bg-nanyang、bg-fancheng、bg-longzhong。 */
+  /* 地點按場景 id 對圖，唔再睇 here，避免第2、3章殘留新野。
+     唯一例外：c12_north_camp 有 peeked_wancheng 用宛城，否則樊城。
+     檔名 assets/backgrounds/bg-<key>.webp 同 .jpg，1280×720。 */
   var SCENE_BG = {};
 
   function paintScenes(ids, key) {
@@ -1545,13 +1551,18 @@
     "c12_footing", "c12_hold_city", "c12_borrow_wu", "c12_settle"
   ], "jiangxia");
   paintScenes([
-    "c12_open_broke", "c12_open_rift", "c12_south", "c12_south_camp",
-    "c13_open", "c13_people", "c13_generals", "c13_fei", "c13_fei_back",
-    "c13_wuxi", "c13_sun", "c13_layout",
-    "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold"
+    "c12_open_broke", "c12_open_rift",
+    "c13_wuxi"
   ], "jiangling");
-  paintScenes(["c12_north", "c12_north_camp"], "fancheng");
-  paintScenes(["c14_probe"], "jingshan");
+  paintScenes(["c12_south", "c12_south_camp", "c13_generals"], "changsha");
+  paintScenes(["c13_open", "c13_people", "c13_fei", "c13_fei_back"], "guiyang");
+  paintScenes([
+    "c13_sun", "c13_layout",
+    "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold"
+  ], "lingling");
+  paintScenes(["c12_north"], "wancheng");
+  paintScenes(["c12_north_camp"], "fancheng");
+  paintScenes(["c14_probe"], "linjiang");
 
   function sceneFor(state) {
     var event = activeEvent(state);
@@ -1560,6 +1571,9 @@
     if (id === "crisis_pay" || id === "p2_ready" || (event && event.beat)) {
       var hostScene = state && (state.sceneAtId || state.resumeEventId);
       if (hostScene && SCENE_BG[hostScene]) id = hostScene;
+    }
+    if (id === "c12_north_camp" && state && state.flags && state.flags.indexOf("peeked_wancheng") !== -1) {
+      return "wancheng";
     }
     return (id && SCENE_BG[id]) || "";
   }
