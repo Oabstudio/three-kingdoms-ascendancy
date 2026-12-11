@@ -1753,6 +1753,10 @@ body.is-playing #gallery.modal {
 
 body.is-playing .app { position: relative; z-index: 1; }
 
+/* 勢力入口喺 #app 外面。彈窗留喺 app 入面先蓋得住入口；透明留白先穿得到去撳。 */
+body.is-playing .app { pointer-events: none; }
+body.is-playing .app > * { pointer-events: auto; }
+
 .front-scene {
   position: fixed;
   inset: 0;
@@ -1812,7 +1816,9 @@ body.is-step-lord .front-scene::after {
 
 @media (min-width: 1100px) {
 body.is-playing .app {
-    width: min(72rem, 100%);
+    width: min(72rem, calc(100% - 7rem));
+    margin-left: auto;
+    margin-right: 6.4rem;
     padding-top: 14px;
   }
 
@@ -2133,7 +2139,7 @@ body.is-playing .app {
     height: 100dvh;
     display: flex;
     flex-direction: column;
-    padding: calc(40px + env(safe-area-inset-top)) 10px 6px;
+    padding: calc(40px + env(safe-area-inset-top)) 10px calc(64px + env(safe-area-inset-bottom));
     overflow: hidden;
   }
 
@@ -2581,4 +2587,356 @@ body.is-front .poster-frame {
     max-height: none;
     aspect-ratio: 16 / 9;
   }
+}
+
+/* 魏蜀吳勢力圖。只在遊玩畫面露出入口。 */
+
+#faction-rail {
+  display: none;
+}
+
+body.is-playing #faction-rail {
+  display: flex;
+  z-index: 0;
+}
+
+.faction-entry {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  flex: none;
+}
+
+.faction-entry img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+}
+
+.faction-entry:hover img,
+.faction-entry:focus-visible img {
+  filter: brightness(1.08);
+}
+
+#faction-tree[hidden],
+#faction-detail[hidden],
+#faction-portrait-img[hidden],
+#faction-nameplate[hidden] {
+  display: none !important;
+}
+
+#faction-modal.modal {
+  align-items: center;
+  justify-content: center;
+  z-index: 48;
+}
+
+#faction-modal .faction-card {
+  width: min(44rem, 100%);
+  max-height: min(86dvh, 740px);
+  padding: 16px 16px 18px;
+  color: var(--paper);
+  text-align: left;
+}
+
+.faction-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.faction-head h2 {
+  color: var(--gold);
+  font-size: 1.25rem;
+  letter-spacing: 0.16em;
+}
+
+.faction-head .ghost-btn {
+  width: auto;
+  min-width: 64px;
+  min-height: 34px;
+}
+
+.faction-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.faction-lord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.faction-lord::after {
+  content: "";
+  width: 1px;
+  height: 14px;
+  background: #b8925a;
+}
+
+.faction-arms,
+.faction-kids {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.faction-kids {
+  position: relative;
+  margin-top: 14px;
+}
+
+.faction-kids::before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: #b8925a;
+}
+
+.faction-branch,
+.faction-kid {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 6px 0;
+}
+
+.faction-branch::before,
+.faction-kid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: #b8925a;
+}
+
+.faction-branch::after,
+.faction-kid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #b8925a;
+}
+
+.faction-branch:first-child::after,
+.faction-kid:first-child::after { left: 50%; }
+
+.faction-branch:last-child::after,
+.faction-kid:last-child::after { right: 50%; width: auto; }
+
+.faction-branch:only-child::after,
+.faction-kid:only-child::after { display: none; }
+
+.faction-advisor-link {
+  width: 1px;
+  height: 12px;
+  background: #b8925a;
+}
+
+.faction-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 4.6rem;
+  padding: 4px 4px 6px;
+  border: 1px solid #b8925a;
+  border-radius: 4px;
+  background: #1a1612;
+  color: var(--paper);
+  line-height: 1.2;
+}
+
+.faction-node-art {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(184, 146, 90, 0.45);
+  background: #16130f;
+}
+
+.faction-node-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.faction-node-art.is-plate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  font-size: 0.82rem;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(246, 237, 217, 0.16) 0 10px, transparent 11px),
+    radial-gradient(ellipse at 50% 78%, rgba(246, 237, 217, 0.08) 0 22px, transparent 23px),
+    #16130f;
+}
+
+.faction-node.is-lord {
+  min-width: 5.4rem;
+  background: #221c16;
+}
+
+.faction-node.is-empty {
+  border-style: dashed;
+  color: var(--paper-dim);
+  opacity: 0.72;
+}
+
+.faction-node.is-away { opacity: 0.78; border-style: dashed; }
+.faction-node.is-fallen { color: #e7b2a4; border-color: #9c4338; }
+.faction-node.is-surrender { box-shadow: inset 0 -2px 0 var(--shu); }
+.faction-node.is-defected { box-shadow: inset 0 -2px 0 var(--shu); }
+
+.faction-node-name { letter-spacing: 0.12em; }
+
+.faction-node-status {
+  color: var(--gold-dim);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+
+.faction-node.is-fallen .faction-node-status { color: #e7b2a4; }
+
+.faction-back {
+  margin: 0 0 8px;
+  padding: 0;
+  color: var(--gold-dim);
+}
+
+.faction-portrait {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 10px;
+}
+
+#faction-portrait-img {
+  width: 140px;
+  height: 186px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid #b8925a;
+  border-radius: 6px;
+  background: #16130f;
+}
+
+.faction-nameplate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 186px;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+  border: 1px solid #b8925a;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 50% 27%, rgba(246, 237, 217, 0.16) 0 16px, transparent 17px),
+    radial-gradient(ellipse at 50% 78%, rgba(246, 237, 217, 0.08) 0 42px, transparent 43px),
+    #16130f;
+}
+
+.faction-detail h3 {
+  margin: 0 0 8px;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  text-align: center;
+  font-size: 1.15rem;
+}
+
+.faction-facts {
+  margin: 0;
+}
+
+.faction-facts div {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr);
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.faction-facts dt {
+  margin: 0;
+  color: var(--gold-dim);
+  letter-spacing: 0.12em;
+}
+
+.faction-facts dd {
+  margin: 0;
+  color: var(--paper);
+}
+
+.faction-status.is-fallen { color: #e7b2a4; }
+.faction-status.is-away { color: var(--paper-dim); }
+.faction-status.is-surrender,
+.faction-status.is-defected { color: var(--shu); }
+
+@media (max-width: 1099px) {
+body.is-playing #faction-rail {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  flex-direction: row;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+  background: rgba(18, 16, 14, 0.94);
+  border-top: 1px solid rgba(184, 146, 90, 0.45);
+}
+
+body.is-playing .faction-entry {
+  width: 52px;
+  height: 52px;
+}
+}
+
+@media (min-width: 1100px) {
+body.is-playing #faction-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 4.6rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 8px;
+  background: transparent;
+  border: 0;
+}
+
+body.is-playing .faction-entry {
+  width: 52px;
+  height: 52px;
+}
 }

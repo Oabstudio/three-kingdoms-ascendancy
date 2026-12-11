@@ -27,10 +27,11 @@
   justify-content: center;
 }
 
-/* 提示通告、入章、人物簡介共用一張絲絹暗金紙：淡墨暈、雙線、四角短金。零新圖。 */
+/* 提示通告、入章、人物簡介、勢力圖共用一張絲絹暗金紙：淡墨暈、雙線、四角短金。零新圖。 */
 
 #notice-modal .notice-card,
-#bio-modal .bio-card {
+#bio-modal .bio-card,
+#faction-modal .faction-card {
   border: 1px solid #b8925a;
   border-radius: 18px;
   box-shadow:

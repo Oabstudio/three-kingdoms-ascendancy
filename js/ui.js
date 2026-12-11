@@ -68,6 +68,10 @@
   var manualBio = null;
   var galleryTab = "endings";
   var mapPin = null;
+  var factionTab = "shu";
+  var factionPick = "";
+  /* 呢幾位冇立繪檔。唔好借劉備畫像，名牌自己畫。 */
+  var FACTION_NO_ART = { "曹丕": true, "曹仁": true, "呂蒙": true, "陸遜": true };
   var debugOverride = null;
   var shownPortrait = "";
   var portraitToken = 0;
@@ -129,6 +133,7 @@
     document.body.classList.toggle("is-front", name === "select");
     document.body.classList.toggle("is-playing", name === "play");
     document.body.classList.toggle("is-ending", name === "ending");
+    if (name !== "play") closeFaction();
     if (name !== "play") hideScene();
     if (name !== "select") hideFrontScene();
   }
@@ -1818,6 +1823,7 @@
     renderBio(state);
     renderNotice(state);
     renderScene(state);
+    refreshFaction(state);
     syncAtmosphere(state);
     var mapModal = byId("map-modal");
     if (mapModal && !mapModal.hidden) renderMap();
@@ -2224,12 +2230,299 @@
     return bio && !bio.hidden;
   }
 
+  function factionState() {
+    if (!window.GameEngine || typeof window.GameEngine.getState !== "function") return null;
+    return window.GameEngine.getState();
+  }
+
+  function factionBoard(state) {
+    if (!window.FactionMap || typeof window.FactionMap.build !== "function") return null;
+    return window.FactionMap.build(state || {});
+  }
+
+  function factionSide(board, id) {
+    if (!board) return null;
+    if (id === "wei" || id === "shu" || id === "wu") return board[id];
+    return board.shu;
+  }
+
+  function factionFind(side, name) {
+    if (!side || !name) return null;
+    var pools = [side.lord];
+    var branches = side.branches || [];
+    var b;
+    var i;
+    for (b = 0; b < branches.length; b++) {
+      var heads = branches[b].heads || [];
+      var kids = branches[b].children || [];
+      for (i = 0; i < heads.length; i++) pools.push(heads[i]);
+      for (i = 0; i < kids.length; i++) pools.push(kids[i]);
+    }
+    for (i = 0; i < pools.length; i++) {
+      if (pools[i] && !pools[i].empty && pools[i].name === name) return pools[i];
+    }
+    return null;
+  }
+
+  function factionBio(state, name) {
+    var bios = state && state.scenario && state.scenario.bios ? state.scenario.bios : {};
+    return bios[name] || null;
+  }
+
+  function statusClass(status) {
+    if (status === "暫離") return "is-away";
+    if (status === "收降") return "is-surrender";
+    if (status === "戰死") return "is-fallen";
+    if (status === "已投蜀") return "is-defected";
+    return "is-here";
+  }
+
+  function paintFactionArt(name) {
+    var img = byId("faction-portrait-img");
+    var plate = byId("faction-nameplate");
+    if (!img || !plate) return;
+    img.onload = null;
+    img.onerror = null;
+    if (!name || FACTION_NO_ART[name]) {
+      img.hidden = true;
+      img.removeAttribute("src");
+      img.alt = "";
+      plate.hidden = false;
+      plate.textContent = name || "";
+      return;
+    }
+    plate.hidden = true;
+    plate.textContent = "";
+    img.hidden = false;
+    img.alt = name;
+    img.dataset.fallback = "";
+    img.onerror = function () {
+      if (img.dataset.fallback === "jpg") {
+        img.onerror = null;
+        img.hidden = true;
+        img.removeAttribute("src");
+        plate.hidden = false;
+        plate.textContent = name;
+        return;
+      }
+      img.dataset.fallback = "jpg";
+      img.src = encodeURI("assets/portraits/" + name + ".jpg");
+    };
+    img.src = encodeURI("assets/portraits/" + name + ".webp");
+  }
+
+  function factionArtFrame(name, plateText) {
+    var frame = document.createElement("span");
+    frame.className = "faction-node-art";
+    if (!name || FACTION_NO_ART[name]) {
+      frame.classList.add("is-plate");
+      frame.textContent = plateText || name || "";
+      return frame;
+    }
+    var img = document.createElement("img");
+    img.alt = name;
+    img.dataset.fallback = "";
+    img.onerror = function () {
+      if (img.dataset.fallback === "jpg") {
+        img.onerror = null;
+        img.remove();
+        frame.classList.add("is-plate");
+        frame.textContent = name;
+        return;
+      }
+      img.dataset.fallback = "jpg";
+      img.src = encodeURI("assets/portraits/" + name + ".jpg");
+    };
+    img.src = encodeURI("assets/portraits/" + name + ".webp");
+    frame.appendChild(img);
+    return frame;
+  }
+
+  function factionNodeButton(person, factionId) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "faction-node " + statusClass(person.status);
+    button.setAttribute("data-action", "faction-person");
+    button.setAttribute("data-faction", factionId);
+    button.setAttribute("data-name", person.name);
+    button.appendChild(factionArtFrame(person.name, person.name));
+    var who = document.createElement("span");
+    who.className = "faction-node-name";
+    who.textContent = person.name;
+    var mark = document.createElement("span");
+    mark.className = "faction-node-status";
+    mark.textContent = person.status;
+    button.appendChild(who);
+    button.appendChild(mark);
+    return button;
+  }
+
+  function factionEmptyNode(person) {
+    var slot = document.createElement("div");
+    slot.className = "faction-node is-empty";
+    var frame = document.createElement("span");
+    frame.className = "faction-node-art is-plate";
+    frame.textContent = "師";
+    slot.appendChild(frame);
+    var who = document.createElement("span");
+    who.className = "faction-node-name";
+    who.textContent = person.label || "軍師";
+    var mark = document.createElement("span");
+    mark.className = "faction-node-status";
+    mark.textContent = "未至";
+    slot.appendChild(who);
+    slot.appendChild(mark);
+    return slot;
+  }
+
+  function renderBranch(branch, factionId) {
+    var col = document.createElement("div");
+    col.className = "faction-branch";
+    var heads = branch.heads || [];
+    var h;
+    for (h = 0; h < heads.length; h++) {
+      if (h) {
+        var link = document.createElement("div");
+        link.className = "faction-advisor-link";
+        link.setAttribute("aria-hidden", "true");
+        col.appendChild(link);
+      }
+      var person = heads[h];
+      col.appendChild(person && person.empty ? factionEmptyNode(person) : factionNodeButton(person, factionId));
+    }
+    var kids = branch.children || [];
+    if (kids.length) {
+      var box = document.createElement("div");
+      box.className = "faction-kids";
+      var k;
+      for (k = 0; k < kids.length; k++) {
+        var row = document.createElement("div");
+        row.className = "faction-kid";
+        var child = kids[k];
+        row.appendChild(child && child.empty ? factionEmptyNode(child) : factionNodeButton(child, factionId));
+        box.appendChild(row);
+      }
+      col.appendChild(box);
+    }
+    return col;
+  }
+
+  function renderFactionTree(state) {
+    var board = factionBoard(state);
+    var side = factionSide(board, factionTab);
+    var tree = byId("faction-tree");
+    var title = byId("faction-title");
+    if (!tree || !side) return;
+    if (title) title.textContent = side.name + " · 勢力圖";
+    clearNode(tree);
+    var lordWrap = document.createElement("div");
+    lordWrap.className = "faction-lord";
+    var lordNode = factionNodeButton(side.lord, side.id);
+    lordNode.classList.add("is-lord");
+    lordWrap.appendChild(lordNode);
+    tree.appendChild(lordWrap);
+    var arms = document.createElement("div");
+    arms.className = "faction-arms";
+    var branches = side.branches || [];
+    var i;
+    for (i = 0; i < branches.length; i++) arms.appendChild(renderBranch(branches[i], side.id));
+    tree.appendChild(arms);
+    tree.hidden = false;
+    var detail = byId("faction-detail");
+    if (detail) detail.hidden = true;
+  }
+
+  function renderFactionDetail(state) {
+    var board = factionBoard(state);
+    var side = factionSide(board, factionTab);
+    var person = factionFind(side, factionPick);
+    var detail = byId("faction-detail");
+    var tree = byId("faction-tree");
+    if (!detail) return;
+    if (!person) {
+      factionPick = "";
+      renderFactionTree(state);
+      return;
+    }
+    if (tree) tree.hidden = true;
+    detail.hidden = false;
+    var heading = byId("faction-person-name");
+    if (heading) heading.textContent = person.name;
+    var seat = byId("faction-seat");
+    if (seat) seat.textContent = person.seat || "";
+    var info = factionBio(state, person.name);
+    var role = byId("faction-role");
+    if (role) role.textContent = info && info.role ? info.role : "—";
+    var status = byId("faction-status");
+    if (status) {
+      status.textContent = person.status || "";
+      status.className = "faction-status " + statusClass(person.status);
+    }
+    var bio = byId("faction-bio");
+    if (bio) {
+      clearNode(bio);
+      var lines = [];
+      if (info && info.birthplace) lines.push("出生地：" + info.birthplace);
+      if (info && info.background) lines.push(info.background);
+      if (info && info.personality) lines.push(info.personality);
+      if (!lines.length) lines.push("未有簡介");
+      lines.forEach(function (line, index) {
+        if (index) bio.appendChild(document.createElement("br"));
+        bio.appendChild(document.createTextNode(line));
+      });
+    }
+    paintFactionArt(person.name);
+  }
+
+  function renderFaction(state) {
+    var modal = byId("faction-modal");
+    if (!modal || modal.hidden) return;
+    if (factionPick) renderFactionDetail(state);
+    else renderFactionTree(state);
+  }
+
+  function refreshFaction(state) {
+    var modal = byId("faction-modal");
+    if (!modal || modal.hidden) return;
+    renderFaction(state || factionState());
+  }
+
+  function openFaction(id) {
+    if (id === "wei" || id === "shu" || id === "wu") factionTab = id;
+    factionPick = "";
+    var modal = byId("faction-modal");
+    if (!modal) return;
+    modal.hidden = false;
+    document.body.classList.add("modal-open");
+    renderFaction(factionState());
+    var title = byId("faction-title");
+    if (title && title.focus) title.focus();
+  }
+
+  function closeFaction() {
+    factionPick = "";
+    var modal = byId("faction-modal");
+    if (modal) modal.hidden = true;
+    if (!galleryOpen() && !bioOpen() && byId("notice-modal") && byId("notice-modal").hidden &&
+        byId("map-modal") && byId("map-modal").hidden && byId("roster-modal") && byId("roster-modal").hidden) {
+      document.body.classList.remove("modal-open");
+    }
+  }
+
+  function openFactionPerson(name) {
+    if (!name) return;
+    factionPick = name;
+    renderFaction(factionState());
+  }
+
   function onClick(event) {
     var node = event.target;
     if (node && node.nodeType !== 1) node = node.parentElement;
     var target = node && node.closest ? node.closest("[data-action]") : null;
     if (!target || !target.closest(".lang")) closeLangMenu();
-    if (!target || !byId("app").contains(target)) return;
+    var inApp = target && byId("app").contains(target);
+    var inRail = target && target.closest && target.closest("#faction-rail");
+    if (!inApp && !inRail) return;
     var action = target.getAttribute("data-action");
     if ((action === "again" || action === "back") && Date.now() < endingHoldUntil) return;
     if (galleryOpen() && !node.closest("#gallery .modal-card")) return;
@@ -2274,6 +2567,13 @@
     else if (action === "close-roster") closeRoster();
     else if (action === "open-map") openMap();
     else if (action === "close-map") closeMap();
+    else if (action === "open-faction") openFaction(target.getAttribute("data-faction"));
+    else if (action === "close-faction") closeFaction();
+    else if (action === "faction-person") openFactionPerson(target.getAttribute("data-name"));
+    else if (action === "faction-back") {
+      factionPick = "";
+      renderFaction(factionState());
+    }
     else if (action === "map-city") {
       mapPin = target.getAttribute("data-id");
       showMapCard(mapPin);
@@ -2307,7 +2607,7 @@
       byId("run-label").textContent = "遊戲程式尚未載入完成。";
       return;
     }
-    byId("app").addEventListener("click", onClick);
+    document.addEventListener("click", onClick);
     wireLordPortrait("lord-shu-portrait", "劉備");
     wireLordPortrait("lord-wei-portrait", "曹操");
     wireLordPortrait("lord-wu-portrait", "孫權");
@@ -2342,10 +2642,22 @@
     byId("notice-modal").addEventListener("click", function (event) {
       if (event.target === byId("notice-modal")) dismissNotice();
     });
+    var factionModal = byId("faction-modal");
+    if (factionModal) {
+      factionModal.addEventListener("click", function (event) {
+        if (event.target === factionModal) closeFaction();
+      });
+    }
     document.addEventListener("keydown", function (event) {
       if (event.key !== "Escape") return;
       if (!byId("notice-modal").hidden) dismissNotice();
       else if (!byId("bio-modal").hidden) dismissBio();
+      else if (byId("faction-modal") && !byId("faction-modal").hidden) {
+        if (factionPick) {
+          factionPick = "";
+          renderFaction(factionState());
+        } else closeFaction();
+      }
       else if (!byId("map-modal").hidden) closeMap();
       else if (!byId("roster-modal").hidden) closeRoster();
       else if (!byId("gallery").hidden) closeGallery();
