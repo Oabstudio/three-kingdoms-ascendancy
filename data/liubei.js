@@ -611,7 +611,7 @@
       "龐統": { name: "龐統", role: "軍師", portrait: "assets/portraits/龐統.webp", birthplace: "襄陽", background: "水鏡先生話佢係鳳雛。樣貌普通，所以好多人第一眼睇走寶。", personality: "計謀狠、性子直。最憎人只睇樣。" },
       "法正": { name: "法正", role: "軍師", portrait: "assets/portraits/法正.webp", birthplace: "扶風郿縣", background: "益州來嘅謀士，對城門同人情都熟，想搵個肯信佢嘅主。", personality: "有仇必報，計策偏陰。你信佢，佢就幫你開路。" },
       "張遼": { name: "張遼", role: "武將", portrait: "assets/portraits/張遼.webp", birthplace: "雁門馬邑", background: "曹操手下大將，打過好多場硬仗。敵人聽到個名都會停一停。", personality: "戰場清醒。唔食空話，但食誠意同勝算。" },
-      "荀攸": { name: "荀攸", role: "軍師", birthplace: "潁川", background: "曹操身邊嘅軍師，好多仗未打已經喺佢盤度算完。", personality: "笑面，算數算到你底褲都乾。" },
+      "荀攸": { name: "荀攸", role: "軍師", portrait: "assets/portraits/荀攸.webp", birthplace: "潁川", background: "曹操身邊嘅軍師，好多仗未打已經喺佢盤度算完。", personality: "笑面，算數算到你底褲都乾。" },
       "徐晃": { name: "徐晃", role: "武將", portrait: "assets/portraits/徐晃.webp", birthplace: "河東楊縣", background: "曹操陣裡用大斧嘅穩陣大將，行軍唔易亂。", personality: "唔易被人煽動。酒可以飲，最後只跟道理走。" },
       "魯肅": { name: "魯肅", role: "軍師", portrait: "assets/portraits/魯肅.webp", birthplace: "臨淮東城", background: "孫權手下嘅謀士，主張聯劉抗曹。人未到，信先到江夏。", personality: "厚道、睇得遠。唔鐘意兩邊一齊爛。", },
       "周瑜": { name: "周瑜", role: "武將", portrait: "assets/portraits/周瑜.webp", birthplace: "廬江舒縣", background: "江東大都督，水軍係佢帶大。柴桑營裡把聲音好細，但令好硬。", personality: "傲、精明。肯同你聯盟，唔肯將帥印分你。" },
@@ -623,8 +623,8 @@
       "劉琦": { name: "劉琦", role: "武將", portrait: "assets/portraits/劉琦.webp", background: "江夏劉表長子，開倉安頓過你嘅人。", personality: "城主架子，記帳分明。" },
       "孫權": { name: "孫權", role: "主公", portrait: "assets/portraits/孫權.webp" },
       "曹操": { name: "曹操", role: "主公", portrait: "assets/portraits/曹操.webp" },
-      "黃忠": { name: "黃忠", role: "武將", noArt: true, birthplace: "不詳", background: "長沙方向來見的老將。荊南郡城易主之後，願意把刀橫過嚟。弓馬仍在，語短，不亢。", personality: "語短。城在，弓在。" },
-      "魏延": { name: "魏延", role: "武將", noArt: true, birthplace: "不詳", background: "自荊南郡兵中出列。眼亮、語急，求一個能戰的位置。", personality: "語急。給路就開。" }
+      "黃忠": { name: "黃忠", role: "武將", portrait: "assets/portraits/黃忠.webp", birthplace: "不詳", background: "長沙方向來見的老將。荊南郡城易主之後，願意把刀橫過嚟。弓馬仍在，語短，不亢。", personality: "語短。城在，弓在。" },
+      "魏延": { name: "魏延", role: "武將", portrait: "assets/portraits/魏延.webp", birthplace: "不詳", background: "自荊南郡兵中出列。眼亮、語急，求一個能戰的位置。", personality: "語急。給路就開。" }
     },
     extremeEndings: {
       army_0: army0,
