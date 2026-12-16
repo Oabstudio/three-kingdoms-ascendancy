@@ -6,6 +6,8 @@
   var saveSeq = 0;
   var saveCommit = false;
   var completedRun = null;
+  /* 只有 commitZhugeToWu 可以寫 zhuge_to_wu／zhuge_left_liu。 */
+  var zhugeWriteDepth = 0;
 
   function createEmptyState() {
     return {
@@ -316,7 +318,10 @@
 
   function removeFlags(list) {
     if (!list || !list.length) return;
+    var defected = state.flags.indexOf("zhuge_to_wu") !== -1;
     state.flags = state.flags.filter(function (flag) {
+      if (flag === "zhuge_to_wu") return true;
+      if (defected && (flag === "zhuge_left_liu" || flag === "zhuge_refused")) return true;
       return list.indexOf(flag) === -1;
     });
   }
@@ -757,6 +762,7 @@
   }
 
   function reopenZhuge() {
+    if (state.flags.indexOf("zhuge_to_wu") !== -1) return;
     if (state.entryResolved) delete state.entryResolved.p2_visits;
     removeFlags(["zhuge_refused"]);
   }
@@ -907,13 +913,47 @@
     merged.deathHoldNext = "";
     merged.ifGone = null;
     merged.afterLine = null;
+    merged.zhugeToWu = "";
     return merged;
   }
 
-  /* 歸帳唔走 addRoster，避免「諸葛亮 加入」同新班底卡。 */
+  /* 歸帳唔走 addRoster，避免「諸葛亮 加入」同新班底卡。轉投之後唔再加回諸葛亮。 */
   function rejoinSilent(name) {
     if (!name || state.fallen.indexOf(name) !== -1) return;
+    if (name === "諸葛亮" && state.flags.indexOf("zhuge_to_wu") !== -1) return;
     if (state.roster.indexOf(name) === -1) state.roster.push(name);
+  }
+
+  /* 轉投只經呢度寫旗。戰死唔寫。先離冊，清暫離；A 清殘留入帳、留 zhuge_refused；
+     C 加 zhuge_left_liu，zhuge_accept 只留作曾經入帳。最後先寫 zhuge_to_wu。
+     之後唔再清 zhuge_to_wu，亦唔把諸葛亮加回班底。 */
+  function commitZhugeToWu(route) {
+    if (route !== "A" && route !== "C") return false;
+    if (state.fallen.indexOf("諸葛亮") !== -1) return false;
+    if (state.flags.indexOf("zhuge_to_wu") !== -1) return false;
+    changeRoster([], ["諸葛亮"]);
+    removeFlags(["zhuge_rear", "zhuge_returned"]);
+    if (route === "A") removeFlags(["zhuge_accept"]);
+    zhugeWriteDepth += 1;
+    if (route === "C") addFlags(["zhuge_left_liu"]);
+    addFlags(["zhuge_to_wu"]);
+    zhugeWriteDepth -= 1;
+    return state.flags.indexOf("zhuge_to_wu") !== -1;
+  }
+
+  function applyZhugeChoice(choice) {
+    if (!choice || (choice.zhugeToWu !== "A" && choice.zhugeToWu !== "C")) return false;
+    return commitZhugeToWu(choice.zhugeToWu);
+  }
+
+  /* 吳國對白以後用呢個分史帳。left_liu 係棄劉投吳；never_liu 係從未歸劉。
+     唔讀 zhuge_accept：入帳旗唔當仍在蜀。未轉投就空。 */
+  function zhugeWuRecord(flags) {
+    var list = flags == null ? state.flags : flags;
+    if (!list || list.indexOf("zhuge_to_wu") === -1) return "";
+    if (list.indexOf("zhuge_left_liu") !== -1) return "left_liu";
+    if (list.indexOf("zhuge_refused") !== -1) return "never_liu";
+    return "";
   }
 
   /* 人唔喺班底，換成另一條選項。戰死唔會再顯示成「已喺營」。 */
@@ -931,6 +971,7 @@
     if (Object.prototype.hasOwnProperty.call(alt, "nextEventId")) merged.nextEventId = alt.nextEventId;
     merged.addRoster = alt.addRoster || [];
     merged.removeRoster = alt.removeRoster || [];
+    merged.zhugeToWu = alt.zhugeToWu === "A" || alt.zhugeToWu === "C" ? alt.zhugeToWu : "";
     merged.recruit = alt.recruit || null;
     merged.need = alt.need || "";
     merged.ifGone = alt.ifGone || null;
@@ -970,6 +1011,7 @@
       merged.deathBattle = "";
       merged.deathNext = "";
       merged.deathHoldNext = "";
+      merged.zhugeToWu = "";
     }
     return merged;
   }
@@ -989,6 +1031,7 @@
     if (!alt.setFlags) merged.setFlags = choice.setFlags;
     merged.recruit = null;
     merged.addRoster = alt.addRoster || [];
+    if (alt.zhugeToWu !== "A" && alt.zhugeToWu !== "C") merged.zhugeToWu = "";
     if (!alt.policy) merged.policy = null;
     if (!alt.policyLabel) merged.policyLabel = "";
     if (!alt.afterLine) merged.afterLine = null;
@@ -1060,6 +1103,7 @@
     var next = copyNames(addList);
     for (i = 0; i < next.length; i++) {
       if (state.fallen.indexOf(next[i]) !== -1) continue;
+      if (next[i] === "諸葛亮" && state.flags.indexOf("zhuge_to_wu") !== -1) continue;
       if (state.roster.indexOf(next[i]) === -1) {
         state.roster.push(next[i]);
         added.push(next[i]);
@@ -1079,6 +1123,7 @@
     for (var i = 0; i < list.length; i++) {
       var flag = list[i];
       if (!flag || state.flags.indexOf(flag) !== -1) continue;
+      if (!zhugeWriteDepth && (flag === "zhuge_to_wu" || flag === "zhuge_left_liu")) continue;
       state.flags.push(flag);
     }
   }
@@ -3233,6 +3278,7 @@
         noteThresholds();
         addFlags(choice.setFlags);
         if (choice.rejoin) rejoinSilent(choice.rejoin);
+        applyZhugeChoice(choice);
         state.turnCount += 1;
         var beatAnswered = state.currentEvent;
         rememberEvent(beatAnswered && beatAnswered.id);
@@ -3282,12 +3328,31 @@
         flagsToAdd = choice.fork.failFlags || [];
       }
       addFlags(flagsToAdd);
-      if (choice.clearFlags) removeFlags(choice.clearFlags);
+      var clearing = choice.clearFlags;
+      if (choice.zhugeToWu === "A" || choice.zhugeToWu === "C") {
+        var keptClear = [];
+        var rawClear = clearing || [];
+        var clearAt;
+        for (clearAt = 0; clearAt < rawClear.length; clearAt++) {
+          var clearName = rawClear[clearAt];
+          if (clearName === "zhuge_to_wu") continue;
+          if (choice.zhugeToWu === "A" && clearName === "zhuge_refused") continue;
+          if (choice.zhugeToWu === "C" && clearName === "zhuge_accept") continue;
+          keptClear.push(clearName);
+        }
+        clearing = keptClear;
+      }
+      if (clearing && clearing.length) removeFlags(clearing);
       noteExecutedCao(choice);
       if (choice.reopenZhuge) reopenZhuge();
       if (choice.decoyLeader) state.decoyLeader = choice.decoyLeader;
       applyPolicy(choice);
-      changeRoster(choice.addRoster, choice.removeRoster);
+      var rosterAdd = choice.addRoster;
+      if (choice.zhugeToWu === "A" || choice.zhugeToWu === "C") {
+        rosterAdd = rosterAdd ? rosterAdd.filter(function (name) { return name !== "諸葛亮"; }) : [];
+      }
+      changeRoster(rosterAdd, choice.removeRoster);
+      applyZhugeChoice(choice);
       applyControl(choice.setControl);
       if (choice.setHere) state.here = choice.setHere;
 
@@ -3651,6 +3716,8 @@
     dismissNotice: dismissNotice,
     getState: getState,
     exportRun: exportRun,
-    resumeRun: resumeRun
+    resumeRun: resumeRun,
+    commitZhugeToWu: commitZhugeToWu,
+    zhugeWuRecord: zhugeWuRecord
   };
 })();

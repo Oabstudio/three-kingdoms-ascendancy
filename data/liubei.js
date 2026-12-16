@@ -1,15 +1,37 @@
 /* 劉備劇本：由新野起家，到赤壁之戰收科。 */
 (function () {
+  function withoutZhugeLedgerFlags(list) {
+    var next = [];
+    var raw = list || [];
+    var i;
+    for (i = 0; i < raw.length; i++) {
+      if (raw[i] === "zhuge_to_wu" || raw[i] === "zhuge_left_liu") continue;
+      next.push(raw[i]);
+    }
+    return next;
+  }
+
   function opt(text, effect, next, extra) {
     extra = extra || {};
+    var route = extra.zhugeToWu === "A" || extra.zhugeToWu === "C" ? extra.zhugeToWu : "";
+    var adding = extra.add || [];
+    if (route) {
+      adding = [];
+      var rawAdd = extra.add || [];
+      var ai;
+      for (ai = 0; ai < rawAdd.length; ai++) {
+        if (rawAdd[ai] !== "諸葛亮") adding.push(rawAdd[ai]);
+      }
+    }
     var choice = {
       text: text,
       effect: effect || {},
-      setFlags: extra.flags || [],
-      addRoster: extra.add || [],
+      setFlags: withoutZhugeLedgerFlags(extra.flags),
+      addRoster: adding,
       removeRoster: extra.remove || [],
       nextEventId: next || null
     };
+    if (route) choice.zhugeToWu = route;
     if (extra.ending) choice.endingId = extra.ending;
     if (extra.recruit) choice.recruit = extra.recruit;
     if (extra.map) choice.setControl = extra.map;
@@ -53,7 +75,22 @@
         no: extra.routeLiving.no || ""
       };
     }
-    if (extra.clear) choice.clearFlags = extra.clear.slice();
+    if (extra.clear) {
+      var clearing = extra.clear.slice();
+      if (choice.zhugeToWu) {
+        var kept = [];
+        var ci;
+        for (ci = 0; ci < clearing.length; ci++) {
+          var flagName = clearing[ci];
+          if (flagName === "zhuge_to_wu") continue;
+          if (choice.zhugeToWu === "A" && flagName === "zhuge_refused") continue;
+          if (choice.zhugeToWu === "C" && flagName === "zhuge_accept") continue;
+          kept.push(flagName);
+        }
+        clearing = kept;
+      }
+      if (clearing.length) choice.clearFlags = clearing;
+    }
     if (extra.needAny) choice.needAnyFlags = extra.needAny.slice();
     if (extra.nextIf) choice.nextIf = extra.nextIf;
     if (extra.hideUnlessLiving) choice.hideUnlessLiving = extra.hideUnlessLiving;
@@ -68,7 +105,7 @@
       choice.fork = {
         chance: extra.fork.chance,
         failNext: extra.fork.failNext || "",
-        failFlags: extra.fork.failFlags ? extra.fork.failFlags.slice() : []
+        failFlags: extra.fork.failFlags ? withoutZhugeLedgerFlags(extra.fork.failFlags) : []
       };
     }
     return choice;
@@ -113,6 +150,7 @@
       removeRoster: extra.remove || []
     };
     if (extra.lock) alt.lock = true;
+    if (extra.zhugeToWu === "A" || extra.zhugeToWu === "C") alt.zhugeToWu = extra.zhugeToWu;
     if (extra.death) alt.death = extra.death;
     if (extra.hold) alt.hold = extra.hold;
     if (extra.need) alt.need = extra.need;
