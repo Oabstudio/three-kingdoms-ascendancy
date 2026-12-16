@@ -28,6 +28,9 @@
     if (extra.policy) choice.policy = extra.policy;
     if (extra.policyLabel) choice.policyLabel = extra.policyLabel;
     if (extra.afterLine) choice.afterLine = extra.afterLine;
+    if (extra.afterLines) choice.afterLines = extra.afterLines;
+    if (extra.c15Route) choice.c15Route = true;
+    if (extra.c15Discord) choice.c15Discord = true;
     if (extra.guardGranary) choice.guardGranary = true;
     if (extra.hardLine) choice.hardLine = extra.hardLine;
     if (extra.crisis) choice.crisis = extra.crisis;
@@ -202,6 +205,13 @@
   c14Pause.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_wu_pause" }];
   c14Alone.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_alone_probe" }];
   c14Back.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_back_pressed" }];
+  var c15Stay = { id: "liubei_c15_price", category: "path", title: "這一季的價", epithet: "城池沒有易手", desc: "這一季的價，有人接了，有人頂了。城池沒有易手。下一程，才輪到望北或望西。" };
+  var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
+  var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
+  c15Stay.alts = [
+    { flags: ["zhuge_left_liu"], id: "liubei_c15_left" },
+    { flags: ["zhuge_to_wu"], id: "liubei_c15_flag" }
+  ];
   warlord.alts = [
     { flags: ["robbed_tribe"], id: "liubei_wuxi_grudge" },
     { flags: ["lied_to_people"], id: "liubei_lied_brother" }
@@ -605,7 +615,8 @@
       { stage: 16, name: "江陵斷盟", startEventId: "p16_dawn", here: "jiangling" },
       { stage: 17, name: "借荊立基", heldName: "帶城借荊", displayChapter: 12, startEventId: "c12_open_win", here: "jiangxia" },
       { stage: 18, name: "荊南佈局", heldName: "帶城佈局", displayChapter: 13, startEventId: "c13_open", here: "jiangling" },
-      { stage: 19, name: "入蜀前奏", heldName: "帶城西望", displayChapter: 14, startEventId: "c14_open", here: "jiangling" }
+      { stage: 19, name: "入蜀前奏", heldName: "帶城西望", displayChapter: 14, startEventId: "c14_open", here: "jiangling" },
+      { stage: 20, name: "東鄰要價", heldName: "帶城要價", startEventId: "c15_open", here: "jiangling" }
     ],
     bios: {
       "劉備": { name: "劉備", role: "主公", portrait: "assets/portraits/劉備.webp" },
@@ -702,7 +713,10 @@
       tagged(cityC14Hold, "帶城守荊"),
       tagged(cityC14Pause, "帶城暫緩"),
       tagged(cityC14Alone, "帶城探蜀"),
-      tagged(cityC14Back, "帶城腹背")
+      tagged(cityC14Back, "帶城腹背"),
+      tagged(c15Stay, "這一季的價"),
+      tagged(c15Flag, "旗號換了"),
+      tagged(c15Left, "臥龍旗號")
     ],
     events: [],
     scriptBeats: [
@@ -1028,7 +1042,13 @@
     "c14_hold_end",
     "c14_wu_pause",
     "c14_probe",
-    "c14_threshold"
+    "c14_threshold",
+    "c15_open",
+    "c15_rumor",
+    "c15_price",
+    "c15_choice",
+    "c15_zhuge_break",
+    "c15_settle"
   ];
   var eventById = {};
   var eventOrderIndex = {};

@@ -199,6 +199,8 @@
       "liubei_city_c14_alone_probe", "liubei_city_c14_back_pressed"
     ];
     if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文他日。";
+    var c15Ids = ["liubei_c15_price", "liubei_c15_flag", "liubei_c15_left"];
+    if (c15Ids.indexOf(endingId) !== -1) return "這一季收到呢度。城池沒有易手。";
     if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
       return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
     }
@@ -1563,7 +1565,8 @@
   paintScenes(["c13_open", "c13_people", "c13_fei", "c13_fei_back"], "guiyang");
   paintScenes([
     "c13_sun", "c13_layout",
-    "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold"
+    "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold",
+    "c15_open", "c15_rumor", "c15_price", "c15_choice", "c15_zhuge_break", "c15_settle"
   ], "lingling");
   paintScenes(["c12_north"], "wancheng");
   paintScenes(["c12_north_camp"], "fancheng");

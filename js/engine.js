@@ -6,6 +6,10 @@
   var saveSeq = 0;
   var saveCommit = false;
   var completedRun = null;
+  /* 只有 commitZhugeToWu 可以寫 zhuge_to_wu／zhuge_left_liu。 */
+  var zhugeWriteDepth = 0;
+  /* 草稿建議用嘅東邊分歧旗，試玩用，未拍板。唔係已確認條件。 */
+  var C15_EAST_SPLIT_FLAGS = ["sun_liu_hot", "sun_ignored", "c12_from_broke", "c12_from_rift", "layout_hot"];
 
   function createEmptyState() {
     return {
@@ -316,7 +320,10 @@
 
   function removeFlags(list) {
     if (!list || !list.length) return;
+    var defected = state.flags.indexOf("zhuge_to_wu") !== -1;
     state.flags = state.flags.filter(function (flag) {
+      if (flag === "zhuge_to_wu") return true;
+      if (defected && (flag === "zhuge_left_liu" || flag === "zhuge_refused")) return true;
       return list.indexOf(flag) === -1;
     });
   }
@@ -757,20 +764,29 @@
   }
 
   function reopenZhuge() {
+    if (state.flags.indexOf("zhuge_to_wu") !== -1) return;
     if (state.entryResolved) delete state.entryResolved.p2_visits;
     removeFlags(["zhuge_refused"]);
   }
 
   function pushAfterLine(choice) {
-    if (state.ending || !choice || !choice.afterLine || !choice.afterLine.text) return;
-    var who = choice.afterLine.who || "";
-    if (state.currentEvent && state.currentEvent.id === "p3_after" && living("諸葛亮")) who = "諸葛亮";
-    pushNotice({
-      kind: "line",
-      kicker: who,
-      title: who,
-      body: choice.afterLine.text
-    });
+    if (state.ending || !choice) return;
+    var lines = [];
+    if (choice.afterLines && choice.afterLines.length) lines = choice.afterLines;
+    else if (choice.afterLine && choice.afterLine.text) lines = [choice.afterLine];
+    var i;
+    for (i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (!line || !line.text) continue;
+      var who = line.who || "";
+      if (state.currentEvent && state.currentEvent.id === "p3_after" && living("諸葛亮")) who = "諸葛亮";
+      pushNotice({
+        kind: "line",
+        kicker: who,
+        title: who,
+        body: line.text
+      });
+    }
   }
 
   function pushHoldNote() {
@@ -910,10 +926,116 @@
     return merged;
   }
 
-  /* 歸帳唔走 addRoster，避免「諸葛亮 加入」同新班底卡。 */
+  /* 歸帳唔走 addRoster，避免「諸葛亮 加入」同新班底卡。轉投之後唔再加回諸葛亮。 */
   function rejoinSilent(name) {
     if (!name || state.fallen.indexOf(name) !== -1) return;
+    if (name === "諸葛亮" && state.flags.indexOf("zhuge_to_wu") !== -1) return;
     if (state.roster.indexOf(name) === -1) state.roster.push(name);
+  }
+
+  /* 轉投只經呢度寫旗。戰死唔寫。先離冊，清暫離；A 路先清殘留 zhuge_accept，留 zhuge_refused；
+     C 路寫 zhuge_left_liu，zhuge_accept 只留作曾經入帳。最後先寫 zhuge_to_wu。
+     之後唔再清 zhuge_to_wu，亦唔把諸葛亮加回班底。 */
+  function commitZhugeToWu(route) {
+    if (route !== "A" && route !== "C") return false;
+    if (state.fallen.indexOf("諸葛亮") !== -1) return false;
+    if (state.flags.indexOf("zhuge_to_wu") !== -1) return false;
+    changeRoster([], ["諸葛亮"]);
+    removeFlags(["zhuge_rear", "zhuge_returned"]);
+    if (route === "A") removeFlags(["zhuge_accept"]);
+    zhugeWriteDepth += 1;
+    try {
+      if (route === "C") addFlags(["zhuge_left_liu"]);
+      addFlags(["zhuge_to_wu"]);
+    } finally {
+      zhugeWriteDepth -= 1;
+    }
+    return state.flags.indexOf("zhuge_to_wu") !== -1;
+  }
+
+  /* C 路積怨。每面旗 1 項，離隊要至少 2 項，唔另寫死別的次數。
+     同一事件兩面旗只算 1 項：sun_ignored 同 sun_liu_hot（c13_sun「不理催逼」），
+     sun_liu_hot 同 layout_hot（c13_layout「認孫劉已白熱」）。
+     兩件事都在（sun_ignored 同 layout_hot）計 2，唔好因為共用 sun_liu_hot 併成 1。
+     其餘各算各：wu_pause_failed、refused_plan、broke_sun_liu、broke_alliance、c12_from_broke、c12_from_rift。 */
+  function zhugeGrievanceCount() {
+    var n = 0;
+    var ignored = hasFlag("sun_ignored");
+    var hot = hasFlag("sun_liu_hot");
+    var layout = hasFlag("layout_hot");
+    if (ignored && layout) n += 2;
+    else if (ignored && hot) n += 1;
+    else if (layout && hot) n += 1;
+    else {
+      if (ignored) n += 1;
+      if (hot) n += 1;
+      if (layout) n += 1;
+    }
+    if (hasFlag("wu_pause_failed")) n += 1;
+    if (hasFlag("refused_plan")) n += 1;
+    if (hasFlag("broke_sun_liu")) n += 1;
+    if (hasFlag("broke_alliance")) n += 1;
+    if (hasFlag("c12_from_broke")) n += 1;
+    if (hasFlag("c12_from_rift")) n += 1;
+    return n;
+  }
+
+  function routeAPremises() {
+    if (state.fallen.indexOf("諸葛亮") !== -1) return false;
+    if (hasFlag("zhuge_to_wu")) return false;
+    if (living("諸葛亮")) return false;
+    if (!hasFlag("zhuge_refused")) return false;
+    if (!hasFlag("c15_rumor_seen")) return false;
+    return true;
+  }
+
+  /* 草稿建議，試玩用，未拍板。唔係已確認條件。
+     傳聞已出，而且要價入場時已有東邊分歧（c15_east_split），先寫 A 路轉投。
+     玩家讓利（c15_yield）而且入場時冇上述分歧，就唔寫。
+     讓利會清 sun_liu_hot、寫 sun_liu_eased，但唔清 c15_east_split，取消唔到已有分歧。
+     硬頂會寫或保留 sun_liu_hot，但唔會自己造出 c15_east_split；先前冇分歧就唔會單靠硬頂轉投。 */
+  function routeADraftFires() {
+    if (!routeAPremises()) return false;
+    var split = hasFlag("c15_east_split");
+    if (hasFlag("c15_yield") && !split) return false;
+    return split;
+  }
+
+  function c15AfterChoice() {
+    if (state.fallen.indexOf("諸葛亮") !== -1) return "c15_settle";
+    if (hasFlag("zhuge_to_wu")) return "c15_settle";
+    if (living("諸葛亮")) return "c15_zhuge_break";
+    if (routeADraftFires()) return "c15_zhuge_break";
+    return "c15_settle";
+  }
+
+  function commitC15Discord() {
+    if (state.fallen.indexOf("諸葛亮") !== -1) return;
+    if (hasFlag("zhuge_to_wu")) return;
+    if (!living("諸葛亮")) return;
+    if (zhugeGrievanceCount() < 2) return;
+    commitZhugeToWu("C");
+  }
+
+  function noteC15Markers(event) {
+    if (!event || !event.id) return;
+    if (event.id === "c15_choice" && !hasFlag("c15_east_split") && hasAnyFlag(C15_EAST_SPLIT_FLAGS)) {
+      addFlags(["c15_east_split"]);
+    }
+    if (event.id !== "c15_zhuge_break") return;
+    if (living("諸葛亮")) return;
+    if (!routeADraftFires()) return;
+    commitZhugeToWu("A");
+  }
+
+  /* 吳國對白以後用呢個分史帳。left_liu 係棄劉投吳；never_liu 係從未歸劉。
+     唔讀 zhuge_accept：入帳旗唔當仍在蜀。未轉投就空。 */
+  function zhugeWuRecord(flags) {
+    var list = flags == null ? state.flags : flags;
+    if (!list || list.indexOf("zhuge_to_wu") === -1) return "";
+    if (list.indexOf("zhuge_left_liu") !== -1) return "left_liu";
+    if (list.indexOf("zhuge_refused") !== -1) return "never_liu";
+    return "";
   }
 
   /* 人唔喺班底，換成另一條選項。戰死唔會再顯示成「已喺營」。 */
@@ -1060,6 +1182,7 @@
     var next = copyNames(addList);
     for (i = 0; i < next.length; i++) {
       if (state.fallen.indexOf(next[i]) !== -1) continue;
+      if (next[i] === "諸葛亮" && state.flags.indexOf("zhuge_to_wu") !== -1) continue;
       if (state.roster.indexOf(next[i]) === -1) {
         state.roster.push(next[i]);
         added.push(next[i]);
@@ -1079,6 +1202,7 @@
     for (var i = 0; i < list.length; i++) {
       var flag = list[i];
       if (!flag || state.flags.indexOf(flag) !== -1) continue;
+      if (!zhugeWriteDepth && (flag === "zhuge_to_wu" || flag === "zhuge_left_liu")) continue;
       state.flags.push(flag);
     }
   }
@@ -2085,7 +2209,26 @@
     applyChainRepay(view, event);
     applySailFallback(view, event);
     refreshHoldReady();
+    applyC15Break(view, event);
     return view;
+  }
+
+  /* A 路冇帳中孔明，後段係軍報，唔係帳議。C 路先用場面本身嘅帳議。 */
+  function applyC15Break(view, event) {
+    if (!event || event.id !== "c15_zhuge_break" || !view) return;
+    if (living("諸葛亮") && state.fallen.indexOf("諸葛亮") === -1) return;
+    view.character = "劉備";
+    view.title = "軍報";
+    view.dialogue = "軍報傳到：東吳拜軍師。來人說，那位先前未入你帳的臥龍，已在江東受了印。";
+    view.choices = [{
+      text: "收下軍報",
+      effect: {},
+      setFlags: [],
+      addRoster: [],
+      removeRoster: [],
+      nextEventId: "c15_settle",
+      locked: false
+    }];
   }
 
   /* 薄冰上溯辭行同後備唔會同時出。篩到零條先補回「上城樓」，避免冇得揀。只限呢一場。 */
@@ -2564,6 +2707,7 @@
     if (event.id === "p4_stand") noteXinyeSacked();
     if (event.setControl) applyControl(event.setControl);
     applyEntry(event);
+    noteC15Markers(event);
     if (event.introduce && event.introduce.length) queueBios(event.introduce, "相遇");
   }
 
@@ -2830,6 +2974,7 @@
 
   function nextIdFromChoice(choice) {
     if (!choice) return "";
+    if (choice.c15Route) return c15AfterChoice();
     var rules = choice.nextIf;
     var i;
     if (rules && rules.length) {
@@ -2840,6 +2985,7 @@
         if (rule.all && !hasAllFlags(rule.all)) continue;
         if (rule.lacks && hasAnyFlag(rule.lacks)) continue;
         if (rule.notFallen && state.fallen.indexOf(rule.notFallen) !== -1) continue;
+        if (rule.absent && living(rule.absent)) continue;
         if (rule.living && !living(rule.living)) continue;
         return rule.next || "";
       }
@@ -2962,7 +3108,17 @@
     liubei_jl_truce: "pb_downriver",
     liubei_jl_fei_leave: "pb_downriver",
     liubei_jl_wuxi_still: "pb_downriver",
-    liubei_jl_wuxi_ease: "pb_downriver"
+    liubei_jl_wuxi_ease: "pb_downriver",
+    liubei_c14_hold_jing: "c15_open",
+    liubei_c14_wu_pause: "c15_open",
+    liubei_c14_west_gate: "c15_open",
+    liubei_c14_alone_probe: "c15_open",
+    liubei_c14_back_pressed: "c15_open",
+    liubei_city_c14_hold_jing: "c15_open",
+    liubei_city_c14_wu_pause: "c15_open",
+    liubei_city_c14_west_gate: "c15_open",
+    liubei_city_c14_alone_probe: "c15_open",
+    liubei_city_c14_back_pressed: "c15_open"
   };
 
   var ENTRY_FLAGS = {
@@ -2971,7 +3127,17 @@
     liubei_true_press_gain: ["c12_via_press"],
     liubei_jl_stand: ["c12_via_stand"],
     liubei_jl_truce: ["c12_via_truce"],
-    liubei_jl_fei_leave: ["c12_via_fei"]
+    liubei_jl_fei_leave: ["c12_via_fei"],
+    liubei_c14_hold_jing: ["c15_via_hold_jing"],
+    liubei_c14_wu_pause: ["c15_via_wu_pause"],
+    liubei_c14_west_gate: ["c15_via_west_gate"],
+    liubei_c14_alone_probe: ["c15_via_alone_probe"],
+    liubei_c14_back_pressed: ["c15_via_back_pressed"],
+    liubei_city_c14_hold_jing: ["c15_via_hold_jing"],
+    liubei_city_c14_wu_pause: ["c15_via_wu_pause"],
+    liubei_city_c14_west_gate: ["c15_via_west_gate"],
+    liubei_city_c14_alone_probe: ["c15_via_alone_probe"],
+    liubei_city_c14_back_pressed: ["c15_via_back_pressed"]
   };
 
   function caoEdict(lede, result) {
@@ -3288,6 +3454,7 @@
       if (choice.decoyLeader) state.decoyLeader = choice.decoyLeader;
       applyPolicy(choice);
       changeRoster(choice.addRoster, choice.removeRoster);
+      if (choice.c15Discord) commitC15Discord();
       applyControl(choice.setControl);
       if (choice.setHere) state.here = choice.setHere;
 
@@ -3651,6 +3818,7 @@
     dismissNotice: dismissNotice,
     getState: getState,
     exportRun: exportRun,
-    resumeRun: resumeRun
+    resumeRun: resumeRun,
+    zhugeWuRecord: zhugeWuRecord
   };
 })();
