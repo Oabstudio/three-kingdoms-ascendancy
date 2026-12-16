@@ -1568,6 +1568,13 @@
   paintScenes(["c12_north"], "wancheng");
   paintScenes(["c12_north_camp"], "fancheng");
   paintScenes(["c14_probe"], "linjiang");
+  paintScenes(["pb_downriver"], "chibi");
+  paintScenes(["pb_fan_road"], "xinye");
+  paintScenes(["pb_fan_wall", "pb_fan_market"], "fancheng");
+  paintScenes([
+    "pb_winter", "pb_reed", "pb_reed_saved", "pb_choice", "pb_stay",
+    "pb_quay", "pb_salt", "pb_cure", "pb_recruit", "pb_sail"
+  ], "jiangling");
 
   function sceneFor(state) {
     var event = activeEvent(state);

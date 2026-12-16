@@ -1950,6 +1950,14 @@ body.is-playing .top-actions .ghost-btn {
     justify-content: center;
   }
 
+/* 旁白場冇立繪時收起左欄。有人出場嘅場次立繪唔會 hidden，版面照舊。 */
+#screen-play:has(#play-portrait[hidden]) {
+    grid-template-columns: minmax(0, 46rem);
+    grid-template-areas:
+      "panel"
+      "dock";
+  }
+
 /* Wrapper exists so narrow screens can center the pair. On desktop it generates no box. */
 .play-main { display: contents; }
 
@@ -2301,6 +2309,11 @@ body.is-playing .play-main {
     gap: 8px 10px;
     align-content: center;
     align-items: start;
+  }
+
+body.is-playing .play-main:has(#play-portrait[hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "panel";
   }
 
 body.is-playing .play-portrait {

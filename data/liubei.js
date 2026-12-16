@@ -56,6 +56,13 @@
     if (extra.clear) choice.clearFlags = extra.clear.slice();
     if (extra.needAny) choice.needAnyFlags = extra.needAny.slice();
     if (extra.nextIf) choice.nextIf = extra.nextIf;
+    if (extra.hideUnlessLiving) choice.hideUnlessLiving = extra.hideUnlessLiving;
+    if (extra.untilFlags && extra.untilFlags.while && extra.untilFlags.until) {
+      choice.untilFlags = {
+        while: extra.untilFlags.while.slice(),
+        until: extra.untilFlags.until.slice()
+      };
+    }
     if (extra.effectIf) choice.effectIf = extra.effectIf;
     if (extra.fork && typeof extra.fork.chance === "number") {
       choice.fork = {
@@ -948,6 +955,20 @@
     "p16_house",
     "p16_wu",
     "p16_gate",
+    "pb_downriver",
+    "pb_winter",
+    "pb_reed",
+    "pb_reed_saved",
+    "pb_choice",
+    "pb_fan_road",
+    "pb_fan_wall",
+    "pb_fan_market",
+    "pb_quay",
+    "pb_salt",
+    "pb_cure",
+    "pb_recruit",
+    "pb_stay",
+    "pb_sail",
     "die_huarong_guan",
     "die_huarong_fei",
     "die_huarong_zhao",

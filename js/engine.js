@@ -63,9 +63,14 @@
     return null;
   }
 
+  /* 行過華容道（stage 14）先用寫死章號。冇行過就按入場次序，聲東擊西線先唔會跳章。 */
+  function sawHuarongRoad() {
+    return state.seenStages.indexOf(14) !== -1;
+  }
+
   function chapterIndex() {
     var rec = periodRecord();
-    if (rec && typeof rec.displayChapter === "number") return rec.displayChapter;
+    if (rec && typeof rec.displayChapter === "number" && sawHuarongRoad()) return rec.displayChapter;
     var at = state.seenStages.indexOf(state.period);
     if (at !== -1) return at + 1;
     return state.seenStages.length || 1;
@@ -2078,8 +2083,23 @@
     applyHuarongDispatch(view, event);
     applyBeatResolve(view, event);
     applyChainRepay(view, event);
+    applySailFallback(view, event);
     refreshHoldReady();
     return view;
+  }
+
+  /* 薄冰上溯辭行同後備唔會同時出。篩到零條先補回「上城樓」，避免冇得揀。只限呢一場。 */
+  function applySailFallback(view, event) {
+    if (!event || event.id !== "pb_sail" || !view) return;
+    if (view.choices && view.choices.length) return;
+    var originals = event.choices || [];
+    var i;
+    for (i = 0; i < originals.length; i++) {
+      if (originals[i] && originals[i].text === "上城樓，望住江心") {
+        view.choices = [copyOpt(originals[i])];
+        return;
+      }
+    }
   }
 
   function livingPlans(source) {
@@ -2393,12 +2413,23 @@
   function applyDecoyName(view, event) {
     if (!state.decoyLeader || state.decoyLeader === "張飛") return;
     if (!event || typeof event.stage !== "number" || event.stage < 11) return;
+    /* 過渡正文要保留「張飛」原句，唔好換成旗隊代名。 */
+    if (event.id && event.id.indexOf("pb_") === 0) return;
     if (view.dialogue) view.dialogue = renameDecoy(view.dialogue);
     view.choices = (view.choices || []).map(function (choice) {
       var next = copyChoice(choice);
       next.text = renameDecoy(choice.text);
       return next;
     });
+  }
+
+  /* 只對寫明要收起嘅選項生效。其餘場次冇呢兩個欄，行為照舊。 */
+  function choiceHeldBack(choice) {
+    if (!choice) return false;
+    if (choice.hideUnlessLiving && !living(choice.hideUnlessLiving)) return true;
+    var gate = choice.untilFlags;
+    if (gate && gate.while && gate.until && hasAllFlags(gate.while) && !hasAnyFlag(gate.until)) return true;
+    return false;
   }
 
   /* 用過一次嘅入口唔好再出現，避免開仗前添人同軍師點兵兜圈。 */
@@ -2413,13 +2444,14 @@
       if (choice && choice.needAnyFlags && !hasAnyFlag(choice.needAnyFlags)) continue;
       if (choice && choice.hideFlags && hasAnyFlag(choice.hideFlags)) continue;
       if (choice && typeof choice.anminBelow === "number" && (state.anminPoints || 0) >= choice.anminBelow) continue;
+      if (choiceHeldBack(choice)) continue;
       next.push(choice);
     }
     if (next.length) return next;
     var gated = false;
     for (i = 0; i < choices.length; i++) {
       var item = choices[i];
-      if (item && (item.needFlags || item.needAnyFlags || item.hideFlags || typeof item.anminBelow === "number")) gated = true;
+      if (item && (item.needFlags || item.needAnyFlags || item.hideFlags || typeof item.anminBelow === "number" || choiceHeldBack(item))) gated = true;
     }
     return gated ? [] : choices;
   }
@@ -2926,11 +2958,11 @@
     liubei_true_rift: "c12_open_hold",
     liubei_true_press: "c12_open_hold",
     liubei_true_press_gain: "c12_open_hold",
-    liubei_jl_stand: "c12_open_broke",
-    liubei_jl_truce: "c12_open_broke",
-    liubei_jl_fei_leave: "c12_open_rift",
-    liubei_jl_wuxi_still: "c12_open_rift",
-    liubei_jl_wuxi_ease: "c12_open_rift"
+    liubei_jl_stand: "pb_downriver",
+    liubei_jl_truce: "pb_downriver",
+    liubei_jl_fei_leave: "pb_downriver",
+    liubei_jl_wuxi_still: "pb_downriver",
+    liubei_jl_wuxi_ease: "pb_downriver"
   };
 
   var ENTRY_FLAGS = {
