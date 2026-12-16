@@ -72,6 +72,7 @@
     },
     {
       id: "av_follow",
+      pass: true,
       stage: 8.5,
       year: 208,
       character: "諸葛亮",

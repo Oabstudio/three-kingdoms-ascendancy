@@ -16,6 +16,7 @@
   kit.registerEvents([
     {
       id: "c15_open",
+      pass: true,
       stage: 20,
       year: 209,
       character: "劉備",
@@ -34,7 +35,7 @@
         { hasFlags: ["zhuge_to_wu"], text: "\n帳中已無孔明。東邊的書，語氣比上回更熟，像有人替他們把你的舊路看過一遍。" }
       ],
       choices: [
-        opt("聽東邊來問", {}, "c15_price", {
+        opt("聽東邊今季要什麼。城先不交。", {}, "c15_price", {
           nextIf: [
             {
               all: ["zhuge_refused"],
@@ -50,31 +51,33 @@
     },
     {
       id: "c15_rumor",
+      pass: true,
       stage: 20,
       year: 209,
       character: "劉備",
       title: "隆中舊居",
       hereIf: jingHere,
-      dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動。說是請一位未出山的人過江議事。請帖寫得客氣，去了沒有，沒人說得準。\n人各有路。傳聞，聽過就算。",
+      dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動，說是請一位未出山的人過江議事。請帖寫得客氣。去了沒有，沒人說得準。人各有路。這則傳聞，聽過就算。",
       choices: [
-        opt("聽過就算", {}, "c15_price", { flags: ["c15_rumor_seen"] })
+        opt("傳聞聽過就算，不派人去隆中追。", {}, "c15_price", { flags: ["c15_rumor_seen"] })
       ]
     },
     {
       id: "c15_price",
+      pass: true,
       stage: 20,
       year: 209,
       character: "魯肅",
       title: "東鄰要價",
       hereIf: jingHere,
-      dialogue: "荊的事，紙上寫過幾次。今日不談舊盟能不能續。只問一季：還期、地界的說法、或一個讓步。你給一樣，東邊的巡船可以遠一點。",
+      dialogue: "魯肅把話說完之前，先把這一季的價擺上桌。還期、地界的說法，或一個讓步，三樣裡要有一樣。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "\n借地的還期，仍是第一句。" },
-        { hasFlags: ["c12_from_broke"], text: "\n無盟。這不是勸，是把價錢放在桌上。" },
-        { hasFlags: ["c12_from_rift"], text: "\n帳內有缺口。東邊趁勢壓價。" }
+        { hasFlags: ["c12_from_broke"], text: "\n沒有盟。這不是勸，是把價錢放在桌上。" },
+        { hasFlags: ["c12_from_rift"], text: "\n帳裡有缺口。東邊趁勢壓價。" }
       ],
       choices: [
-        opt("聽他要哪一樣", {}, "c15_choice")
+        opt("聽他要還期、地界說法，還是一個讓步。", {}, "c15_choice")
       ]
     },
     {
@@ -85,12 +88,12 @@
       character: "魯肅",
       title: "一季的價",
       hereIf: jingHere,
-      dialogue: "荊的事，紙上寫過幾次。今日不談舊盟能不能續。只問一季：還期、地界的說法、或一個讓步。你給一樣，東邊的巡船可以遠一點。",
+      dialogue: "荊州的事，紙上寫過幾次。今日不談舊盟能不能續。只問這一季：還期、地界的說法，或一個讓步。你給一樣，東邊的巡船可以遠一點。城仍在原處。",
       append: [
         { hasFlags: ["north_window_closed"], text: "\n北窗已關，這條換不成。" }
       ],
       choices: [
-        opt("認一截還期，地界的說法可以讓。", {}, null, {
+        opt("認一截還期，地界的說法讓軟。巡船會退，城仍在原處，名損。", { prestige: -2 }, null, {
           flags: ["c15_yield", "sun_liu_eased"],
           clear: ["sun_liu_hot"],
           c15Route: true,
@@ -99,7 +102,7 @@
             { who: "劉備", text: "說法讓了。城，仍在原處。" }
           ]
         }),
-        opt("不理這次催逼，城防照加。", {}, null, {
+        opt("不接這次價，城防照加。門加木，這一季各看各，名稍長。", { prestige: 1 }, null, {
           flags: ["sun_liu_hot"],
           c15Route: true,
           afterLines: [
@@ -107,7 +110,7 @@
             { who: "魯肅", text: "那這一季，就各自看着。" }
           ]
         }),
-        opt("北面的事可以緩一緩，換東邊少逼一季。", {}, null, {
+        opt("北邊先停一步，換東邊少逼一季。城不動，名損一截。", { prestige: -1 }, null, {
           flags: ["c15_north_pause"],
           needAny: ["north_peek_done", "north_window", "held_cao_hostage", "cao_caught"],
           hideFlags: ["north_window_closed"],
@@ -126,14 +129,14 @@
       character: "諸葛亮",
       title: "帳議",
       hereIf: jingHere,
-      dialogue: "東邊要的是說法。你若再硬頂，帳裡的人會以為你連退一步都不肯。",
+      dialogue: "東邊要的是一個說法。你若再硬頂，帳裡的人會以為你連退一步都不肯。",
       choices: [
-        opt("聽孔明，這次把說法放軟。", {}, "c15_settle", {
+        opt("聽孔明，這次把說法放軟。軟的是說法，城不動，名薄一截。", { prestige: -1 }, "c15_settle", {
           afterLines: [
             { who: "諸葛亮", text: "軟的是說法。城，不動。" }
           ]
         }),
-        opt("不聽。東邊的價，我不接。", {}, "c15_settle", {
+        opt("不聽孔明，東邊的價不接。帳裡會裂，名損得更多。", { prestige: -2 }, "c15_settle", {
           c15Discord: true,
           afterLines: [
             { who: "諸葛亮", text: "這一句，我聽過幾次了。" }
@@ -154,7 +157,7 @@
         { hasFlags: ["zhuge_to_wu"], character: "劉備", dialogue: flagLine }
       ],
       choices: [
-        opt("這一季收到這裡", {}, null, { ending: "liubei_c15_price" })
+        opt("這一季收到這裡。城未易手。", {}, null, { ending: "liubei_c15_price" })
       ]
     }
   ]);

@@ -217,6 +217,7 @@
     },
     {
       id: "sw_lose_after",
+      pass: true,
       stage: 7.5,
       year: 208,
       character: "諸葛亮",

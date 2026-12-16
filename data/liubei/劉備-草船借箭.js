@@ -121,6 +121,7 @@
     },
     {
       id: "p8b_no_zhuge_result",
+      pass: true,
       stage: 8.5,
       year: 208,
       character: "周瑜",

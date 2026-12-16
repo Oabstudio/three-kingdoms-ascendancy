@@ -23,13 +23,14 @@
   kit.registerEvents([
     {
       id: "c14_open",
+      pass: true,
       stage: 19,
       year: 209,
       character: "諸葛亮",
       title: "荊能否撐到西",
       hereIf: jingHere,
       voice: openVoice,
-      dialogue: "西面有風聲：益州牧閉門已久，峽口之外，另有一盤未下的棋。可係今朝的問題先係——荊，撐不撐得住你西望一眼。地若穩，西望是開門；地若裂，西望像逃。東吳熱不熱、細佬在不在、五溪刀出不出，都會變成門檻上的石。入蜀的正文未寫；前奏，只問來意。",
+      dialogue: "西面有消息：益州牧的門關了很久，峽口外面另有一盤未下的棋。今朝先要問的是，荊州撐不撐得住你向西看一眼。地穩，西望就是開門；地裂，西望就像逃走。東吳熱不熱、張飛在不在、五溪出不出刀，都會卡住你。入蜀的正文還沒寫。這一章只問你想怎樣。",
       append: [
         { hasAny: ["layout_stable", "jingnan_base"], text: "荊南有基，帳裡大致齊。西望，像有路。" },
         { hasAny: ["layout_rift", "fei_left_aside", "fei_old_debt"], text: "裂縫還在。西行之前，要承認自己帶著傷。" },
@@ -41,7 +42,7 @@
         { hasAny: ["wuxi_anti_liu_lean", "wuxi_fortified"], text: "山界不友善。西行，要留人望身後。" }
       ],
       choices: [
-        opt("召齊帳議，定守或西望", {}, "c14_council", {
+        opt("召齊帳議，決定守荊還是西望。人未出發。", {}, "c14_council", {
           flags: ["c14_begun"],
           afterLine: { who: "劉備", text: "先問荊。荊若答得出口，再問峽。" }
         })
@@ -56,7 +57,7 @@
       title: "帳議",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "燈下三條路。一：守荊不西——把基做厚，入蜀留待他年。二：聯吳暫緩——東邊先冷一截，再談西望，可能要讓地界或還期。三：西望或孤軍探路——遣使、問峽、觀益州門，不攻城。選哪一條，就係你的來意。來意不明，門檻上最易摔。",
+      dialogue: "燈下三條路。一，守荊不西，把基業做厚，入蜀留待他年，名會薄一截。二，先同東吳換一段暫緩，東邊冷下來再談西望，可能要讓地界或還期。三，西望或自己少帶人探路，派使者問峽口，看益州的門，不攻城。選哪一條，就是你的來意。來意不明，最容易在門口摔。",
       append: [
         { has: ["龐統"], text: "士元在側，只多一句：西有可圖，前提是荊不塌。" },
         { hasFlags: ["roster_huang"], text: "黃忠請守城：西行不是所有刀都要帶去峽口。" },
@@ -65,19 +66,19 @@
         { hasFlags: ["c12_from_broke"], text: "無盟。聯吳暫緩價更高；孤軍探蜀的理由亦更硬。" }
       ],
       choices: [
-        opt("守荊不西，基未厚不開峽", {}, "c14_hold_end", {
+        opt("守荊不西。基未厚，不開峽口；入蜀留待他年，名會薄一截。", { prestige: -1 }, "c14_hold_end", {
           flags: ["chose_hold_jing"],
           afterLine: { who: "劉備", text: "西邊的棋，留下。荊，先守成自己的。" }
         }),
-        opt("聯吳暫緩，換東邊安靜再西望", {}, "c14_wu_pause", {
+        opt("先同東吳換暫緩，等東邊安靜，再談西望。可能要讓地界或還期。", {}, "c14_wu_pause", {
           flags: ["chose_wu_pause"],
           afterLine: { who: "劉備", text: "東邊先冷。冷下來，我才望得清西面。" }
         }),
-        opt("西望門開——遣使問峽，不攻城", {}, "c14_probe", {
+        opt("派使者問峽口，不攻城。只看門檻，不入益州。", {}, "c14_probe", {
           flags: ["chose_west_look"],
           afterLine: { who: "劉備", text: "來意先送到峽口。刀，未出鞘。" }
         }),
-        opt("孤軍探蜀——少帶人，快去快回", {}, "c14_probe", {
+        opt("少帶人自己探路，快去快回，不求東吳同去。名會稍長。", { prestige: 1 }, "c14_probe", {
           flags: ["chose_alone_probe"],
           afterLine: { who: "劉備", text: "不求東吳伴。探路，我自己派人。" }
         })
@@ -97,7 +98,7 @@
         { hasFlags: ["sun_liu_hot"], text: "東邊熱，你卻不西逃。對方會意外——亦可能更忌你沉得住。" }
       ],
       choices: [
-        opt("就此收科：守荊不西", {}, null, {
+        opt("收到這裡：守荊不西。腳仍在荊，西邊只聽不走。", {}, null, {
           ending: "liubei_c14_hold_jing",
           afterLine: { who: "劉備", text: "西邊的風，我聽見。腳，仍在荊。" }
         })
@@ -110,25 +111,25 @@
       character: "魯肅",
       title: "聯吳暫緩",
       hereIf: jingHere,
-      dialogue: "書函再東。你提出暫緩摩擦——或認一截還期，或約共拒北軍、暫停巡船壓岸，或允諾短期内不北窺。回書若肯，東邊燈距會拉開一截；若不肯，你仍要決定：改守荊，定硬去西望。暫緩不是重結舊盟；是把刀放低一寸。",
+      dialogue: "書信再向東送。你提出把摩擦暫緩：或者認一截還期，或者約好一齊拒北軍、巡船暫時不壓岸，或者答應短期內不北窺。回書若肯，東邊的船會退遠一截。若不肯，你仍要決定：改守荊，還是硬去西望。暫緩不是重結舊盟，是把刀放低一寸。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "對方以還期為第一條件。" },
         { hasFlags: ["c12_from_broke"], text: "無盟。暫緩寫在新紙上，舊紙撕痕仍在。" },
         { hasFlags: ["borrowed_arrows"], text: "有人提草船舊事，當緩衝——不是免債。" }
       ],
       choices: [
-        opt("接受條件，東邊暫冷，再入西望門檻", {}, "c14_threshold", {
+        opt("接受東吳條件，東邊暫冷，再入西望門檻。你讓了一截，名會損。", { prestige: -1 }, "c14_threshold", {
           flags: ["wu_paused", "sun_liu_eased"],
           clear: ["sun_liu_hot"],
           afterLine: { who: "劉備", text: "刀放低一寸。西面，我仍要望。" }
         }),
-        opt("條件太苛，改守荊不西", {}, "c14_hold_end", {
+        opt("條件太苛，不接受，改守荊不西。安靜沒有換到，腳留在荊，名損一截。", { prestige: -1 }, "c14_hold_end", {
           flags: ["wu_pause_failed", "chose_hold_jing"]
         }),
-        opt("條件太苛，不受，改孤軍探路", {}, "c14_probe", {
+        opt("條件太苛，不接受，改自己派人探路。東邊不冷，路仍要看。", {}, "c14_probe", {
           flags: ["wu_pause_failed", "chose_alone_probe"]
         }),
-        opt("到此收科：只換來暫緩，今次不西望", {}, null, {
+        opt("收到這裡：只換到東邊暫緩，今次不西望。名損一截，峽口留待下一封書。", { prestige: -1 }, null, {
           flags: ["wu_paused"],
           ending: "liubei_c14_wu_pause",
           afterLine: { who: "劉備", text: "東邊冷一截就夠。西邊，留作下一封書。" }
@@ -137,13 +138,14 @@
     },
     {
       id: "c14_probe",
+      pass: true,
       stage: 19,
       year: 209,
       character: "趙雲",
       title: "遣使問峽",
       setHere: "linjiang",
       voice: probeVoice,
-      dialogue: "小隊西行，止於峽口外見。不攻城，不入益州腹地。來意寫在書裡：願觀西面強弱，願問交通、糧道、能否他日借路。對岸有人回望，有人閉關不答。你得到的是門檻的形狀——不是成都的鑰匙。",
+      dialogue: "小隊向西走，停在峽口外面。不攻城，不入益州腹地。來意寫在書裡：想看西面強弱，想問道路、糧道，以及他日能不能借路。對岸有人回望，有人關門不答。你得到的是門口的形狀，不是成都的鑰匙。",
       append: [
         { hasFlags: ["chose_alone_probe"], text: "無東吳旗在側。探路的人更少，回報更快、更瘦。" },
         { hasFlags: ["chose_west_look"], text: "來意堂堂。門檻上多了一句「可談」。" },
@@ -152,7 +154,7 @@
         { hasFlags: ["held_xinye"], text: "北城仍在冊。西望不是丟棄北方那一點燈。" }
       ],
       choices: [
-        opt("收回探報，上報門檻", {}, "c14_threshold", {
+        opt("收回探報。門口的形狀見到了，鑰匙未拿到，人未入成都。", {}, "c14_threshold", {
           flags: ["shu_prelude_seen"],
           afterLine: { who: "劉備", text: "門的形狀，我見到了。鑰，未索。" }
         })
@@ -166,7 +168,7 @@
       title: "西望門檻",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "探報、回書、城防冊，摊在一處。西面：可望、可談、未可入。荊：或撐得住你再走一步，或只夠你守住今日。前奏到此——來意已明，門檻已見。再往前，就是另一章的正文；今次收在門檻上，把選擇寫進史帳。",
+      dialogue: "探報、回書、城防冊放在一處。西面可以望、可以談，還不能進去。荊州或者撐得住你再走一步，或者只夠你守住今日。前奏到此：來意已經講明，門口已經見到。再往前是另一章。今次收到門口，把這一筆記下。",
       append: [
         { hasAny: ["layout_stable", "jingnan_base", "wu_paused"], text: "門開了一線。未入，已算開。" },
         { hasFlags: ["chose_alone_probe"], text: "孤軍探過。門未闊開，路卻標在你自己圖上。" },
@@ -174,17 +176,17 @@
         { hasFlags: ["held_cao_hostage"], text: "人質仍在營。西行大隊未動，有時是忌，有時是穩。" }
       ],
       choices: [
-        opt("宣布：西望門開，他日再入", {}, null, {
+        opt("宣布西望的門開了一線，他日再入。今次不進益州，名稍長。", { prestige: 1 }, null, {
           flags: ["west_gate_open"],
           ending: "liubei_c14_west_gate",
           afterLine: { who: "劉備", text: "門開一線。入，留待有基更厚之日。" }
         }),
-        opt("宣布：孤軍探路已足，暫不稱開門", {}, null, {
+        opt("宣布自己探路已經夠，暫不說門已開。路你知，人未入。", {}, null, {
           flags: ["alone_probe_done"],
           ending: "liubei_c14_alone_probe",
           afterLine: { who: "劉備", text: "路我知。門，未敢自稱已開。" }
         }),
-        opt("承認腹背未解，西望只係記下", {}, null, {
+        opt("承認腹背未解，西望只記低，不逞強。名損一截，人留在荊。", { prestige: -1 }, null, {
           flags: ["back_pressed_noted"],
           ending: "liubei_c14_back_pressed",
           afterLine: { who: "劉備", text: "身後未淨。西面，我只記下，不逞。" }
