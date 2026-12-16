@@ -28,6 +28,7 @@
   kit.registerEvents([
     {
       id: "c12_open_win",
+      pass: true,
       stage: 17,
       year: 208,
       character: "諸葛亮",
@@ -55,7 +56,7 @@
         { hasFlags: ["borrowed_arrows"], text: "草船那一夜借來的箭，帳裡人仲記得——談判桌上，可以當一句硬氣，唔好當已有南郡。" }
       ],
       choices: [
-        opt("先把帳裡局面看清楚", {}, null, {
+        opt("先看清帳裡局面，再決定腳踏邊處。人未出城。", {}, null, {
           flags: ["c12_saw_win"],
           nextIf: afterWin,
           afterLine: { who: "劉備", text: "勝係一時。立基先要有說法。" }
@@ -69,18 +70,18 @@
       character: "劉備",
       title: "北方來使",
       hereIf: jingHere,
-      dialogue: "北方派使到營門。名帖寫得恭，語氣卻硬：曹操一日在南，許昌一日不安。使節開出三條——高價換人，換糧草，並約北線暫緩；或你繼續扣押，當人質牽制魏軍；或你營中處決，南北再無轉圜。帳外刀出一半。使節等你一句。",
+      dialogue: "北方派使到營門。名帖寫得恭敬，語氣卻硬：曹操一日在南，許昌一日不安。使節開出三條。一，出高價換人，順便換糧，並約北線暫時停手。二，你繼續扣住他，當人質牽制魏軍。三，你在營裡處決，南北再無轉圜。帳外刀出一半。使節等你一句。",
       choices: [
-        opt("高價換糧草，約北線暫緩", { food: 3, prestige: -1 }, "c12_wei_ash", {
+        opt("高價放人，換糧草，並約北線暫緩。人走，糧來，名損，不是結盟。", { food: 3, prestige: -1 }, "c12_wei_ash", {
           flags: ["ransomed_cao", "north_truce_short"],
           clear: ["cao_caught"],
           afterLine: { who: "劉備", text: "人換糧。北線暫緩——我換嚟的是時間，唔係盟。" }
         }),
-        opt("繼續扣押，作人質牽制", { prestige: 1 }, "c12_wei_ash", {
+        opt("繼續扣住曹操，當人質牽制北邊。人在營，對方每步都要先看這條繩。", { prestige: 1 }, "c12_wei_ash", {
           flags: ["held_cao_hostage"],
           afterLine: { who: "劉備", text: "人留營中。北邊每進一步，都要先望住呢條繩。" }
         }),
-        opt("營中處決", { people: -1, prestige: 1 }, "c12_wei_ash", {
+        opt("在營中處決曹操。活口沒了，南北再無轉圜，民心會損。", { people: -1, prestige: 1 }, "c12_wei_ash", {
           flags: ["cao_slain", "executed_hostage"],
           clear: ["cao_caught"],
           afterLine: { who: "劉備", text: "繩斷。北方再無活口可贖。" }
@@ -89,20 +90,21 @@
     },
     {
       id: "c12_wei_ash",
+      pass: true,
       stage: 17,
       year: 208,
       character: "諸葛亮",
       title: "北邊未定",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "探子來回報：曹仁以監國之名收攏殘部；曹彰擁兵外鎮，曹植門下舊客未散。爭位未歇——可係帳裡逐漸見得清楚：最終壓過眾人坐上魏王席的，係曹丕。曹彰、曹植舊部仍有餘波，北方短期重心放內部整頓。你因此有北窺宛城、樊城的窗口。許昌只遠望，唔好當已到手。",
+      dialogue: "探子回報：曹仁用監國的名義收攏殘部；曹彰在外帶兵，曹植門下舊人未散。爭位還沒完，但坐上魏王席的會是曹丕。曹彰、曹植的舊部仍有餘波，北方短期先顧內部。你因此有一個窗口，可以北窺宛城、樊城，只是試探，城未到你手。許昌只遠望，不要當成已經到手。",
       append: [
         { hasFlags: ["held_cao_hostage"], text: "人質仍在營中。北邊整頓之外，仲要分神望南。" },
         { hasFlags: ["ransomed_cao"], text: "人已換走。暫緩係紙上約，紙會黃。" },
         { hasFlags: ["held_xinye"], text: "新野在，北進損耗會細一截——前哨不是裝飾。" }
       ],
       choices: [
-        opt("記下窗口，回頭定落腳", {}, "c12_footing", {
+        opt("記下這個窗口，回頭先定腳踏邊處。城仍未佔。", {}, "c12_footing", {
           flags: ["wei_pi_rise", "north_window"],
           afterLine: { who: "劉備", text: "魏王席誰坐，北邊自己爭。我要先問：腳踏邊處。" }
         })
@@ -110,13 +112,14 @@
     },
     {
       id: "c12_open_hold",
+      pass: true,
       stage: 17,
       year: 208,
       character: "諸葛亮",
       title: "江上未完",
       setHere: "jiangxia",
       voice: zhugeOrLiu,
-      dialogue: "江面未分勝負——或你收兵守過，或盟心先涼，或再出江仍未打穿。北岸營火未盡熄，東吳未必再同心。實力吃緊。夾縫之中，仍要問一句：借地養兵、守住眼前、定冒險南取？曹軍再南壓的可能未除。落腳，唔能再拖。",
+      dialogue: "江面未分勝負。或者你收過兵守城，或者盟心先涼了，或者再出江仍未打穿。北岸營火未熄，東吳未必再同一條心。實力吃緊。仍要問一句：向東吳借地養兵、守住眼前這座城，還是冒險南取？曹軍再向南壓的可能未除。腳踏哪裡，不能再拖。",
       append: [
         { hasAny: ["c12_via_rift", "self_first"], text: "盟旗未撕，帳裡已各坐各。向東吳開口，要比別人更小心措辭。" },
         { hasFlags: ["c12_via_press"], text: "再迫過一程，對岸知你未收工——可係兵糧亦薄咗。" },
@@ -124,24 +127,25 @@
         { hasFlags: ["borrowed_arrows"], text: "箭曾借滿艙。今日若再向東吳借地，對方會記得你不是空手來過。" }
       ],
       choices: [
-        opt("先定落腳，再談下一仗", {}, "c12_footing", { flags: ["c12_from_stalemate"] })
+        opt("先定腳踏邊處，再談下一仗。人未出城。", {}, "c12_footing", { flags: ["c12_from_stalemate"] })
       ]
     },
     {
       id: "c12_open_broke",
+      pass: true,
       stage: 17,
       year: 208,
       character: "劉備",
       title: "城在無盟",
       setHere: "jiangling",
-      dialogue: "江陵還在你手上。東吳要過城，你回過唔——城頭無盟，或城下暫和，紙上的盟都已經冷。腹背受敵：北面餘波未淨，東面索城的人未走遠。入蜀的議論開始在帳角出現，可係今朝先要立基。借、取、守——無盟的人，每一步都更貴。",
+      dialogue: "江陵還在你手上。東吳來要城，你拒絕過。城頭沒有盟，或者城下暫時停戰，紙上的盟都已經冷了。腹背受敵：北面餘波未淨，東面來要城的人未走遠。入蜀的話開始在帳角出現，今朝卻要先立足。借、取、守，沒有盟的人，每一步都更貴。",
       append: [
         { hasFlags: ["c12_via_truce"], text: "城下那份安靜只係暫時。倉若分開過一截米，對方會當你欠。" },
         { hasFlags: ["c12_via_stand"], text: "城門當面回過一句唔。周瑜不認這座城——你要自己認。" },
         { hasFlags: ["borrowed_arrows"], text: "昔日草船的交情，破盟之後未必再換得到一寸地。" }
       ],
       choices: [
-        opt("無盟亦要有地", {}, "c12_footing", {
+        opt("沒有盟，亦要先有腳下的地。再決定借、取還是守。", {}, "c12_footing", {
           flags: ["c12_from_broke"],
           afterLine: { who: "劉備", text: "盟可以無。腳下不能空。" }
         })
@@ -149,13 +153,14 @@
     },
     {
       id: "c12_open_rift",
+      pass: true,
       stage: 17,
       year: 208,
       character: "諸葛亮",
       title: "帳裡有缺口",
       setHere: "jiangling",
       voice: zhugeOrLiu,
-      dialogue: "江陵外表仍在。帳裡卻有缺口——或細佬離隊，或五溪一山之隔，記仇未消。東吳壓力未除，內部未穩，就更急著問落腳。地可以取，人要不要得返來，係下一章的事；今朝先把「借、取、守」釘死，免得缺口連城一齊裂。",
+      dialogue: "江陵外表仍在。帳裡卻有缺口：或者張飛離了隊，或者五溪隔了一座山，記仇未消。東吳的壓力未除，內部未穩，就更要先問腳踏哪裡。地可以取。人能不能喚回來，是下一章的事。今朝先把借、取、守定死，免得缺口連城一齊裂。",
       append: [
         { hasAny: ["c12_via_fei", "fei_estranged", "ignored_fei"], hasFlags: ["robbed_tribe"], text: "細佬不在，山亦不歸。你左右都空一截。" },
         { hasAny: ["c12_via_fei", "fei_estranged", "ignored_fei"], text: "張飛不在帳裡。城守住，人不回頭——舊帳未勾。" },
@@ -163,7 +168,7 @@
         { hasFlags: ["gift_wuxi"], text: "鹽鐵送過上山。刀暫時未出——記仇卻未銷。反吳或反劉，山裡人各自有算。" }
       ],
       choices: [
-        opt("缺口在，亦要先立腳", {}, "c12_footing", { flags: ["c12_from_rift"] })
+        opt("帳裡有缺口，亦要先定腳踏邊處。人的事下一章再理。", {}, "c12_footing", { flags: ["c12_from_rift"] })
       ]
     },
     {
@@ -175,7 +180,7 @@
       title: "借定取定守",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "地圖攤開。南面：長沙、桂陽、零陵——荊南三郡，可取作基。眼前：江夏或江陵，可只守，先喘。東面：仍可向東吳開口借地——借則欠。若華容已令曹操死或被擒，北面宛城、樊城亦露出窗口——可窺，唔強迫兩頭都打。許昌只遠望。南郡唔入今次帳。選一條主路。",
+      dialogue: "地圖攤開。南面長沙、桂陽、零陵，可以打下來做基業。眼前江夏或江陵，可以只守，先喘一口氣。東面仍可以向東吳借地，借了就要還。如果華容已經令曹操死了或被擒，北面宛城、樊城有一個窗口，可以去試探，不必兩頭都打，亦不會因此佔城。許昌只遠望。南郡這次不打，免得先同周瑜翻臉。選一條主路。",
       append: [
         { hasAny: ["north_window", "cao_slain", "cao_caught", "held_cao_hostage"], text: "北邊整頓未完，宛、樊有空檔。" },
         { lacksFlags: ["north_window", "cao_slain", "cao_caught", "held_cao_hostage"], text: "北方壓力仍在。南取或守，先顧自己能踩實的地。" },
@@ -185,19 +190,19 @@
         { hasFlags: ["borrowed_arrows"], text: "你可提草船舊事，換一句軟中帶硬的借辭。" }
       ],
       choices: [
-        opt("南取荊南三郡，先立基", {}, "c12_south", {
+        opt("南取長沙、桂陽、零陵，自己立基。要付兵糧，地先踩實。", {}, "c12_south", {
           flags: ["chose_jingnan"],
           afterLine: { who: "劉備", text: "地要自己踩實。三郡，我取。" }
         }),
-        opt("守住眼前城，先喘定", { people: 1, food: 1, prestige: -1 }, "c12_hold_city", {
+        opt("守住眼前這座城，先喘定。不南取、不北窺，名會薄一截。", { people: 1, food: 1, prestige: -1 }, "c12_hold_city", {
           flags: ["chose_hold_only"],
           afterLine: { who: "劉備", text: "先守住腳下。未立穩，唔伸太遠。" }
         }),
-        opt("向東吳開口借地", {}, "c12_borrow_wu", {
+        opt("向東吳開口借地養兵。借得到就要欠，價由對方開。", {}, "c12_borrow_wu", {
           flags: ["chose_borrow_wu"],
           afterLine: { who: "劉備", text: "開口借。欠，他日再還。" }
         }),
-        opt("北窺宛城／樊城", {}, "c12_north", {
+        opt("北窺宛城或樊城，只試探，不佔城，亦不入許昌。", {}, "c12_north", {
           flags: ["chose_north_peek"],
           needAny: ["cao_slain", "cao_caught", "held_cao_hostage", "north_window"],
           hideFlags: ["north_truce_short", "ransomed_cao"],
@@ -213,57 +218,63 @@
       title: "荊南三郡",
       setHere: "jiangling",
       voice: zhaoFeiLiu,
-      dialogue: "軍鋒南指。長沙、桂陽、零陵——郡兵未齊心，城門有的聽劉表舊令，有的已自守觀望。你要的是基，不是屠城。降者可收，抗者可圍。南郡那一路，今次不伸手——周瑜眼線在東，犯唔著為一城同佢把刀先橫。",
+      dialogue: "軍鋒向南。長沙、桂陽、零陵的郡兵尚未齊心，城門有的聽劉表舊令，有的自己守著觀望。你要的是基業，不是屠城。肯降的可以收，抗拒的可以圍。南郡這次不打。周瑜的眼線在東，犯不著為一座城先同他把刀橫過來。",
       append: [
         { hasFlags: ["c12_from_broke"], text: "東吳在側後。南取要快，亦要留人望江陵。" },
-        { hasAny: ["fei_estranged", "ignored_fei", "c12_via_fei"], text: "少一员猛將。南城可下，帳裡卻更靜。" },
+        { hasAny: ["fei_estranged", "ignored_fei", "c12_via_fei"], text: "少一員猛將。南城仍可下，帳裡卻更靜。" },
         { hasFlags: ["held_xinye"], text: "新野仍要人——南線不能抽空北城。" }
       ],
       choices: [
-        opt("先下長沙，再圖桂陽、零陵", { army: -300, food: -2, prestige: 1 }, "c12_south_camp", {
+        opt("先下長沙，再取桂陽、零陵。三郡都會到手，兵糧先損。", { army: -300, food: -2, prestige: 1 }, "c12_south_camp", {
           flags: ["took_changsha", "jingnan_push"],
-          afterLine: { who: "劉備", text: "一郡到手，其餘才有說法。" }
+          afterLine: { who: "劉備", text: "先入長沙，桂陽、零陵隨後亦到手。三郡都在帳上，未再佔別城。" }
         }),
-        opt("分兵三路，同時施壓", { army: -500, food: -3, prestige: 2 }, "c12_south_camp", {
-          flags: ["jingnan_tri", "jingnan_push"]
+        opt("分兵同時壓長沙、桂陽、零陵。三郡到手快，兵散得更多。", { army: -500, food: -3, prestige: 2 }, "c12_south_camp", {
+          flags: ["jingnan_tri", "jingnan_push"],
+          afterLine: { who: "劉備", text: "三路齊壓。長沙、桂陽、零陵都到手，兵散得較多，未再佔別城。" }
         }),
-        opt("圍而不攻，先下書招降", { food: -2, people: 1, prestige: 1 }, "c12_south_camp", {
+        opt("圍而不攻，先下書招降。三郡仍要到手，少流血，糧會耗。", { food: -2, people: 1, prestige: 1 }, "c12_south_camp", {
           flags: ["jingnan_letter", "jingnan_push"],
-          afterLine: { who: "劉備", text: "刀未出，先問降。降得，就少流血。" }
+          afterLine: { who: "劉備", text: "書先到，刀未屠城。長沙、桂陽、零陵都到手，未再佔別城。" }
         })
       ]
     },
     {
       id: "c12_south_camp",
+      pass: true,
       stage: 17,
       year: 208,
       character: "劉備",
       title: "郡城初定",
       setHere: "jiangling",
-      dialogue: "荊南有了第一塊實土。城樓換旗，倉廪要清點，舊吏要問去留。有人來降，有人夜遁。基是立住了一截——人與鄰未穩，係下一章的事。東吳聽聞你取三郡，戒心會升；若你無盟，升得更快。",
+      dialogue: "長沙、桂陽、零陵都到了手。城樓換了旗，糧倉要清點，舊吏要問去留。有人來降，有人連夜走了。基業立住一截，人同鄰尚未穩，是下一章的事。東吳聽到你取了這三郡，戒心會升；如果你本來就沒有盟，升得更快。人馬未再往別城伸。",
       append: [
         { hasFlags: ["jingnan_letter"], text: "招降書先到的城，門開得齊整些。" },
         { hasFlags: ["jingnan_tri"], text: "三路並進，地到手快，兵亦散。" },
         { hasAny: ["cao_slain", "cao_caught", "north_defectors"], text: "北軍舊部與荊州舊吏有人來投——收則兵力威望增，孫劉都更忌你。" }
       ],
       choices: [
-        opt("收起地圖，回帳定下一程", {}, "c12_settle", { flags: ["jingnan_base"] })
+        opt("收起地圖回帳。長沙、桂陽、零陵已到手，下一程再理人。", {}, "c12_settle", {
+          flags: ["jingnan_base"],
+          afterLine: { who: "劉備", text: "長沙、桂陽、零陵到手。人同鄰未穩，下一章再理。" }
+        })
       ]
     },
     {
       id: "c12_hold_city",
+      pass: true,
       stage: 17,
       year: 208,
       character: "劉備",
       title: "只守眼前",
       hereIf: jingHere,
-      dialogue: "你沒有南取，亦沒有北窺。城門加木，糧按冊發。四周仍亂——可係你腳下這座城，先不被抽空。有人會說你慢；慢，有時係為咗仲有明日。荊南未入囊，欠債亦未簽。只守，係一種立基，亦係一種把機會留到下一章。",
+      dialogue: "你沒有南取，亦沒有北窺。城門加了木，糧按冊發。四周仍亂，你腳下這座城先不被抽空。有人會說你慢。慢，有時是為了還有明日。長沙、桂陽、零陵未入囊，欠東吳的債亦未簽。只守，是一種立足，亦是把機會留到下一章。",
       append: [
         { hasFlags: ["held_xinye"], text: "新野與眼前城兩頭點燈。人薄，卻未斷線。" },
         { hasFlags: ["c12_from_broke"], text: "無盟而只守，東吳會當你軟——亦可能暫時不逼。" }
       ],
       choices: [
-        opt("守住，再看風色", {}, "c12_settle", { flags: ["only_hold"] })
+        opt("守住再看風色。荊南未入囊，欠債亦未簽。", {}, "c12_settle", { flags: ["only_hold"] })
       ]
     },
     {
@@ -273,22 +284,22 @@
       character: "魯肅",
       title: "開口借地",
       hereIf: jingHere,
-      dialogue: "書函東去。你開口借——不是索南郡，是借荊南立足或沿江一隅以養兵。回書來得慢。東吳肯借，必附條件：他日歸還、共拒北軍、或要你認彼主盟。破盟之人開口，價更高；草船有舊者，辭可軟中帶硬。欠債從落筆日起算。",
+      dialogue: "書信向東送出。你開口借的不是南郡，是借荊南一塊地方立足，或沿江一角用來養兵。回書來得慢。東吳肯借，一定附條件：他日歸還、一齊拒北軍，或要你認他們主盟。已經破盟的人開口，價更高。草船有舊交的，話可以軟中帶硬。債從落筆那天算起。",
       append: [
         { hasFlags: ["borrowed_arrows"], text: "回書提了一句舊事：箭曾過船。借地，便當新帳。" },
         { hasAny: ["c12_from_broke", "broke_sun_liu", "broke_alliance"], text: "對方不認舊盟。借，只作權宜，字字是債。" },
         { hasFlags: ["c12_from_stalemate"], hasAny: ["self_first", "c12_via_rift"], text: "盟未撕，心已凉。借地像在薄冰上走路。" }
       ],
       choices: [
-        opt("受借，先落地再算債", { prestige: -1 }, "c12_settle", {
+        opt("接受借地，先落地再算債。腳下有地，名損一截，紙上有還期。", { prestige: -1 }, "c12_settle", {
           flags: ["borrowed_jing", "debt_to_wu"],
           afterLine: { who: "劉備", text: "地先踩住。債，我記。" }
         }),
-        opt("嫌條件苛刻，收回開口，改守現城", {}, "c12_settle", {
+        opt("嫌條件太苛，收回開口，改守現城。借不成，名損，門仍是自己的。", { prestige: -1 }, "c12_settle", {
           flags: ["borrow_refused", "only_hold"],
           afterLine: { who: "劉備", text: "借無可借。守自己的門。" }
         }),
-        opt("嫌條件苛刻，改道南取", {}, "c12_south", {
+        opt("嫌條件太苛，不借，改自己去取長沙、桂陽、零陵。", {}, "c12_south", {
           flags: ["borrow_refused", "chose_jingnan"],
           afterLine: { who: "劉備", text: "東吳開價太高。地，我自己取。" }
         })
@@ -302,29 +313,32 @@
       title: "北窺窗口",
       setHere: "fancheng",
       voice: guanZhaoLiu,
-      dialogue: "曹魏中樞未穩。宛城、樊城——南陽要衝與襄樊門戶——守軍有的觀望，有的死守舊令。你北窺，不是攻許昌。許昌遠在望中，今夜唔入。有新野在手，路近一截，損耗細一截。北軍舊部與荊州舊吏，已有人觀望來投。",
+      dialogue: "曹魏中樞未穩。宛城、樊城是南陽要衝同襄樊門戶，守軍有的觀望，有的死守舊令。你這次只是北窺，試探，不佔城，亦不是攻許昌。許昌遠在望中，今夜不入。有新野在手，路近一截，損耗小一截。北軍舊部同荊州舊吏，已有人觀望來投。",
       append: [
         { hasFlags: ["held_xinye"], text: "新野燈火在後。前哨還在，北進不是空拳。" },
         { hasFlags: ["held_cao_hostage"], text: "營中人質仍在。對面出兵，先要掂量那條繩。" },
-        { hasFlags: ["cao_slain"], text: "主帥已死的消息沿路傳。城頭有人夜議降。" }
+        { hasFlags: ["cao_slain"], text: "主帥已死的消息沿路傳。城頭有人夜裡商量投降，城仍未交到你手。" }
       ],
       choices: [
-        opt("逼近樊城，收降或小戰", { army: -400 }, "c12_north_camp", {
+        opt("逼近樊城，收降或小戰。只試探，不佔樊城，不入許昌。", { army: -400 }, "c12_north_camp", {
           flags: ["peeked_fancheng", "north_pressure"],
-          effectIf: { flags: ["held_xinye"], effect: { army: -200 } }
+          effectIf: { flags: ["held_xinye"], effect: { army: -200 } },
+          afterLine: { who: "劉備", text: "小戰或收降都只在城外。樊城未佔，許昌未入。" }
         }),
-        opt("轉向宛城，試南陽虛實", { army: -300 }, "c12_north_camp", {
+        opt("轉向宛城，試南陽虛實。只試探，不佔宛城，不入許昌。", { army: -300 }, "c12_north_camp", {
           flags: ["peeked_wancheng", "north_pressure"],
-          effectIf: { flags: ["held_xinye"], effect: { army: -200 } }
+          effectIf: { flags: ["held_xinye"], effect: { army: -200 } },
+          afterLine: { who: "劉備", text: "試過南陽虛實。宛城未佔，人撤回。" }
         }),
-        opt("只示威，不攻城，收編來投者", { army: 300, prestige: 1 }, "c12_north_camp", {
+        opt("只示威，不攻城，收編來投的人。樊城、宛城都不佔。", { army: 300, prestige: 1 }, "c12_north_camp", {
           flags: ["north_defectors", "north_pressure"],
-          afterLine: { who: "劉備", text: "來投的收。城，留待風色再變。" }
+          afterLine: { who: "劉備", text: "來投的收了。樊城、宛城都未佔。" }
         })
       ]
     },
     {
       id: "c12_north_camp",
+      pass: true,
       stage: 17,
       year: 208,
       character: "劉備",
@@ -333,29 +347,33 @@
         { all: ["peeked_wancheng"], here: "wancheng" },
         { here: "fancheng" }
       ],
-      dialogue: "北窺這一程，未碰許昌城磚。樊或宛有了說法——或降卒入冊，或城頭暫時易色，或只讓對岸知你未縮。北方內部仍未歇：曹丕逐步壓過曹植、曹彰，魏王席漸漸坐實；舊部餘波仍在。你得了一截窗口，亦買來東吳更深的戒心。南面三郡若未取，基仍偏北；若已取，則兩頭都要人——下一章才理得清。",
+      dialogue: "這一程只是北窺，試探而已。樊城、宛城都未佔領，許昌的城磚更未碰到。或者收了降卒入冊，或者只讓對岸知道你未退。北方內部仍未停：曹丕逐步壓過曹植、曹彰，魏王的位子漸漸坐實，舊部還有餘波。你得到一截窗口，亦換來東吳更深的戒心。南面三郡若未取，根基仍偏北；若已取，兩頭都要人。下一章才理得清。",
       choices: [
-        opt("收兵回帳，定南面與內部", {}, "c12_settle", { flags: ["north_peek_done"] })
+        opt("收兵回帳。城未佔，先定南面同內部。", {}, "c12_settle", {
+          flags: ["north_peek_done"],
+          afterLine: { who: "劉備", text: "只是試探。樊城、宛城都未佔領，人撤回帳裡。" }
+        })
       ]
     },
     {
       id: "c12_settle",
+      pass: true,
       stage: 17,
       year: 208,
       character: "諸葛亮",
       title: "立基收束",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "這一程的帳，到此收一截。地——或有荊南，或僅眼前城，或欠東吳一筆，或北窺留痕。人與鄰未穩：降將要不要、細佬回不回、五溪刀出不出、孫劉熱到幾度，都堆在下一章。入蜀的話，有人已在帳角提起——只提起，未上路。",
+      dialogue: "這一程的帳，收到這裡。地，或者長沙、桂陽、零陵已在帳上，或者只有眼前這座城，或者欠東吳一筆，或者北面只留下試探，城未佔。人同鄰未穩：降將收不收、張飛回不回、五溪出不出刀、同東吳熱到幾度，都堆在下一章。入蜀的話，有人已在帳角提起，只是提起，人未上路。",
       append: [
-        { hasFlags: ["jingnan_base"], text: "荊南有基。城要人填，吏要人管。" },
+        { hasFlags: ["jingnan_base"], text: "長沙、桂陽、零陵在帳上。城要人填，吏要人管。" },
         { hasFlags: ["only_hold"], text: "只守得眼前。慢，卻未斷。" },
         { hasFlags: ["debt_to_wu"], text: "借來的地，紙上有還期。" },
-        { hasFlags: ["north_peek_done"], text: "北邊知你敢伸手。窗口不會永遠開。" },
+        { hasFlags: ["north_peek_done"], text: "北邊知道你敢伸手試探。樊城、宛城都未佔。窗口不會永遠開。" },
         { hasFlags: ["c12_from_rift"], text: "帳裡缺口未補。地再多，也要防內裂。" }
       ],
       choices: [
-        opt("入荊南佈局", {}, "c13_open", {
+        opt("入下一章，理降將、舊吏同東鄰。人未出發入蜀。", {}, "c13_open", {
           afterLine: { who: "劉備", text: "地有了說法。下一程，理人。" }
         })
       ]

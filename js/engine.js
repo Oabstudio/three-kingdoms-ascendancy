@@ -44,7 +44,8 @@
       pendingToasts: [],
       pendingEndingId: "",
       deferEndingId: "",
-      beatHostId: ""
+      beatHostId: "",
+      passLead: ""
     };
   }
 
@@ -1884,7 +1885,7 @@
             : (tone === "off"
               ? "我出城見使。城不交。完勝在佢哋那邊，開價只會硬。"
               : "我出城見使。城不交。佢哋獨勝過一場，開價只會當我無功。");
-          return paintToneChoice(choice, "出城見使，唔交城，先聽收兵條件", parleyAfter, sourceEffectByFlag(event, "parley_wu"));
+          return paintToneChoice(choice, "出城見使，城不交，先聽收兵條件。仗可暫停，開價會更硬。", parleyAfter, sourceEffectByFlag(event, "parley_wu"));
         }
         if (choiceHasFlag(choice, "strike_wu")) {
           var strikeAfter = tone === "aid"
@@ -1911,7 +1912,7 @@
             : (tone === "off"
               ? "米我可以分一截。城，仍然不寫在你的完勝帳上。"
               : "米我可以分一截。城，仍然不寫在你的獨勝帳上。");
-          return paintToneChoice(choice, "開倉分一截米，城不交，換雙方收兵", riceAfter, effect);
+          return paintToneChoice(choice, "開倉分一截米，城不交，換雙方收兵。倉會薄，城仍不交。", riceAfter, effect);
         }
         if (choice.jlKind === "hold") {
           var holdAfter = tone === "aid"
@@ -1973,9 +1974,9 @@
     if (id === "p16_wu") {
       view.choices = (view.choices || []).map(function (choice) {
         if (!choice) return choice;
-        if (choice.text === "閉門死守，城不交") return withBrokeEffect(choice, { food: -2, prestige: 1 });
-        if (choice.text === "出城談判，唔交城，先換雙方收兵") {
-          return withBrokeLine(choice, "出城見使者，唔交城，聽定收兵條件先", "我出城見使者，座城唔交。對面如果肯收兵，開出嚟嘅價只會更加硬淨。", { prestige: 1, food: -1 });
+        if (choice.text === "閉門死守，城不交。糧會緊，旗不降。") return withBrokeEffect(choice, { food: -2, prestige: 1 });
+        if (choice.text === "出城談判，城不交，先換雙方收兵。仗可暫停，價還要再談。") {
+          return withBrokeLine(choice, "出城見使者，城不交，先聽收兵條件。仗可暫停，開價會更硬。", "我出城見使者，座城唔交。對面如果肯收兵，開出嚟嘅價只會更加硬淨。", { prestige: 1, food: -1 });
         }
         return choice;
       });
@@ -1983,13 +1984,13 @@
     if (id === "p16_gate" && hasFlag("parley_wu")) {
       view.choices = (view.choices || []).map(function (choice) {
         if (!choice) return choice;
-        if (choice.text === "開倉分米，城不交，換雙方收兵") {
-          return withBrokeLine(choice, "開倉分多一截米，唔交城，換兩邊收兵", "啲米我可以分多一截，但座城，依然唔會寫喺你條數度。", { food: -4, people: 1, prestige: 1 });
+        if (choice.text === "開倉分米，城不交，換雙方收兵。倉會薄，城仍不寫給東吳。") {
+          return withBrokeLine(choice, "開倉分多一截米，城不交，換雙方收兵。倉更薄，城仍不交。", "啲米我可以分多一截，但座城，依然唔會寫喺你條數度。", { food: -4, people: 1, prestige: 1 });
         }
-        if (choice.text === "米同城都不讓，談判到此為止") {
+        if (choice.text === "米同城都不讓，談判到此為止。話聽完，門同倉都不開。") {
           return withBrokeLine(choice, "", "我講完喇，座城同個糧倉我都唔會開，呢個局去到呢度為止。", {});
         }
-        if (choice.text === "承認日後再議，先換對方退兵") {
+        if (choice.text === "承認日後再議，先換對方退兵。今日城仍在，名會損，明日還要再談。") {
           return withBrokeLine(choice, "", "座城今日係我嘅，第時再傾，我認呢一句話；聯盟，我唔會再同你提，你退開先。");
         }
         return choice;
@@ -2210,7 +2211,47 @@
     applySailFallback(view, event);
     refreshHoldReady();
     applyC15Break(view, event);
+    if (state.passLead) view.dialogue = state.passLead + (view.dialogue || "");
     return view;
+  }
+
+  /* 無抉擇的單選場：正文併入下一場，效果、旗標、結果句仍走原選項。 */
+  function absorbPassDialogue() {
+    var view = resolveView(state.currentEvent);
+    var own = view && view.dialogue ? view.dialogue : "";
+    var lead = state.passLead || "";
+    if (lead && own.indexOf(lead) === 0) own = own.slice(lead.length);
+    own = own.replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!own) return;
+    state.passLead = lead + own + "\n\n";
+  }
+
+  var passDepth = 0;
+
+  function maybeAutoPass(event) {
+    if (!event || !event.pass || event.beat) return false;
+    if (passDepth >= 8) return false;
+    var view = resolveView(event);
+    var choices = view && view.choices ? view.choices : [];
+    if (openCount(choices) !== 1) return false;
+    var idx = -1;
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      if (choices[i] && !choices[i].locked) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx < 0) return false;
+    var choice = choices[idx];
+    if (choice.endingId || choice.hold || choice.deathChance) return false;
+    passDepth += 1;
+    try {
+      chooseOption(idx);
+    } finally {
+      passDepth -= 1;
+    }
+    return true;
   }
 
   /* A 路冇帳中孔明，後段係軍報，唔係帳議。C 路先用場面本身嘅帳議。 */
@@ -2703,6 +2744,7 @@
       state.currentEvent = null;
       return;
     }
+    if (maybeAutoPass(event)) return;
     if (event.id === "p4_hold_win") noteXinyeHeld();
     if (event.id === "p4_stand") noteXinyeSacked();
     if (event.setControl) applyControl(event.setControl);
@@ -2746,6 +2788,7 @@
       pendingEndingId: state.pendingEndingId || "",
       deferEndingId: state.deferEndingId || "",
       beatHostId: state.beatHostId || "",
+      passLead: state.passLead || "",
       saveSeq: saveSeq
     };
   }
@@ -2783,6 +2826,7 @@
     state.pendingEndingId = saved.pendingEndingId || "";
     state.deferEndingId = saved.deferEndingId || "";
     state.beatHostId = saved.beatHostId || "";
+    state.passLead = saved.passLead || "";
     saveSeq = saved.saveSeq || 0;
     saveCommit = false;
   }
@@ -3384,6 +3428,8 @@
     var saved = checkpoint();
     saveCommit = true;
     try {
+      if (state.currentEvent && state.currentEvent.pass) absorbPassDialogue();
+      else state.passLead = "";
       if (state.currentEvent && state.currentEvent.beat) {
         applyEffect(choice.effect);
         if (typeof choice.setArmy === "number" && isFinite(choice.setArmy)) state.stats.army = choice.setArmy;
@@ -3744,6 +3790,7 @@
       pendingEndingId: state.pendingEndingId || "",
       deferEndingId: state.deferEndingId || "",
       beatHostId: state.beatHostId || "",
+      passLead: state.passLead || "",
       saveSeq: saveSeq
     };
   }
@@ -3786,6 +3833,7 @@
     state.pendingEndingId = typeof data.pendingEndingId === "string" ? data.pendingEndingId : "";
     state.deferEndingId = typeof data.deferEndingId === "string" ? data.deferEndingId : "";
     state.beatHostId = typeof data.beatHostId === "string" ? data.beatHostId : "";
+    state.passLead = typeof data.passLead === "string" ? data.passLead : "";
     saveSeq = typeof data.saveSeq === "number" && isFinite(data.saveSeq) ? data.saveSeq : 0;
     saveCommit = false;
     state.pendingToasts = [];

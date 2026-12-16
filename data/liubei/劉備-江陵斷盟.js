@@ -31,9 +31,9 @@
           scaled: "座城係爬上城門打落嚟嘅，道牆仲喺度，只係守城啲人要重新排過。"
         },
         choices: [
-          opt("先巡城，點清門同倉", { prestige: 1 }, "p16_house", { flags: ["toured_jl"], afterLine: { who: "劉備", text: "先數門、數糧、數仲肯守嘅人。東吳要城，我至少要知自己守嘅是什麼。" } }),
-          opt("先寫回書畀東吳", { prestige: 1 }, "p16_house", { flags: ["wrote_wu"], afterLine: { who: "劉備", text: "盟已經沒有。書還是要回——城不會交，話卻要講在前。" } }),
-          opt("先處理帳裡自己人", { people: 1 }, "p16_house", { flags: ["saw_own"], afterLine: { who: "劉備", text: "東吳未到之前，帳裡先不能自己裂開。" } })
+          opt("先巡城，點清門同倉。東吳要城之前，你先知道自己守住幾多。", { prestige: 1 }, "p16_house", { flags: ["toured_jl"], afterLine: { who: "劉備", text: "先數門、數糧、數仲肯守嘅人。東吳要城，我至少要知自己守嘅是什麼。" } }),
+          opt("先寫回書：城不交，話講在前。東吳仍會來，你先把拒絕說定。", { prestige: 1 }, "p16_house", { flags: ["wrote_wu"], afterLine: { who: "劉備", text: "盟已經沒有。書還是要回——城不會交，話卻要講在前。" } }),
+          opt("先處理帳裡自己人。東吳未到，自己人不能先裂。", { people: 1 }, "p16_house", { flags: ["saw_own"], afterLine: { who: "劉備", text: "東吳未到之前，帳裡先不能自己裂開。" } })
         ]
       },
 {
@@ -61,24 +61,24 @@
           d: "營帳入面得你同埋仲肯留低嗰啲將領，山上冇人落嚟，南門亦冇細佬坐喺度。有人勸你送一批鹽同鐵上山，換幾晚安寧；有人勸你閂實度門，乜都唔覆；有人叫你將淨返嗰啲兵全部擺上城頭等東吳。你冇結拜兄弟可以交守城門，亦冇五溪可以借路行。"
         },
         choices: [
-          opt("糧同門，漢兵五溪一齊守", { people: 1, prestige: 1 }, "p16_wu", { meet: "a", flags: ["shared_gates"], afterLine: { who: "劉備", text: "呢座城係一齊拿下的，就一齊守。糧按人分，門按隊輪。" } }),
-          opt("要害交張飛，五溪守外圍", { prestige: 1 }, "p16_wu", {
+          opt("糧同門，漢兵同五溪一齊守。城齊心，東吳先難趁亂。", { people: 1, prestige: 1 }, "p16_wu", { meet: "a", flags: ["shared_gates"], afterLine: { who: "劉備", text: "呢座城係一齊拿下的，就一齊守。糧按人分，門按隊輪。" } }),
+          opt("要害交張飛，五溪守外圍。內門有人，外圍亦有刀。", { prestige: 1 }, "p16_wu", {
             meet: "a",
             flags: ["fei_core"],
             need: "張飛",
             afterLine: { who: "張飛", text: "內門我守。大哥要五溪在外，我就認這一句。" },
             ifGone: gone("張飛已倒，呢招冇咗", {}, null, { lock: true })
           }),
-          opt("先安五溪，免城裡再生事", { food: -2, people: 1 }, "p16_wu", { meet: "a", flags: ["man_settled"], afterLine: { who: "劉備", text: "糧先送到五溪那一營。城要守，自己人更不能先亂。" } }),
-          opt("自己去南門找張飛", { people: 1, prestige: 1 }, "p16_wu", { meet: "b", flags: ["went_to_fei"], afterLine: { who: "張飛", text: "城裡有百姓。東吳若來，我斬東吳。你的帳，我仍不入。" } }),
-          opt("把南門交俾佢獨立守，唔強求入帳", { prestige: 1 }, "p16_wu", { meet: "b", flags: ["gave_fei_gate"], afterLine: { who: "張飛", text: "我守呢一門。不是為你這聲大哥。" } }),
-          opt("由得佢，先顧城裡其餘的人", { people: -1 }, "p16_wu", { meet: "b", flags: ["ignored_fei"], afterLine: { who: "劉備", text: "門我另外派人守。細佬若不肯回來，我先不追到城根。" } }),
-          opt("送鹽鐵上山，先不入武陵", { food: -2, prestige: 1 }, "p16_wu", { meet: "c", flags: ["gift_wuxi"], afterLine: { who: "劉備", text: "倉我搶過，呢一筆我認。鹽同鐵先送返一截。人，我唔逼佢即刻回來。" } }),
-          opt("出兵入山，先鎮夜襲", { army: -400, prestige: -1 }, "p16_wu", { meet: "c", flags: ["strike_wuxi"], afterLine: { who: "劉備", text: "山路就再添一筆血。五溪不會因此認你。" } }),
-          opt("山界先擱下，全力備東吳", { people: 1 }, "p16_wu", { meet: "c", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "武陵暫時不是我的。東吳先到，我就先守江陵。" } }),
-          opt("仍送鹽鐵上山，求山路暫時安靜", { food: -3, prestige: 1 }, "p16_wu", { meet: "d", flags: ["gift_wuxi"], afterLine: { who: "劉備", text: "人已經返山。禮物送到界上，算我未把路完全封死。" } }),
-          opt("關緊門，山上同城外都先唔應", { people: -1 }, "p16_wu", { meet: "d", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "兩頭我都不先伸手。江陵呢座城，先閉好。" } }),
-          opt("把僅餘的兵全部擺上城頭", { prestige: 1 }, "p16_wu", { meet: "d", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "能守門嘅，全部上城。山上同東吳，誰先到，誰先見呢排槍。" } })
+          opt("先安五溪，免城裡再生事。糧送過去，自己人先不亂。", { food: -2, people: 1 }, "p16_wu", { meet: "a", flags: ["man_settled"], afterLine: { who: "劉備", text: "糧先送到五溪那一營。城要守，自己人更不能先亂。" } }),
+          opt("自己去南門找張飛。未必入帳，至少當面問過。", { people: 1, prestige: 1 }, "p16_wu", { meet: "b", flags: ["went_to_fei"], afterLine: { who: "張飛", text: "城裡有百姓。東吳若來，我斬東吳。你的帳，我仍不入。" } }),
+          opt("南門交張飛獨立守，不迫他入帳。城有人守，舊帳未勾。", { prestige: 1 }, "p16_wu", { meet: "b", flags: ["gave_fei_gate"], afterLine: { who: "張飛", text: "我守呢一門。不是為你這聲大哥。" } }),
+          opt("由得張飛，先顧其餘的人。南門要另派人，名會損。", { people: -1, prestige: -1 }, "p16_wu", { meet: "b", flags: ["ignored_fei"], afterLine: { who: "劉備", text: "門我另外派人守。細佬若不肯回來，我先不追到城根。" } }),
+          opt("送鹽鐵上山，暫不入武陵。刀可遲出，武陵不會因此歸你。", { food: -2, prestige: 1 }, "p16_wu", { meet: "c", flags: ["gift_wuxi"], afterLine: { who: "劉備", text: "倉我搶過，呢一筆我認。鹽同鐵先送返一截。人，我唔逼佢即刻回來。" } }),
+          opt("出兵入山，先鎮夜襲。記仇變明仗，人同名都會損。", { army: -400, prestige: -2 }, "p16_wu", { meet: "c", flags: ["strike_wuxi"], afterLine: { who: "劉備", text: "山路就再添一筆血。五溪不會因此認你。" } }),
+          opt("山界先擱下，全力備東吳。武陵仍不歸你，江陵先守。", { people: 1 }, "p16_wu", { meet: "c", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "武陵暫時不是我的。東吳先到，我就先守江陵。" } }),
+          opt("再送鹽鐵上山，求山路暫時安靜。人未回，路未封死。", { food: -3, prestige: 1 }, "p16_wu", { meet: "d", flags: ["gift_wuxi"], afterLine: { who: "劉備", text: "人已經返山。禮物送到界上，算我未把路完全封死。" } }),
+          opt("關緊門，山上同城外都先不應。江陵先閉好，名會損。", { people: -1, prestige: -1 }, "p16_wu", { meet: "d", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "兩頭我都不先伸手。江陵呢座城，先閉好。" } }),
+          opt("僅餘的兵全部上城。誰先到，誰先見這排槍。", { prestige: 1 }, "p16_wu", { meet: "d", flags: ["leave_wuxi"], afterLine: { who: "劉備", text: "能守門嘅，全部上城。山上同東吳，誰先到，誰先見呢排槍。" } })
         ]
       },
 {
@@ -109,9 +109,9 @@
           wroteOff: "你之前寫過回信，話座城唔交。東吳大軍依然殺到嚟，只係使者先將你嗰封信掟落張枱上面。使者帶住周瑜嘅話：下游赤壁，江東已經打贏，你嗰陣唔喺嗰批船上面，大勝帳目喺柴桑度，呢座城本來應該係戰利品——你哋半路搶走咗，今日就要還返嚟。魯肅如果喺度，只會硬住嚟勸一句：北方人未走遠，再打到穿，著數唔會留畀你。座城唔會因為呢句勸就自己開門，交定唔交，依然要你答。"
         },
         choices: [
-          opt("閉門死守，城不交", { food: -1, prestige: 1 }, "p16_gate", { flags: ["hold_vs_wu"], afterLine: { who: "劉備", text: "城是我守住的。門不開。誰要，就在城下自己去拿。" } }),
-          opt("出城談判，唔交城，先換雙方收兵", { prestige: 1, people: 1 }, "p16_gate", { flags: ["parley_wu"], afterLine: { who: "劉備", text: "我出城見使。城不交，仗可以暫時不打穿。" } }),
-          opt("先打一場，唔等人臨門", { army: -300, prestige: 1 }, "p16_gate", { flags: ["strike_wu"], afterLine: { who: "劉備", text: "與其等人圍實，不如我先出。盟已經沒有，呢一仗我就當自己的仗。" } })
+          opt("閉門死守，城不交。糧會緊，旗不降。", { food: -1, prestige: 1 }, "p16_gate", { flags: ["hold_vs_wu"], afterLine: { who: "劉備", text: "城是我守住的。門不開。誰要，就在城下自己去拿。" } }),
+          opt("出城談判，城不交，先換雙方收兵。仗可暫停，價還要再談。", { prestige: 1, people: 1 }, "p16_gate", { flags: ["parley_wu"], afterLine: { who: "劉備", text: "我出城見使。城不交，仗可以暫時不打穿。" } }),
+          opt("先出城打一場，不等人圍門。盟已沒有，這一仗當自己的。", { army: -300, prestige: 1 }, "p16_gate", { flags: ["strike_wu"], afterLine: { who: "劉備", text: "與其等人圍實，不如我先出。盟已經沒有，呢一仗我就當自己的仗。" } })
         ]
       },
 {
@@ -139,16 +139,16 @@
           throughFall: "你將淨返嗰啲兵推咗出去，想一鼓作氣逼退東吳，但山坡上面亂先係你呢邊。返到城嗰陣，道門已經唔喺你原本啲人手度，江陵守唔住第二場。"
         },
         choices: [
-          opt("死守待變，等東吳先退", { food: -2, army: -300, prestige: 1 }, null, { gateGroup: "hold", jlKind: "hold", deathRoll: "jl", afterLine: { who: "劉備", text: "城上的旗沒有降。東吳攻過一輪，沒有破門，其後收遠一截。江陵還在。" } }),
-          opt("夜間出襲對方營栅", { army: -500, prestige: 1 }, null, { gateGroup: "hold", jlKind: "raid" }),
-          opt("開一小門放東南殘部入城，再繼續守", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["looked_back"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
-          opt("開一小門放東南殘部入城，再繼續守", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["abandoned_people"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
-          opt("開倉分米，城不交，換雙方收兵", { food: -3, people: 1, prestige: 1 }, null, { gateGroup: "parley", jlKind: "rice", afterLine: { who: "劉備", text: "米可以分一截。城，不寫在你的帳上。" } }),
-          opt("米同城都不讓，談判到此為止", { prestige: 1 }, null, { gateGroup: "parley", jlKind: "hold", afterLine: { who: "劉備", text: "話我聽完。城同倉，我都不開。" } }),
-          opt("承認日後再議，先換對方退兵", { prestige: -1, people: 1 }, null, { gateGroup: "parley", jlKind: "later", afterLine: { who: "劉備", text: "城今日是我的。明日怎麼寫，另算。你先退。" } }),
-          opt("見好就收，退回城裡守", { army: -200, people: 1 }, null, { gateGroup: "strike", jlKind: "hold", afterLine: { who: "劉備", text: "打過就返。城門還要自己人守。" } }),
-          opt("把仗打穿，逼對方離江陵", { army: -600, prestige: 2 }, null, { gateGroup: "strike", jlKind: "through", deathRoll: "jl" }),
-          opt("打完改口去談，仍不交城", { prestige: 1 }, null, { gateGroup: "strike", jlKind: "talk", afterLine: { who: "劉備", text: "刀已經見過。而家講收兵。城，還是不交。" } })
+          opt("死守待變，等東吳先退。旗不降，糧同兵都會損。", { food: -2, army: -300, prestige: 1 }, null, { gateGroup: "hold", jlKind: "hold", deathRoll: "jl", afterLine: { who: "劉備", text: "城上的旗沒有降。東吳攻過一輪，沒有破門，其後收遠一截。江陵還在。" } }),
+          opt("夜間出襲對方營栅。能擾營，亦會折兵。", { army: -500, prestige: 1 }, null, { gateGroup: "hold", jlKind: "raid" }),
+          opt("開一小門放東南殘部入城，再繼續守。糧更緊，罵聲會少。", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["looked_back"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
+          opt("開一小門放東南殘部入城，再繼續守。糧更緊，罵聲會少。", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["abandoned_people"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
+          opt("開倉分米，城不交，換雙方收兵。倉會薄，城仍不寫給東吳。", { food: -3, people: 1, prestige: 1 }, null, { gateGroup: "parley", jlKind: "rice", afterLine: { who: "劉備", text: "米可以分一截。城，不寫在你的帳上。" } }),
+          opt("米同城都不讓，談判到此為止。話聽完，門同倉都不開。", { prestige: 1 }, null, { gateGroup: "parley", jlKind: "hold", afterLine: { who: "劉備", text: "話我聽完。城同倉，我都不開。" } }),
+          opt("承認日後再議，先換對方退兵。今日城仍在，名會損，明日還要再談。", { prestige: -1, people: 1 }, null, { gateGroup: "parley", jlKind: "later", afterLine: { who: "劉備", text: "城今日是我的。明日怎麼寫，另算。你先退。" } }),
+          opt("見好就收，退回城裡守。城門仍要自己人守，名會損。", { army: -200, people: 1, prestige: -1 }, null, { gateGroup: "strike", jlKind: "hold", afterLine: { who: "劉備", text: "打過就返。城門還要自己人守。" } }),
+          opt("把仗打穿，逼東吳離開江陵視線。兵損大，成則城頭仍是你的旗。", { army: -600, prestige: 2 }, null, { gateGroup: "strike", jlKind: "through", deathRoll: "jl" }),
+          opt("打完改口去談收兵，城仍不交。刀見過，再講停。", { prestige: 1 }, null, { gateGroup: "strike", jlKind: "talk", afterLine: { who: "劉備", text: "刀已經見過。而家講收兵。城，還是不交。" } })
         ]
       },
 wake("die_jl_fei", 16, 208, "張飛江陵戰死", "張飛守住喺江陵城下面，東吳未退，但人就冇再返上城。", null, "兄弟暴怒，反撲一陣"),
