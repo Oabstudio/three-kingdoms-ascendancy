@@ -219,7 +219,7 @@
       character: "魯肅",
       title: "鄰聲",
       hereIf: jingHere,
-      dialogue: "東面來了消息。或者質問荊南換了旗，或者催你還借地，或者冷冷賀你北窺得手。有的線紙上仍寫著盟，有的線城頭早已沒有盟。你之前取了長沙、桂陽、零陵，或者欠債、收人、北窺、留人質，每一項都加一把柴。白熱不是破口大罵，是回書更短，巡船更近。",
+      dialogue: "東面來了消息。或者質問荊南換了旗，或者催你還借地，或者冷冷賀你北窺得手。有盟的線，城頭未必還有盟；你先前的每一步，都在這封書裡加一把柴。白熱不是破口大罵，是回書更短，巡船更近。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "回書第一句就問還期。" },
         { hasFlags: ["jingnan_base"], text: "對方不認你自取為「無主之地」。" },
@@ -251,7 +251,7 @@
       title: "佈局收束",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "人同鄰，這一輪有了說法。降將或者在冊，或者仍在看。張飛或者歸了半步，或者仍缺。五溪或者路平，或者封了路。東吳或者肯談，或者已經白熱。這一輪會跟你進入入蜀前奏，分成三樣：穩、內裡有裂、同東吳白熱。西面的門尚未開。帳角談入蜀，不能再當風聲打發。",
+      dialogue: "人同鄰，這一輪有了說法。降將或者在冊或者仍在看，張飛或者歸了半步或者仍缺，五溪或者路平或者封了路，東吳或者肯談或者已經白熱。這一輪會帶住這三樣：穩、內裡有裂、同東吳白熱。西面的門尚未開，帳角談入蜀，不能再當風聲打發。",
       append: [
         { hasFlags: ["fei_returned"], lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean"], text: "佈局大致穩。可以談西望。" },
         { lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean", "fei_estranged", "ignored_fei", "c12_via_fei", "fei_returned"], text: "佈局大致穩。可以談西望。" },

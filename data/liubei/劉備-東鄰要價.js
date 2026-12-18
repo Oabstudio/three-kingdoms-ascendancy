@@ -12,7 +12,6 @@
   var stayLine = "這一季的價，有人接了，有人頂了。城池沒有易手。下一程，才輪到望北或望西。";
   var flagLine = "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。";
   var leaveLine = "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。";
-  var viaFlags = ["c15_via_hold_jing", "c15_via_wu_pause", "c15_via_west_gate", "c15_via_alone_probe", "c15_via_back_pressed"];
   kit.registerEvents([
     {
       id: "c15_open",
@@ -31,7 +30,6 @@
         { hasFlags: ["c15_via_back_pressed"], character: "劉備", dialogue: "身後未淨。西面只記下。東邊偏要在這時候要價。" }
       ],
       append: [
-        { hasAny: viaFlags, text: "\n" + sharedOpen },
         { hasFlags: ["zhuge_to_wu"], text: "\n帳中已無孔明。東邊的書，語氣比上回更熟，像有人替他們把你的舊路看過一遍。" }
       ],
       choices: [
@@ -57,7 +55,7 @@
       character: "劉備",
       title: "隆中舊居",
       hereIf: jingHere,
-      dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動，說是請一位未出山的人過江議事。請帖寫得客氣。去了沒有，沒人說得準。人各有路。這則傳聞，聽過就算。",
+      dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動，請一位未出山的人過江議事。請帖寫得客氣，去了沒有，沒人說得準。人各有路，這則傳聞聽過就算。",
       choices: [
         opt("傳聞聽過就算，不派人去隆中追。", {}, "c15_price", { flags: ["c15_rumor_seen"] })
       ]
@@ -70,7 +68,7 @@
       character: "魯肅",
       title: "東鄰要價",
       hereIf: jingHere,
-      dialogue: "魯肅把話說完之前，先把這一季的價擺上桌。還期、地界的說法，或一個讓步，三樣裡要有一樣。",
+      dialogue: "魯肅把話說完之前，先把這一季的價擺上桌。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "\n借地的還期，仍是第一句。" },
         { hasFlags: ["c12_from_broke"], text: "\n沒有盟。這不是勸，是把價錢放在桌上。" },
@@ -88,7 +86,7 @@
       character: "魯肅",
       title: "一季的價",
       hereIf: jingHere,
-      dialogue: "荊州的事，紙上寫過幾次。今日不談舊盟能不能續。只問這一季：還期、地界的說法，或一個讓步。你給一樣，東邊的巡船可以遠一點。城仍在原處。",
+      dialogue: "荊州的事，紙上寫過幾次。今日不談舊盟能不能續，只問這一季：還期、地界的說法，或一個讓步。你給一樣，東邊的巡船可以遠一點，城仍在原處。",
       append: [
         { hasFlags: ["north_window_closed"], text: "\n北窗已關，這條換不成。" }
       ],
