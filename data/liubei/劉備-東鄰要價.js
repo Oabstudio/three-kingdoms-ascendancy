@@ -9,7 +9,7 @@
     { here: "jiangxia" }
   ];
   var sharedOpen = "荊已有說法。東鄰遣人來，不問你西望成不成，只問這一季用什麼換安靜。債、面子、讓步，三樣裡總要有一樣上桌。城池仍是原來的城池。";
-  var stayLine = "這一季的價，有人接了，有人頂了。城池沒有易手。下一程，才輪到望北或望西。";
+  var stayLine = "這一季的價，有人接了，有人頂了。城池沒有易手。";
   var flagLine = "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。";
   var leaveLine = "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。";
   var viaFlags = ["c15_via_hold_jing", "c15_via_wu_pause", "c15_via_west_gate", "c15_via_alone_probe", "c15_via_back_pressed"];
@@ -136,7 +136,8 @@
             { who: "諸葛亮", text: "軟的是說法。城，不動。" }
           ]
         }),
-        opt("不聽孔明，東邊的價不接。帳裡會裂，名損得更多。", { prestige: -2 }, "c15_settle", {
+        opt("不聽孔明，東邊的價不接。帳裡會有爭執，名損得更多。", { prestige: -2 }, "c15_settle", {
+          flags: ["c15_refused_zhuge"],
           c15Discord: true,
           afterLines: [
             { who: "諸葛亮", text: "這一句，我聽過幾次了。" }
@@ -155,6 +156,10 @@
       voice: [
         { hasFlags: ["zhuge_left_liu"], character: "劉備", dialogue: leaveLine + "\n" + flagLine },
         { hasFlags: ["zhuge_to_wu"], character: "劉備", dialogue: flagLine }
+      ],
+      append: [
+        { hasFlags: ["c15_refused_zhuge"], lacksFlags: ["zhuge_to_wu"], text: "孔明仍在帳裡。" },
+        { lacksFlags: ["zhuge_to_wu"], text: "下一程，才輪到望北或望西。" }
       ],
       choices: [
         opt("這一季收到這裡。城未易手。", {}, null, { ending: "liubei_c15_price" })

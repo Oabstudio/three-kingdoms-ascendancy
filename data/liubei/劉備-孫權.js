@@ -37,13 +37,13 @@
       title: "東邊這一仗",
       dialogue: "東邊這一仗，對的是孫權。",
       choices: [
-        opt("正面壓過去。", {}, "c19_sun_won", {
+        opt("先截住東邊的船陣。", {}, "c19_sun_won", {
           flags: ["c19_press_sun"],
-          afterLine: { who: "劉備", text: "兵從正面壓上去。東邊這一頭，靠正面拿。" }
+          afterLine: { who: "劉備", text: "船陣被截住。東邊的船散開，接不上前面的陣。孫權這一頭，敗了。劉備：「船陣散了。東邊這一頭，敗了。」" }
         }),
-        opt("先斷外頭的糧道，再逼這一仗。", {}, "c19_sun_won", {
+        opt("從側翼逼過去，不跟他正面耗。", {}, "c19_sun_won", {
           flags: ["c19_cut_sun"],
-          afterLine: { who: "劉備", text: "外頭的糧道先斷。接應一日少一日。再逼這一仗。" }
+          afterLine: { who: "劉備", text: "側翼一逼，東邊收不住陣。孫權這一頭，敗了。劉備：「側翼逼開了。東邊這一頭，敗了。」" }
         })
       ]
     },
@@ -54,10 +54,7 @@
       year: 209,
       character: "劉備",
       title: "東邊這一頭",
-      dialogue: "孫權這一頭，敗了。",
-      append: [
-        { text: "\n劉備：「東邊這一頭，敗了。」" }
-      ],
+      dialogue: "東邊的陣，已經散了。這一仗，收到這裡。",
       choices: [
         opt("東邊這一頭敗了。", {}, "c19_change_settle", { nextIf: afterSun })
       ]
@@ -73,6 +70,10 @@
       voice: [
         { hasFlags: ["zhuge_refused"], character: "劉備", dialogue: "江東那位軍師，從未歸過這裡。吳方敗了，他隨吳方離開戰場。他仍是吳方的人。" },
         { hasFlags: ["zhuge_left_liu"], character: "劉備", dialogue: "他離了這帳，去了江東。吳方敗了，他隨吳方離開戰場。他仍是吳方的人。" }
+      ],
+      append: [
+        { hasFlags: ["zhuge_refused"], text: "\n諸葛亮：「我從未歸過這裡。吳方敗了，我隨吳方走。」" },
+        { hasFlags: ["zhuge_left_liu"], lacksFlags: ["zhuge_refused"], text: "\n諸葛亮：「我離了這帳，去了江東。今日，我仍隨吳方走。」" }
       ],
       choices: [
         opt("他仍是吳方的人。", {}, "c19_change_settle")

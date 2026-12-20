@@ -9,6 +9,7 @@
     { any: ["jingnan_base", "took_changsha", "borrowed_jing", "held_jiangling", "c12_from_broke", "c12_from_rift"], here: "jiangling" },
     { here: "jiangxia" }
   ];
+  var northPeek = ["north_peek_done", "peeked_wancheng", "peeked_fancheng"];
   kit.registerEvents([
     {
       id: "c17_open",
@@ -18,8 +19,12 @@
       character: "劉備",
       title: "門牌擺出來",
       hereIf: jingHere,
-      dialogue: "門牌擺出來了。上一程只走了半步。今日把西、北、東，收成下一程的門。",
+      dialogue: "",
       append: [
+        { hasFlags: ["west_gate_open"], hasAny: northPeek, text: "門牌擺出來了。上一程只走了半步。今日把西、北、東，收成下一程的門。" },
+        { lacksFlags: ["west_gate_open"], hasAny: northPeek, text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線。今日把北、東，收成下一程的門。" },
+        { hasFlags: ["west_gate_open"], lacksFlags: northPeek, text: "門牌擺出來了。上一程只走了半步。北邊沒有望過。今日把西、東，收成下一程的門。" },
+        { lacksFlags: ["west_gate_open", "north_peek_done", "peeked_wancheng", "peeked_fancheng"], text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線，北邊也沒有望過。今日擺出來的，是東邊，或三向都不揭。" },
         { text: "\n劉備：「門可以揭。腳，還未跨。」" }
       ],
       choices: [
@@ -143,7 +148,10 @@
       hereIf: jingHere,
       dialogue: "照門牌所指，走正史。這一章不收束。",
       append: [
-        { hasFlags: ["c17_door_west"], text: "\n來日問峽的說法，接到下一程。" }
+        { hasFlags: ["c17_door_west"], text: "\n來日問峽的說法，接到下一程。" },
+        { hasFlags: ["c17_door_east"], text: "\n東邊的價，今日沒有結清。照正史走，下一程不在東邊結這筆價。兵要過峽，往益州。" },
+        { hasFlags: ["c17_door_north"], text: "\n北牌只是望過宛、樊，城沒有取。照正史走，下一程不在北邊取城。兵要過峽，往益州。" },
+        { hasFlags: ["c17_door_stay"], text: "\n牌沒有揭，人先前留在荊上。照正史走，下一程仍要過峽，往益州。" }
       ],
       choices: [
         opt("照門牌所指，下一程再走。", {}, "c18_canon_open")

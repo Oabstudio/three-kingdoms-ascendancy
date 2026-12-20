@@ -42,12 +42,12 @@
         opt("正面壓宛城。", {}, "c18_change_settle", {
           flags: ["c18_press_wan"],
           nextIf: afterWan,
-          afterLine: { who: "劉備", text: "兵從正面壓上去。城門緊閉。這一頭，靠正面拿。" }
+          afterLine: { who: "劉備", text: "兵從正面壓上去。城門撐了一陣，終於頂不住。宛城這一頭，從正面拿下。劉備：「正面頂開了。人進城。」" }
         }),
-        opt("先斷宛城外頭的糧道，再逼城。", {}, "c18_change_settle", {
+        opt("先圍宛城，逼城裡出來接戰。", {}, "c18_change_settle", {
           flags: ["c18_cut_wan"],
           nextIf: afterWan,
-          afterLine: { who: "劉備", text: "外頭的糧道先斷。城裡的糧一日少一日。再逼城。" }
+          afterLine: { who: "劉備", text: "城外先圍住。城裡出來接戰，陣腳先亂。宛城這一頭，從城外拿下。劉備：「圍住了。出來的人，陣腳先亂。」" }
         })
       ]
     },
@@ -59,10 +59,10 @@
       character: "費櫪",
       title: "小門",
       setHere: "wancheng",
-      dialogue: "宛城外頭，兵已經壓上去。夜裡，城裡有人打開一道小門。開門的人，是費櫪。",
+      dialogue: "宛城外頭，兵已經壓上去。夜裡，城裡有人打開一道小門。開門的人，是費櫪。他當年說北邊家中有老母，北上之後，人在宛城幫人搬貨。",
       append: [
         { text: "\n費櫪：「你救過我。」" },
-        { text: "\n他沒有再解釋。門開了。宛城這一頭，隨即拿下。" }
+        { text: "\n門開了。宛城這一頭，隨即拿下。" }
       ],
       choices: [
         opt("門開了。宛城這一頭拿下。", {}, "c18_change_settle")

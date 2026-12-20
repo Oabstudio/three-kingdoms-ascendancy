@@ -1096,7 +1096,9 @@
     "c19_zhuge_wu",
     "c19_change_settle",
     "c20_canon_open",
+    "c20_wu_march",
     "c20_wu_fail",
+    "c20_retreat",
     "c20_death",
     "c20_change_open",
     "c20_unify"
