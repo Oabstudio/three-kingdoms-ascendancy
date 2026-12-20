@@ -201,6 +201,8 @@
     if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文他日。";
     var c15Ids = ["liubei_c15_price", "liubei_c15_flag", "liubei_c15_left"];
     if (c15Ids.indexOf(endingId) !== -1) return "這一季收到呢度。城池沒有易手。";
+    if (endingId === "liubei_c20_death") return "退守之後，病沒有好。一統沒有成。";
+    if (endingId === "liubei_c20_unify") return "天下收到一處。";
     if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
       return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
     }
@@ -1566,11 +1568,20 @@
   paintScenes([
     "c13_sun", "c13_layout",
     "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold",
-    "c15_open", "c15_rumor", "c15_price", "c15_choice", "c15_zhuge_break", "c15_settle"
+    "c15_open", "c15_rumor", "c15_price", "c15_choice", "c15_zhuge_break", "c15_settle",
+    "c16_open", "c16_axis", "c16_keep", "c16_counter", "c16_staff", "c16_settle",
+    "c17_open", "c17_doors", "c17_east", "c17_stay", "c17_fork", "c17_canon", "c17_change",
+    "c18_canon_settle",
+    "c19_canon_open", "c19_three", "c19_lose_jing", "c19_canon_settle",
+    "c19_change_open", "c19_sun", "c19_sun_won", "c19_zhuge_wu", "c19_change_settle",
+    "c20_canon_open", "c20_wu_fail", "c20_death", "c20_change_open", "c20_unify"
   ], "lingling");
   paintScenes(["c12_north"], "wancheng");
   paintScenes(["c12_north_camp"], "fancheng");
   paintScenes(["c14_probe"], "linjiang");
+  paintScenes(["c16_north", "c17_north"], "fancheng");
+  paintScenes(["c16_west", "c17_west", "c18_canon_open", "c18_shu"], "linjiang");
+  paintScenes(["c18_change_open", "c18_wei", "c18_wan", "c18_change_settle"], "wancheng");
   paintScenes(["pb_downriver"], "chibi");
   paintScenes(["pb_fan_road"], "xinye");
   paintScenes(["pb_fan_wall", "pb_fan_market"], "fancheng");
@@ -1587,7 +1598,7 @@
       var hostScene = state && (state.sceneAtId || state.resumeEventId);
       if (hostScene && SCENE_BG[hostScene]) id = hostScene;
     }
-    if (id === "c12_north_camp" && state && state.flags && state.flags.indexOf("peeked_wancheng") !== -1) {
+    if ((id === "c12_north_camp" || id === "c16_north") && state && state.flags && state.flags.indexOf("peeked_wancheng") !== -1) {
       return "wancheng";
     }
     return (id && SCENE_BG[id]) || "";
