@@ -3162,7 +3162,10 @@
     liubei_city_c14_wu_pause: "c15_open",
     liubei_city_c14_west_gate: "c15_open",
     liubei_city_c14_alone_probe: "c15_open",
-    liubei_city_c14_back_pressed: "c15_open"
+    liubei_city_c14_back_pressed: "c15_open",
+    liubei_c15_price: "c16_open",
+    liubei_c15_flag: "c16_open",
+    liubei_c15_left: "c16_open"
   };
 
   var ENTRY_FLAGS = {
