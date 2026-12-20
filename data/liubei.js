@@ -625,7 +625,7 @@
       { stage: 24, name: "宛城", heldName: "帶城宛城", startEventId: "c18_change_open", here: "wancheng" },
       { stage: 25, name: "三分", heldName: "帶城三分", startEventId: "c19_canon_open", here: "jiangling" },
       { stage: 26, name: "東邊這一仗", heldName: "帶城東仗", startEventId: "c19_change_open", here: "jiangling" },
-      { stage: 27, name: "退守", heldName: "帶城退守", startEventId: "c20_canon_open", here: "jiangling" },
+      { stage: 27, name: "失地之後", heldName: "帶城失地之後", startEventId: "c20_canon_open", here: "jiangling" },
       { stage: 28, name: "一統", heldName: "帶城一統", startEventId: "c20_change_open", here: "jiangling" }
     ],
     bios: {

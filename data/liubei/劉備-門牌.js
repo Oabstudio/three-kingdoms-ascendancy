@@ -136,7 +136,6 @@
     },
     {
       id: "c17_canon",
-      pass: true,
       stage: 22,
       year: 209,
       character: "劉備",
@@ -152,7 +151,6 @@
     },
     {
       id: "c17_change",
-      pass: true,
       stage: 22,
       year: 209,
       character: "劉備",

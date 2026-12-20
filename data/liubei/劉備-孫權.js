@@ -80,7 +80,6 @@
     },
     {
       id: "c19_change_settle",
-      pass: true,
       stage: 26,
       year: 209,
       character: "劉備",

@@ -7,7 +7,6 @@
   kit.registerEvents([
     {
       id: "c20_canon_open",
-      pass: true,
       stage: 27,
       year: 209,
       character: "劉備",

@@ -163,10 +163,10 @@
       hereIf: jingHere,
       dialogue: "半步已定。門口、前哨、南門，再認一次。",
       append: [
-        { has: ["龐統"], text: "\n" + gossip },
-        { has: ["法正"], lacks: ["龐統"], text: "\n" + gossip },
-        { has: ["黃忠"], lacks: ["龐統", "法正"], text: "\n" + gossip },
-        { has: ["魏延"], lacks: ["龐統", "法正", "黃忠"], text: "\n" + gossip },
+        { hasFlags: ["zhuge_to_wu"], has: ["龐統"], text: "\n" + gossip },
+        { hasFlags: ["zhuge_to_wu"], has: ["法正"], lacks: ["龐統"], text: "\n" + gossip },
+        { hasFlags: ["zhuge_to_wu"], has: ["黃忠"], lacks: ["龐統", "法正"], text: "\n" + gossip },
+        { hasFlags: ["zhuge_to_wu"], has: ["魏延"], lacks: ["龐統", "法正", "黃忠"], text: "\n" + gossip },
         { hasFlags: ["roster_huang"], has: ["黃忠"], text: "\n黃忠：「城我守。西行或北望，不是所有刀都要離開門口。」\n劉備：「門口交給你。」" },
         { hasFlags: ["roster_weiyan"], has: ["魏延"], text: "\n魏延：「前哨我願先。只是今日說的是半步，我聽令。」" },
         { hasFlags: ["weiyan_held_back"], lacksFlags: ["roster_weiyan"], text: "\n魏延仍在副伍。他請的位置，今日只再問一句，不改他的列。" },
@@ -180,7 +180,6 @@
     },
     {
       id: "c16_settle",
-      pass: true,
       stage: 21,
       year: 209,
       character: "劉備",

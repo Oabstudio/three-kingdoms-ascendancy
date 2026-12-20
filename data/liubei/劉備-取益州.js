@@ -46,7 +46,6 @@
     },
     {
       id: "c18_canon_settle",
-      pass: true,
       stage: 23,
       year: 209,
       character: "劉備",
