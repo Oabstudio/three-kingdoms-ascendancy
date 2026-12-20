@@ -208,6 +208,8 @@
   var c15Stay = { id: "liubei_c15_price", category: "path", title: "這一季的價", epithet: "城池沒有易手", desc: "這一季的價，有人接了，有人頂了。城池沒有易手。下一程，才輪到望北或望西。" };
   var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
   var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
+  var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仍是分開的", desc: "退守之後，劉備病了。病沒有好。他死了。天下仍是分開的。一統，沒有成。" };
+  var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也敗了。天下，收到一處。" };
   c15Stay.alts = [
     { flags: ["zhuge_left_liu"], id: "liubei_c15_left" },
     { flags: ["zhuge_to_wu"], id: "liubei_c15_flag" }
@@ -616,7 +618,15 @@
       { stage: 17, name: "借荊立基", heldName: "帶城借荊", displayChapter: 12, startEventId: "c12_open_win", here: "jiangxia" },
       { stage: 18, name: "荊南佈局", heldName: "帶城佈局", displayChapter: 13, startEventId: "c13_open", here: "jiangling" },
       { stage: 19, name: "入蜀前奏", heldName: "帶城西望", displayChapter: 14, startEventId: "c14_open", here: "jiangling" },
-      { stage: 20, name: "東鄰要價", heldName: "帶城要價", startEventId: "c15_open", here: "jiangling" }
+      { stage: 20, name: "東鄰要價", heldName: "帶城要價", startEventId: "c15_open", here: "jiangling" },
+      { stage: 21, name: "半步", heldName: "帶城半步", startEventId: "c16_open", here: "jiangling" },
+      { stage: 22, name: "門牌", heldName: "帶城門牌", startEventId: "c17_open", here: "jiangling" },
+      { stage: 23, name: "取益州", heldName: "帶城取益州", startEventId: "c18_canon_open", here: "linjiang" },
+      { stage: 24, name: "宛城", heldName: "帶城宛城", startEventId: "c18_change_open", here: "wancheng" },
+      { stage: 25, name: "三分", heldName: "帶城三分", startEventId: "c19_canon_open", here: "jiangling" },
+      { stage: 26, name: "東邊這一仗", heldName: "帶城東仗", startEventId: "c19_change_open", here: "jiangling" },
+      { stage: 27, name: "失地之後", heldName: "帶城失地之後", startEventId: "c20_canon_open", here: "jiangling" },
+      { stage: 28, name: "一統", heldName: "帶城一統", startEventId: "c20_change_open", here: "jiangling" }
     ],
     bios: {
       "劉備": { name: "劉備", role: "主公", portrait: "assets/portraits/劉備.webp" },
@@ -642,7 +652,8 @@
       "孫權": { name: "孫權", role: "主公", portrait: "assets/portraits/孫權.webp" },
       "曹操": { name: "曹操", role: "主公", portrait: "assets/portraits/曹操.webp" },
       "黃忠": { name: "黃忠", role: "武將", portrait: "assets/portraits/黃忠.webp", birthplace: "不詳", background: "長沙方向來見的老將。荊南郡城易主之後，願意把刀橫過嚟。弓馬仍在，語短，不亢。", personality: "語短。城在，弓在。" },
-      "魏延": { name: "魏延", role: "武將", portrait: "assets/portraits/魏延.webp", birthplace: "不詳", background: "自荊南郡兵中出列。眼亮、語急，求一個能戰的位置。", personality: "語急。給路就開。" }
+      "魏延": { name: "魏延", role: "武將", portrait: "assets/portraits/魏延.webp", birthplace: "不詳", background: "自荊南郡兵中出列。眼亮、語急，求一個能戰的位置。", personality: "語急。給路就開。" },
+      "費櫪": { name: "費櫪", role: "船工", background: "江陵碼頭上的人。", personality: "話少。" }
     },
     extremeEndings: {
       army_0: army0,
@@ -716,7 +727,9 @@
       tagged(cityC14Back, "帶城腹背"),
       tagged(c15Stay, "這一季的價"),
       tagged(c15Flag, "旗號換了"),
-      tagged(c15Left, "臥龍旗號")
+      tagged(c15Left, "臥龍旗號"),
+      tagged(c20Death, "未能一統"),
+      tagged(c20Unify, "天下一統")
     ],
     events: [],
     scriptBeats: [
@@ -1048,7 +1061,45 @@
     "c15_price",
     "c15_choice",
     "c15_zhuge_break",
-    "c15_settle"
+    "c15_settle",
+    "c16_open",
+    "c16_axis",
+    "c16_north",
+    "c16_west",
+    "c16_keep",
+    "c16_counter",
+    "c16_staff",
+    "c16_settle",
+    "c17_open",
+    "c17_doors",
+    "c17_west",
+    "c17_north",
+    "c17_east",
+    "c17_stay",
+    "c17_fork",
+    "c17_canon",
+    "c17_change",
+    "c18_canon_open",
+    "c18_shu",
+    "c18_canon_settle",
+    "c18_change_open",
+    "c18_wei",
+    "c18_wan",
+    "c18_change_settle",
+    "c19_canon_open",
+    "c19_three",
+    "c19_lose_jing",
+    "c19_canon_settle",
+    "c19_change_open",
+    "c19_sun",
+    "c19_sun_won",
+    "c19_zhuge_wu",
+    "c19_change_settle",
+    "c20_canon_open",
+    "c20_wu_fail",
+    "c20_death",
+    "c20_change_open",
+    "c20_unify"
   ];
   var eventById = {};
   var eventOrderIndex = {};
