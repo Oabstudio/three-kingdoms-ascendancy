@@ -189,7 +189,7 @@
   var jlFeiLeave = { id: "liubei_jl_fei_leave", category: "path", title: "城在人走", epithet: "城守住咗，細佬卻不再回頭", desc: "江陵你守住，東吳未必破門。張飛終於離開城門，不再入你帳，亦不再在這支軍裡。當日十萬人嗰一筆，冇因為你佔住城就勾銷，而家連人亦冇留下。結拜到此已盡。城還在，只係帳裡再冇細佬。", setHere: "jiangling", removeRoster: ["張飛"] };
   var jlWuxiStill = { id: "liubei_jl_wuxi_still", category: "path", title: "武陵一山之隔", epithet: "五溪記仇未消，江陵獨自守", desc: "沙摩柯冇回來。武陵不歸你，五溪記仇未消。你擋過東吳一程，江陵還在，山界嗰一側卻始終唔係自己人。你在江陵做一邊嘅主，背後是一層未合嘅傷口。", setHere: "jiangling", setControl: { wuling: "man" } };
   var jlWuxiEase = { id: "liubei_jl_wuxi_ease", category: "path", title: "記仇未消，刀暫時未出", epithet: "倉搶過，鹽同鐵先送返一截", desc: "你冇當五溪已經算完。鹽鐵送上山，沙摩柯冇立刻回來，武陵亦冇歸你。可係山路暫時冇夜襲。江陵你守住，東吳亦未破門。記仇未消，刀暫時未出。", setHere: "jiangling", setControl: { wuling: "man" } };
-  var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你嘅。你曾斷過曹操嘅後路，亦同東吳翻過臉，而家連腳下呢座城都冇了。武陵若本就不歸你，山亦唔係退路", setControl: { jiangling: "sun" } };
+  var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你嘅。你曾斷過曹操嘅後路，亦同東吳翻過臉，而家連腳下呢座城都冇了。武陵若本就不歸你，山亦唔係退路；若武陵仍在，你也只是從一座守不住的城向外走。", setControl: { jiangling: "sun" } };
   var c14West = { id: "liubei_c14_west_gate", category: "path", title: "西望門開", epithet: "峽口外見門，未入先留一縫", desc: "你冇攻入益州。遣使問峽，來得門檻嘅形狀。荊上有基，或東邊暫緩，令你敢將「西望」寫進帳冊。成都仍遠，劉璋嘅城門未因你呢一眼而開。前奏到呢度為止，成都仲係遠。" };
   var c14Hold = { id: "liubei_c14_hold_jing", category: "path", title: "守荊不西", epithet: "西風入耳，腳仍在荊", desc: "你收下西面嘅議論，冇遣大隊問峽。荊南或眼前城嘅佈局繼續，降將與鄰聲留在本章之後嘅日子裡慢慢熬。入蜀未開篇。你選嘅是厚基，唔係捷徑。" };
   var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望冇在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有嘅只是把刀放低一寸嘅時間。" };

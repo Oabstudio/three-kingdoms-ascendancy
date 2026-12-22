@@ -26,7 +26,7 @@
           }
         },
         setControl: { chibi: "contested" },
-        dialogue: "赤壁水面塞滿晒船。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算，",
+        dialogue: "赤壁水面塞滿晒船。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算，唔好到時改口。",
         choices: [
           opt("放火燒連環", { army: -800, food: -2, prestige: 2 }, "p10_fire", { flags: ["opened_fire"], hardLine: "food" }),
           opt("正面打水戰", { army: -1500, people: -1, prestige: 1 }, "p10_melee", { flags: ["opened_melee"], hardLine: "food" }),
