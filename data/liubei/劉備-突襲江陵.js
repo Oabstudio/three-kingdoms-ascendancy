@@ -28,7 +28,7 @@
         ],
         dialogue: "探子返嚟報信，話曹操已經佔咗江陵，大軍順住水流向東落，同周瑜喺赤壁對峙緊。你引開主力嗰隊人，依家得返啲敗仗消息。",
         append: [
-          { hasFlags: ["chibi_wu_won_offscreen"], text: "離線軍情已經早一步送到：東吳打贏咗赤壁，大勝帳目喺柴桑度，而你唔喺嗰批船上面。" }
+          { hasFlags: ["chibi_wu_won_offscreen"], text: "離線軍情已經早一步送到：東吳打贏咗赤壁，而你唔喺嗰批船上面。" }
         ],
         choices: [
           opt("由武陵殺出，直取江陵", { army: -500, food: -1 }, "p13_fall", { flags: ["struck_jiangling"] }),

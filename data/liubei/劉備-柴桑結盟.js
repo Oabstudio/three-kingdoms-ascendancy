@@ -22,7 +22,7 @@
         year: 208,
         character: "劉備",
         title: "出江之前",
-        dialogue: "天光你就上江，新野支旗留喺城頭，赤壁嗰邊照住周瑜啲船行。座城你守住咗，但呢場火依然係佢放嘅火。",
+        dialogue: "天光你就上江，新野支旗留喺城頭，赤壁嗰邊照住周瑜啲船行。座城你守住咗，但呢場火仲係係佢放嘅火。",
         choices: [
           opt("寫定軍令，天光開船", { army: 100, prestige: 1, food: -1 }, null, { flags: ["orders_set"] }),
           opt("叫人看風向", { prestige: 2, food: -1 }, null, { flags: ["watched_wind"] }),

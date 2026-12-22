@@ -1574,7 +1574,7 @@
     "c18_canon_settle",
     "c19_canon_open", "c19_three", "c19_lose_jing", "c19_canon_settle",
     "c19_change_open", "c19_sun", "c19_sun_won", "c19_zhuge_wu", "c19_change_settle",
-    "c20_canon_open", "c20_wu_fail", "c20_death", "c20_change_open", "c20_unify"
+    "c20_canon_open", "c20_wu_march", "c20_wu_fail", "c20_retreat", "c20_death", "c20_change_open", "c20_unify"
   ], "lingling");
   paintScenes(["c12_north"], "wancheng");
   paintScenes(["c12_north_camp"], "fancheng");

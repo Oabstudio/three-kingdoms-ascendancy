@@ -35,13 +35,13 @@
       title: "地到手",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "地有了說法。城牆換旗之後，人未齊，鄰未安。降將在觀望，舊吏兩頭看，東吳在聽風聲，北邊餘波未盡。帳裡若還有缺口，張飛不在，或五溪記仇，就更要趁早佈置。這一章不談入川。先問：人收不收，鄰穩不穩。",
+      dialogue: "地有了說法。城牆換旗之後，人未齊，鄰未安。降將在觀望，舊吏兩頭看，東吳在聽風聲，北邊餘波未盡。帳裡若還有缺口，張飛唔喺，或五溪記仇，就更要趁早佈置。呢一章不談入川。先問：人收不收，鄰穩不穩。",
       append: [
-        { hasFlags: ["jingnan_base"], text: "長沙、桂陽、零陵初定。倉要清，兵要編，城門要自己的人。" },
-        { hasFlags: ["debt_to_wu"], text: "脚下有一截是借來的。東吳的眼，比地圖更近。" },
+        { hasFlags: ["jingnan_base"], text: "長沙、桂陽、零陵初定。倉要清，兵要編，城門要自己嘅人。" },
+        { hasFlags: ["debt_to_wu"], text: "脚下有一截是借來嘅。東吳嘅眼，比地圖更近。" },
         { hasFlags: ["only_hold"], text: "未取三郡，佈局就在眼前城裡做——更窄，亦更易看清裂縫。" },
         { hasFlags: ["north_peek_done"], text: "北窺過一程，來投者未安插完。孫劉兩邊都更忌你手長。" },
-        { hasFlags: ["held_cao_hostage"], text: "營中人質仍在。每道軍令，都像隔住一條繩寫。" },
+        { hasFlags: ["held_cao_hostage"], text: "營中人質仲喺。每道軍令，都像隔住一條繩寫。" },
         { hasFlags: ["borrowed_arrows"], text: "草船舊事仍被人提起——有時是敬，有時是酸。" }
       ],
       choices: [
@@ -58,10 +58,10 @@
       character: "劉備",
       title: "降與吏",
       hereIf: jingHere,
-      dialogue: "案上兩份冊：願降的將，觀望的吏。收，兵力同威望都會長，東吳亦會側目。赦，城裡人心稍定，刀口卻可能藏刺。嚴，殺一儆百，民心同降意都可能冷。你要的是佈置，不是屠城之後的空衙門。",
+      dialogue: "案上兩份冊：願降嘅將，觀望嘅吏。收，兵力同威望都會長，東吳亦會側目。赦，城裡人心稍定，刀口卻可能藏刺。嚴，殺一儆百，民心同降意都可能冷。你要嘅是佈置，唔係屠城之後嘅空衙門。",
       append: [
         { hasAny: ["north_defectors", "cao_slain", "cao_caught"], text: "北軍舊部與荊州舊吏來投更密。收編增手，亦增忌。" },
-        { hasFlags: ["jingnan_letter"], text: "先下過招降書的城，冊上名字齊整些。" },
+        { hasFlags: ["jingnan_letter"], text: "先下過招降書嘅城，冊上名字齊整些。" },
         { hasFlags: ["c12_from_broke"], text: "無盟之主收人，降者會問：你能護得住幾日。" }
       ],
       choices: [
@@ -90,11 +90,11 @@
       title: "郡將來見",
       hereIf: jingHere,
       introduce: ["黃忠", "魏延"],
-      dialogue: "長沙方向來了老將黃忠。弓馬仍在，話短，不卑不亢。另有魏延從郡兵裡出列，眼亮，話急，求一個能打仗的位置。兩人不是把南郡故事裡的傳奇搬過來，是荊南郡城換了主之後，願意把刀橫過來的人。收、定、放，仍是你的令。",
+      dialogue: "長沙方向來了老將黃忠。弓馬仲喺，話短，不卑不亢。另有魏延從郡兵裡出列，眼亮，話急，求一個能打仗嘅位置。兩人唔係將南郡故事裡嘅傳奇搬過來，是荊南郡城換了主之後，願意把刀橫過來嘅人。收、定、放，仍是你嘅令。",
       append: [
         { hasFlags: ["accepted_defectors"], text: "你既已定收降，二人出列更順。" },
-        { hasFlags: ["harsh_purge"], text: "嚴查之後，來見的人更少、更慎。黃忠仍來；魏延仍敢出聲。" },
-        { hasFlags: ["pardoned_watch"], text: "赦而不重用的風聲在外。二人來，是試你是否只赦空話。" }
+        { hasFlags: ["harsh_purge"], text: "嚴查之後，來見嘅人更少、更慎。黃忠仍來；魏延仍敢出聲。" },
+        { hasFlags: ["pardoned_watch"], text: "赦而不重用嘅風聲在外。二人來，是試你是否只赦空話。" }
       ],
       choices: [
         opt("收黃忠守城，魏延作先行。兩把刀入列，郡城有人。", { army: 300, prestige: 1 }, null, {
@@ -127,19 +127,19 @@
         { has: ["張飛"], character: "張飛" },
         { character: "劉備" }
       ],
-      dialogue: "有人回報南門舊處。或者他在鄰縣短駐，或者只留一句話在門環上。當日用十萬人做餌那一筆，城守住了亦未勾銷。你若去見，舊帳仍在桌上。你若修一封短書，他可能回半步，不會當眾認錯。可以歸隊，不能當那筆帳沒有發生。",
+      dialogue: "有人回報南門舊處。或者他在鄰縣短駐，或者只留一句話在門環上。當日用十萬人做餌嗰一筆，城守住了亦未勾銷。你若去見，舊帳仲喺桌上。你若修一封短書，他可能回半步，唔會當眾認錯。可以歸隊，唔可以當那筆帳冇發生。",
       append: [
-        { hasAny: ["c12_via_fei"], lacks: ["張飛"], text: "人不在花名冊裡。要歸，係重新入列，不是從未離開。" },
+        { hasAny: ["c12_via_fei"], lacks: ["張飛"], text: "人唔喺花名冊裡。要歸，係重新入列，唔係從未離開。" },
         { hasFlags: ["fei_estranged"], has: ["張飛"], text: "人在城裡，唔入你帳。南門那兩步，你曾經走過或沒走過，他都記得。" },
         { hasFlags: ["ignored_fei"], text: "你曾由得他。由得，有時比罵更刺。" },
-        { hasAny: ["went_to_fei", "gave_fei_gate"], text: "你去過南門，或把門交過他。半步曾經有過——今日可以再半步。" }
+        { hasAny: ["went_to_fei", "gave_fei_gate"], text: "你去過南門，或將門交過他。半步曾經有過——今日可以再半步。" }
       ],
       choices: [
         opt("親自去見，不提勾帳，只問他還認不認這支軍。舊帳仍在，他或回半步。", {}, "c13_fei_back", {
           flags: ["fei_met_again", "fei_half_reconcile"],
           afterLine: { who: "劉備", text: "帳我唔提勾。我只問——仲行不行。" }
         }),
-        opt("修一封短書，約他城外一敘。他或回半步，不會當眾認錯。", {}, "c13_fei_back", {
+        opt("修一封短書，約他城外一敘。他或回半步，唔會當眾認錯。", {}, "c13_fei_back", {
           flags: ["fei_letter", "fei_half_reconcile"],
           afterLine: { who: "劉備", text: "字短。路，留給他揀。" }
         }),
@@ -157,7 +157,7 @@
       character: "張飛",
       title: "半步",
       hereIf: jingHere,
-      dialogue: "他來了。或者人到，或者只回兩行字，由人帶來。矛拄在地上，眼仍紅。「大哥要我歸隊，我可以歸。當日那筆，我不當沒有發生。」聲音不高，卻把結拜二字壓在舊帳下面。歸隊是再拿刀，不是重讀桃園。",
+      dialogue: "他來了。或者人到，或者只回兩行字，由人帶來。矛拄在地上，眼仍紅。「大哥要我歸隊，我可以歸。當日那筆，我不當冇發生。」聲音不高，卻將結拜二字壓在舊帳下面。歸隊是再拿刀，唔係重讀桃園。",
       choices: [
         opt("准他歸隊，舊帳並記，不當眾翻。刀回來，桃園不重讀。", {}, null, {
           flags: ["fei_returned", "fei_old_debt"],
@@ -191,10 +191,10 @@
         { has: ["沙摩柯"], character: "沙摩柯" },
         { character: "劉備" }
       ],
-      dialogue: "武陵方向來了山裡的消息。記仇未消。鹽鐵若再送，刀可以再晚出一截。若設防斷路，山裡會把你當成下一刀的對象。山寨裡有人想反吳，亦有人想反劉。你搶過倉，或者送過鹽鐵。今日再問一次，不是重寫結拜，是問夜路平不平。",
+      dialogue: "武陵方向來了山裡嘅消息。記仇未消。鹽鐵若再送，刀可以再晚出一截。若設防斷路，山裡會將你當成下一刀嘅對象。山寨裡有人想反吳，亦有人想反劉。你搶過倉，或者送過鹽鐵。今日再問一次，唔係重寫結拜，是問夜路平不平。",
       append: [
         { hasFlags: ["gift_wuxi"], text: "鹽鐵送過。刀暫時未出過——再送，是續；唔送，是停。" },
-        { hasFlags: ["robbed_tribe"], lacksFlags: ["gift_wuxi"], text: "一山之隔。夜襲的影子還在探子口中。" },
+        { hasFlags: ["robbed_tribe"], lacksFlags: ["gift_wuxi"], text: "一山之隔。夜襲嘅影子還在探子口中。" },
         { hasAny: ["fei_estranged", "ignored_fei", "fei_left_aside", "fei_gate_only", "c12_via_fei"], text: "帳裡缺口未全補。山界再裂，你左右都緊。" }
       ],
       choices: [
@@ -219,13 +219,13 @@
       character: "魯肅",
       title: "鄰聲",
       hereIf: jingHere,
-      dialogue: "東面來了消息。或者質問荊南換了旗，或者催你還借地，或者冷冷賀你北窺得手。有的線紙上仍寫著盟，有的線城頭早已沒有盟。你之前取了長沙、桂陽、零陵，或者欠債、收人、北窺、留人質，每一項都加一把柴。白熱不是破口大罵，是回書更短，巡船更近。",
+      dialogue: "東面來了消息。或者質問荊南換了旗，或者催你還借地，或者冷冷賀你北窺得手。有嘅線紙上仍寫著盟，有嘅線城頭早已冇盟。你之前取了長沙、桂陽、零陵，或者欠債、收人、北窺、留人質，每一項都加一將柴。白熱唔係破口大罵，是回書更短，巡船更近。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "回書第一句就問還期。" },
         { hasFlags: ["jingnan_base"], text: "對方不認你自取為「無主之地」。" },
         { hasFlags: ["north_peek_done"], text: "賀詞像刀：恭喜北進——下一句是問你還認不認江東。" },
-        { hasFlags: ["c12_from_broke"], text: "無盟。來聲不是勸，是壓。" },
-        { hasFlags: ["accepted_defectors", "north_peek_done"], text: "巡船已近岸。白熱，就在今夜的燈距裡。" }
+        { hasFlags: ["c12_from_broke"], text: "無盟。來聲唔係勸，是壓。" },
+        { hasFlags: ["accepted_defectors", "north_peek_done"], text: "巡船已近岸。白熱，就在今夜嘅燈距裡。" }
       ],
       choices: [
         opt("回書軟中帶硬：願一齊拒北軍，地界可以再談。刀先對外。", {}, "c13_layout", {
@@ -251,7 +251,7 @@
       title: "佈局收束",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "人同鄰，這一輪有了說法。降將或者在冊，或者仍在看。張飛或者歸了半步，或者仍缺。五溪或者路平，或者封了路。東吳或者肯談，或者已經白熱。這一輪會跟你進入入蜀前奏，分成三樣：穩、內裡有裂、同東吳白熱。西面的門尚未開。帳角談入蜀，不能再當風聲打發。",
+      dialogue: "人同鄰，呢一輪有了說法。降將或者在冊，或者仲喺看。張飛或者歸了半步，或者仍缺。五溪或者路平，或者封了路。東吳或者肯談，或者已經白熱。呢一輪會跟你進入入蜀前奏，分成三樣：穩、內裡有裂、同東吳白熱。西面嘅門尚未開。帳角談入蜀，唔可以再當風聲打發。",
       append: [
         { hasFlags: ["fei_returned"], lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean"], text: "佈局大致穩。可以談西望。" },
         { lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean", "fei_estranged", "ignored_fei", "c12_via_fei", "fei_returned"], text: "佈局大致穩。可以談西望。" },
@@ -267,7 +267,7 @@
           flags: ["layout_rift"],
           clear: ["layout_stable", "layout_hot"]
         }),
-        opt("當孫劉已經白熱，入蜀只當拆開這個局的想頭。先望西，人未走。", {}, "c14_open", {
+        opt("當孫劉已經白熱，入蜀只當拆開呢個局的想頭。先望西，人未走。", {}, "c14_open", {
           flags: ["sun_liu_hot", "layout_hot"],
           clear: ["layout_stable", "layout_rift"],
           afterLine: { who: "劉備", text: "東邊熱。西邊——先望，未走。" }

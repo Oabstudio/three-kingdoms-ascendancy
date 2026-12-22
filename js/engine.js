@@ -2260,7 +2260,7 @@
     if (living("諸葛亮") && state.fallen.indexOf("諸葛亮") === -1) return;
     view.character = "劉備";
     view.title = "軍報";
-    view.dialogue = "軍報傳到：東吳拜軍師。來人說，那位先前未入你帳的臥龍，已在江東受了印。";
+    view.dialogue = "軍報傳到：東吳拜軍師。來人說，那位先前未入你帳嘅臥龍，已在江東受了印。";
     view.choices = [{
       text: "收下軍報",
       effect: {},

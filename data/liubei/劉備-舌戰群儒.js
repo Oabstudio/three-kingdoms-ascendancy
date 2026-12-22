@@ -22,7 +22,7 @@
         face: "sun",
         character: "孫權",
         title: "孫權看你個旗",
-        dialogue: "孫權拔劍之前望咗你支旗一眼，見新野仲喺度，佢先肯同你結盟。赤壁嗰邊，啲船依然係周瑜話事。",
+        dialogue: "孫權拔劍之前望咗你支旗一眼，見新野仲喺度，佢先肯同你結盟。赤壁嗰邊，啲船仲係係周瑜話事。",
         choices: [
           opt("聯盟定咗，新野出糧、江東出船", { army: 300, prestige: 2, food: 1 }, null, { flags: ["alliance_sun"] }),
           opt("只借船，城你自己守", { army: 400, prestige: 1, food: -1 }, null, { flags: ["borrowed_troops"], hardLine: "people" }),
