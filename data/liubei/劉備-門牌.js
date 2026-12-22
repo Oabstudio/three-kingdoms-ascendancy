@@ -25,10 +25,10 @@
         { lacksFlags: ["west_gate_open"], hasAny: northPeek, text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線。今日把北、東，收成下一程的門。" },
         { hasFlags: ["west_gate_open"], lacksFlags: northPeek, text: "門牌擺出來了。上一程只走了半步。北邊沒有望過。今日把西、東，收成下一程的門。" },
         { lacksFlags: ["west_gate_open", "north_peek_done", "peeked_wancheng", "peeked_fancheng"], text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線，北邊也沒有望過。今日擺出來的，是東邊，或三向都不揭。" },
-        { text: "\n「門可以揭。腳，未跨。」" }
+        { text: "\n劉備：「門可以揭。腳，還未跨。」" }
       ],
       choices: [
-        opt("門牌在前。先看點解收。", {}, "c17_doors")
+        opt("門牌在前。先看點收。", {}, "c17_doors")
       ]
     },
     {
@@ -133,7 +133,7 @@
       character: "劉備",
       title: "下一程分開",
       hereIf: jingHere,
-      dialogue: "門牌已定。下一程點解走，要在呢度分開。",
+      dialogue: "門牌已定。下一程點走，要在呢度分開。",
       choices: [
         opt("照門牌所指，走正史。", {}, "c17_canon", { flags: ["c17_canon"] }),
         opt("不把三分當終局。離開正史。", {}, "c17_change", { flags: ["c17_change"] })

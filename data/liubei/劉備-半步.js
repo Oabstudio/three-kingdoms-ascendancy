@@ -136,7 +136,7 @@
         { lacksFlags: ["borrowed_jing", "debt_to_wu", "west_han"], text: "\n書不開戰。它只將你剛定嘅半步，說成走不乾淨。" },
         { hasFlags: ["zhuge_refused"], text: "\n書裡不提舊帳中嘅稱呼，像一個從未入你帳嘅人在隔江落筆。" },
         { hasFlags: ["zhuge_left_liu"], text: "\n書裡嘅用詞，像熟悉你帳中舊路嘅人。" },
-        { text: "\n東邊呢一下，唔係開戰。是將你剛定嘅半步，按回你從前順手嘅那條路。你點解接？" }
+        { text: "\n東邊呢一下，唔係開戰。是將你剛定嘅半步，按回你從前順手嘅那條路。你點接？" }
       ],
       choices: [
         opt("先停住，看他逼的是哪一頭。", {}, "c16_staff", {

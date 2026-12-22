@@ -192,7 +192,7 @@
   var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你嘅。你曾斷過曹操嘅後路，亦同東吳翻過臉，而家連腳下呢座城都冇了。武陵若本就不歸你，山亦唔係退路", setControl: { jiangling: "sun" } };
   var c14West = { id: "liubei_c14_west_gate", category: "path", title: "西望門開", epithet: "峽口外見門，未入先留一縫", desc: "你冇攻入益州。遣使問峽，來得門檻嘅形狀。荊上有基，或東邊暫緩，令你敢將「西望」寫進帳冊。成都仍遠，劉璋嘅城門未因你呢一眼而開。前奏到呢度為止，成都仲係遠。" };
   var c14Hold = { id: "liubei_c14_hold_jing", category: "path", title: "守荊不西", epithet: "西風入耳，腳仍在荊", desc: "你收下西面嘅議論，冇遣大隊問峽。荊南或眼前城嘅佈局繼續，降將與鄰聲留在本章之後嘅日子裡慢慢熬。入蜀未開篇。你選嘅是厚基，唔係捷徑。" };
-  var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望冇在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有嘅只是將刀放低一寸嘅時間。" };
+  var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望冇在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有嘅只是把刀放低一寸嘅時間。" };
   var c14Alone = { id: "liubei_c14_alone_probe", category: "path", title: "孤軍探蜀", epithet: "無伴問峽，路瘦仍標在圖", desc: "你少帶人，止於峽口外見。無東吳旗在側，回報瘦，路卻標進自己圖裡。益州腹地未入，成都未望見城磚。前奏以探路收束——孤軍二字，既是無奈，亦是決心。" };
   var c14Back = { id: "liubei_c14_back_pressed", category: "path", title: "腹背未解", epithet: "西面記下，身後仍熱", desc: "你望過西面，或只聽過風聲，卻承認腹背未解——東鄰仍熱，或內裂未消，或山界不友善。西望冇寫成開門，只寫成警惕。荊還在手上；入蜀呢條路，暫時未開。" };
   var cityC14West = { id: "liubei_city_c14_west_gate", category: "path", title: "西望門開·新野仲在", epithet: "峽口外見門，未入先留一縫", desc: c14West.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
@@ -829,7 +829,7 @@
         year: 208,
         character: "諸葛亮",
         title: "歸帳",
-        dialogue: "諸葛亮行入營帳，收埋將扇：「江夏個糧倉我執理過一轉，應該帶走啲米，我帶返入營帳。」",
+        dialogue: "諸葛亮行入營帳，收埋把扇：「江夏個糧倉我執理過一轉，應該帶走啲米，我帶返入營帳。」",
         beatResolve: { effect: { food: 2 }, rejoin: "諸葛亮", flags: ["zhuge_returned"] },
         choices: []
       },

@@ -30,7 +30,7 @@
       title: "荊能否撐到西",
       hereIf: jingHere,
       voice: openVoice,
-      dialogue: "西面有消息：益州牧個門關咗好耐，峽口外面另有盤棋。今朝要先問：荊州頂唔頂得住你向西望一眼。地穩，西望就係開門",
+      dialogue: "西面有消息：益州牧個門關咗好耐，峽口外面另有盤棋。今朝要先問：荊州頂唔頂得住你向西望一眼。地穩，西望就係開門；地裂，西望就像逃走。東吳熱不熱、張飛在不在、五溪出不出刀，都會卡住你。入蜀的正文還沒寫。這一章只問你想怎樣。",
       append: [
         { hasAny: ["layout_stable", "jingnan_base"], text: "荊南有基，帳裡大致齊。西望，像有路。" },
         { hasAny: ["layout_rift", "fei_left_aside", "fei_old_debt"], text: "裂縫還在。西行之前，要承認自己帶著傷。" },
@@ -111,7 +111,7 @@
       character: "魯肅",
       title: "聯吳暫緩",
       hereIf: jingHere,
-      dialogue: "書信再向東送。你提出將摩擦暫緩：或者認一截還期，或者約好一齊拒北軍、巡船暫時不壓岸，或者答應短期內不北窺。回書若肯，東邊嘅船會退遠一截。若不肯，你仍要決定：改守荊，還是硬去西望。暫緩唔係重結舊盟，是將刀放低一寸。",
+      dialogue: "書信再向東送。你提出將摩擦暫緩：或者認一截還期，或者約好一齊拒北軍、巡船暫時不壓岸，或者答應短期內不北窺。回書若肯，東邊嘅船會退遠一截。若不肯，你仍要決定：改守荊，還是硬去西望。暫緩唔係重結舊盟，是把刀放低一寸。",
       append: [
         { hasFlags: ["debt_to_wu"], text: "對方以還期為第一條件。" },
         { hasFlags: ["c12_from_broke"], text: "無盟。暫緩寫在新紙上，舊紙撕痕仲喺。" },
@@ -172,7 +172,7 @@
       append: [
         { hasAny: ["layout_stable", "jingnan_base", "wu_paused"], text: "門開了一線。未入，已算開。" },
         { hasFlags: ["chose_alone_probe"], text: "孤軍探過。門未闊開，路卻標在你自己圖上。" },
-        { hasAny: ["sun_liu_hot", "layout_rift", "wuxi_anti_liu_lean"], text: "腹背未解。西望像將刀，亦像將火——收在前奏，已經燙手。" },
+        { hasAny: ["sun_liu_hot", "layout_rift", "wuxi_anti_liu_lean"], text: "腹背未解。西望像把刀，亦像把火——收在前奏，已經燙手。" },
         { hasFlags: ["held_cao_hostage"], text: "人質仲喺營。西行大隊未動，有時是忌，有時是穩。" }
       ],
       choices: [

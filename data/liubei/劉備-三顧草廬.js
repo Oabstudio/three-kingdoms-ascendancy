@@ -19,7 +19,7 @@
           pass: {
             setFlags: ["zhuge_accept"],
             addRoster: ["諸葛亮"],
-            dialogue: "諸葛亮打開門，望完你身後嗰班肯跟你嘅街坊，佢收起將扇：「新野真係有人信你，個名亦穩陣。好啦 ! 我出山。」",
+            dialogue: "諸葛亮打開門，望完你身後嗰班肯跟你嘅街坊，佢收起把扇：「新野真係有人信你，個名亦穩陣。好啦 ! 我出山。」",
             choices: [
               opt("請孔明即刻睇曹操點打", { army: 100, people: 1, food: -2, prestige: 2 }, "p2_plan", { flags: ["listen_zhuge"], holdStep: 4, policyLabel: "準備・請賢完成" }),
               opt("請佢先安頓新野百姓", { people: 2, food: 2, prestige: 1 }, "p2_plan", {
