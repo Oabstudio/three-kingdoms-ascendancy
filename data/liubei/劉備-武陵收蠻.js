@@ -13,7 +13,7 @@
         title: "武陵寨門",
         setHere: "wuling",
         introduce: ["沙摩柯"],
-        dialogue: "山高樹林密，寨門出面沙摩柯按住把刀唔畀你入。孔明叫你收埋把刀，拎啲鹽同整好嘅鐵器出嚟先。五溪蠻缺呢兩樣嘢，多過缺一句同宗親戚。",
+        dialogue: "山高樹林密，寨門出面沙摩柯按住將刀唔畀你入。孔明叫你收埋將刀，拎啲鹽同整好嘅鐵器出嚟先。五溪蠻缺呢兩樣嘢，多過缺一句同宗親戚。",
         choices: [
           opt("收刀，送鹽同鐵器", { food: -2, prestige: 2 }, "p12_flood", { flags: ["offered_salt"] }),
           opt("關羽亮刀，先震住場面", { army: -150, prestige: -1 }, "p12_flood", {
@@ -50,7 +50,7 @@
         title: "五溪結拜",
         setHere: "wuling",
         setControl: { wuling: "liubei" },
-        dialogue: "水退之後，低處個寨仲喺度。沙摩柯收埋把刀，肯同你結拜，你以漢室宗親身份飲第一碗。寨入面點齊兩萬精兵，全部擅長山林突襲，等緊你帶路。",
+        dialogue: "水退之後，低處個寨仲喺度。沙摩柯收埋將刀，肯同你結拜，你以漢室宗親身份飲第一碗。寨入面點齊兩萬精兵，全部擅長山林突襲，等緊你帶路。",
         choices: [
           opt("結拜，盡收兩萬蠻兵", { army: 20000, people: 3, prestige: 2 }, null, {
             flags: ["oath_wuxi", "man_army"],
@@ -76,7 +76,7 @@
         character: "沙摩柯",
         title: "面色好差嘅結拜",
         setHere: "wuling",
-        dialogue: "洪水退咗，糧倉都空晒。沙摩柯黑晒面，但依然肯出兵，因為你識得行山路，不過佢唔再當你係客人。兵力少咗一截，樹林入面啲人記住你搶過佢哋嘢。",
+        dialogue: "洪水退咗，糧倉都空晒。沙摩柯黑晒面，但仲係肯出兵，因為你識得行山路，不過佢唔再當你係客人。兵力少咗一截，樹林入面啲人記住你搶過佢哋嘢。",
         choices: [
           opt("照收，唔解釋", { army: 12000, prestige: -2 }, null, {
             flags: ["oath_wuxi", "man_cold"],

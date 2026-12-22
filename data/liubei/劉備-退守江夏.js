@@ -48,7 +48,7 @@
           },
           broken: {
             title: "你未想入城",
-            dialogue: "兩個兄弟都唔喺隊伍入面。江夏城門開住，你望住就把火起。你可以夾硬逼自己入城傾，或者畀怒火帶住你出城再打一場。",
+            dialogue: "兩個兄弟都唔喺隊伍入面。江夏城門開住，你望住就將火起。你可以夾硬逼自己入城傾，或者畀怒火帶住你出城再打一場。",
             choices: [
               opt("逼自己入城，同劉琦談", { people: 1, prestige: 1 }, "p6_qi", { map: { jiangxia: "liubei" } }),
               opt("悲憤出城再打", { army: -800, prestige: -2 }, null, { ending: "liubei_grief" })

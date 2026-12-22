@@ -16,13 +16,13 @@
       year: 209,
       character: "劉備",
       title: "對的是孫權",
-      dialogue: "曹操這一頭，已經壓住。這一程，對的是孫權。",
+      dialogue: "曹操呢一頭，已經壓住。呢一程，對嘅是孫權。",
       voice: [
-        { hasFlags: ["cao_slain"], character: "劉備", dialogue: "魏方這一頭，已經壓住。這一程，對的是孫權。" },
-        { hasFlags: ["cao_caught"], character: "劉備", dialogue: "魏方這一頭，已經壓住。這一程，對的是孫權。" }
+        { hasFlags: ["cao_slain"], character: "劉備", dialogue: "魏方呢一頭，已經壓住。呢一程，對嘅是孫權。" },
+        { hasFlags: ["cao_caught"], character: "劉備", dialogue: "魏方呢一頭，已經壓住。呢一程，對嘅是孫權。" }
       ],
       append: [
-        { text: "\n劉備：「北邊收住了。東邊，今日對。」" }
+        { text: "\n「北邊收住了。東邊，今日對。」" }
       ],
       choices: [
         opt("北邊收住了。東邊今日對。", {}, "c19_sun")
@@ -35,15 +35,15 @@
       special: "fork",
       character: "劉備",
       title: "東邊這一仗",
-      dialogue: "東邊這一仗，對的是孫權。",
+      dialogue: "東邊呢一仗，對嘅是孫權。",
       choices: [
         opt("先截住東邊的船陣。", {}, "c19_sun_won", {
           flags: ["c19_press_sun"],
-          afterLine: { who: "劉備", text: "船陣被截住。東邊的船散開，接不上前面的陣。孫權這一頭，敗了。劉備：「船陣散了。東邊這一頭，敗了。」" }
+          afterLine: { who: "劉備", text: "船陣被截住。東邊的船散開，接不上前面的陣。孫權這一頭，敗了。「船陣散了。東邊這一頭，敗了。」" }
         }),
         opt("從側翼逼過去，不跟他正面耗。", {}, "c19_sun_won", {
           flags: ["c19_cut_sun"],
-          afterLine: { who: "劉備", text: "側翼一逼，東邊收不住陣。孫權這一頭，敗了。劉備：「側翼逼開了。東邊這一頭，敗了。」" }
+          afterLine: { who: "劉備", text: "側翼一逼，東邊收不住陣。孫權這一頭，敗了。「側翼逼開了。東邊這一頭，敗了。」" }
         })
       ]
     },
@@ -85,9 +85,9 @@
       year: 209,
       character: "劉備",
       title: "兩邊都對過",
-      dialogue: "孫權這一頭敗了。北邊那一頭，先前已經壓住。下一程，才收一統。",
+      dialogue: "孫權呢一頭輸咗。北邊嗰一頭，先前已經壓住。下一程，才收一統。",
       append: [
-        { text: "\n劉備：「兩邊都對過了。收束，在下一程。」" }
+        { text: "\n「兩邊都對過了。收束，在下一程。」" }
       ],
       choices: [
         opt("收束在下一程。", {}, "c20_change_open")

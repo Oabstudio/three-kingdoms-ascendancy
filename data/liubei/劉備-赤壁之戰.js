@@ -26,7 +26,7 @@
           }
         },
         setControl: { chibi: "contested" },
-        dialogue: "赤壁水面塞滿晒船。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算，唔好到時改口。",
+        dialogue: "赤壁水面塞滿晒船。你可以放火、同曹操正面打水戰，或者夜晚去偷襲烏林。你依家點樣開打，收尾就按呢場仗算，",
         choices: [
           opt("放火燒連環", { army: -800, food: -2, prestige: 2 }, "p10_fire", { flags: ["opened_fire"], hardLine: "food" }),
           opt("正面打水戰", { army: -1500, people: -1, prestige: 1 }, "p10_melee", { flags: ["opened_melee"], hardLine: "food" }),
@@ -111,13 +111,13 @@
         year: 208,
         character: "劉備",
         title: "江上收科",
-        dialogue: "火光同嗌喊聲都慢落嚟，呢場仗點樣開打已經過去，收尾就計到呢度，唔好到時改口唔認數。",
+        dialogue: "火光同嗌喊聲都慢落嚟，呢場仗點樣開打已經過去，收尾就計到呢度，唔認數。",
         voice: [
-          { hasFlags: ["fire_attack"], dialogue: "啲火船已經黐實連環船，曹營燒成一條火龍，呢場仗係火攻收尾，唔好再改口。" },
-          { hasFlags: ["fire_short"], dialogue: "火著咗一陣你就收兵，江上面未燒晒，亦未見成軍崩潰，呢場仗唔好改口話係火攻大勝。" },
-          { hasFlags: ["raid_success"], dialogue: "烏林糧營已經亂晒，曹軍自己踩自己，呢場仗係夜襲收尾，唔好再改口。" },
+          { hasFlags: ["fire_attack"], dialogue: "啲火船已經黐實連環船，曹營燒成一條火龍，呢場仗係火攻收尾，" },
+          { hasFlags: ["fire_short"], dialogue: "火著咗一陣你就收兵，江上面未燒晒，亦未見成軍崩潰，呢場仗" },
+          { hasFlags: ["raid_success"], dialogue: "烏林糧營已經亂晒，曹軍自己踩自己，呢場仗係夜襲收尾，" },
           { hasFlags: ["raid_ambushed"], dialogue: "你摸入烏林，先中埋伏再殺返出嚟，糧營雖然亂過，但唔好話係大勝。" },
-          { hasFlags: ["bitter_fight"], dialogue: "船邊撞過船邊，火光同嗌喊聲都慢落嚟。你冇放火燒連環船，亦冇夜晚去偷襲烏林，呢場仗係江上面正面硬撼，收尾就按呢個算。" }
+          { hasFlags: ["bitter_fight"], dialogue: "船邊撞過船邊，火光同嗌喊聲都慢落嚟。你冇放火燒連環船，亦冇夜晚去偷襲烏林，呢場仗係江上面正面硬撼，" }
         ],
         choices: [
           opt("火攻收科，睇住北軍崩潰", { army: -200, prestige: 1 }, "p14_order", {

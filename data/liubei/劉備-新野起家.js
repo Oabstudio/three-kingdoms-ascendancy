@@ -10,7 +10,7 @@
         year: 201,
         character: "劉備",
         title: "初到新野",
-        dialogue: "你帶住關羽、張飛、趙雲同三千殘兵入新野。劉表畀你呢度落腳，街坊未信你，樊城又有人求救。街坊信你幾多、你個名響唔響，草廬嘅門先會開。信同名未夠，門就未必開。第一步點行，亦會開始你喺新野嘅準備——安民、請賢、備戰、整軍。",
+        dialogue: "你帶住關羽、張飛、趙雲同三千殘兵入新野。劉表畀你呢度落腳，街坊未信你，樊城又有人求救。街坊信你幾多、你個名響唔響，草廬嘅門先會開。",
         choices: [
           opt("減稅安民，等街坊肯開門", { army: 500, people: 6, food: -2, prestige: 3 }, "p1_hearts", { flags: ["xinye_kind"], holdStep: 1, policy: { track: "anmin", delta: 1 }, policyLabel: "準備・安民 +1" }),
           opt("先招兵，有刀先有話語權", { army: 1800, people: -4, food: -4, prestige: 1 }, "p1_army", { flags: ["xinye_army"] }),
@@ -75,7 +75,7 @@
         special: "fork",
         character: "劉備",
         title: "樊城一封信",
-        dialogue: "樊城嗰邊話有曹軍探子摸咗過河。劉表班人依家望實你：如果你肯出兵，樊城就會記住你呢份人情；或者你淨係派趙雲去望兩眼，就當係做個樣、交足功課算數。",
+        dialogue: "樊城嗰邊話有曹軍探子摸咗過河。劉表班人依家望實你：如果你肯出兵，樊城就會記住你呢份人情；或者你淨係派趙雲去望兩眼，算數。",
         choices: [
           opt("出兵幫樊城擋一擋", { army: -300, people: 2, prestige: 3 }, "p1_gate", {
             flags: ["helped_fan"],
@@ -102,7 +102,7 @@
         character: "司馬徽",
         title: "隆中有個名",
         introduce: ["司馬徽"],
-        dialogue: "水鏡先生經過新野，留低一句：隆中有個臥龍。臥龍要睇兩樣：新野有冇人信你，同你自己個名立咗未。信同名未夠，門就未必開。差嘅可以再補；補唔到，先至上山。",
+        dialogue: "水鏡先生經過新野，留低一句：隆中有個臥龍。臥龍要睇兩樣：新野有冇人信你，同你自己個名立咗未。差嘅可以再補；補唔到，先至上山。",
         choices: [
           opt("再貼安民榜，把名做響", { army: 300, people: 2, food: 2, prestige: 1 }, null, {
             flags: ["hearts_ready"],

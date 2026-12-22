@@ -162,39 +162,39 @@
   var cityTrue = { id: "liubei_city_true", category: "glory", title: "帶城未分勝負", epithet: "兩座城都未穿，半場仲吹唔成雞", desc: "新野仲係你嘅。火光停咗，兩邊都未追盡。你仲守住江夏，亦守住自己座城。赤壁只係打完上半場。", setHere: "xinye", setControl: { xinye: "liubei" } };
   var huarongRelease = { id: "liubei_huarong_release", category: "path", title: "華容放曹", epithet: "狹路放過，把人送還北地", desc: "華容泥路截住曹操殘軍。你下令放行。關羽若在，收刀讓路；張飛若在，記呢一筆。曹操沒入北路。江上已破過曹軍，狹路卻把人送還。孫劉尚未為呢一座城翻臉，南郡一路，尚未寫入。", setHere: "huarong", setControl: { huarong: "cao" } };
   var cityHuarongRelease = { id: "liubei_city_huarong_release", category: "path", title: "華容放曹", epithet: "城還在，狹路卻把人放走", desc: "新野仲係你嘅。華容泥路截住曹操殘軍。你下令放行。關羽若在，收刀讓路；張飛若在，記呢一筆。曹操沒入北路。江上已破過曹軍，狹路卻把人送還。孫劉尚未為呢一座城翻臉，南郡一路，尚未寫入。", setHere: "xinye", setControl: { xinye: "liubei", huarong: "cao" } };
-  var huarongSlay = { id: "liubei_huarong_slay", category: "glory", title: "華容誅曹", epithet: "火未熄透，狹路先送終", desc: "華容泥路裡，你沒有放人。曹操倒在窄路，殘騎散盡。江上破軍之後，北軍再無呢一個主。聯盟未破，地圖卻已經唔再係舊時嗰盤。往後尚未寫入。", setControl: { huarong: "liubei" } };
-  var cityHuarongSlay = { id: "liubei_city_huarong_slay", category: "glory", title: "華容誅曹", epithet: "城還在，華容唔再留人", desc: "新野仲係你嘅。華容泥路裡，你沒有放人。曹操倒在窄路，殘騎散盡。江上破軍之後，北軍再無呢一個主。聯盟未破，地圖卻已經唔再係舊時嗰盤。往後尚未寫入。", setHere: "xinye", setControl: { xinye: "liubei", huarong: "liubei" } };
-  var huarongCapture = { id: "liubei_huarong_capture", category: "glory", title: "華容擒曹", epithet: "泥路一索，把奸雄縛返營", desc: "你要嘅唔係放，亦唔止係斬。華容窄路裡，曹操被縛住，再講唔出第二句求饒。人在你營，北軍群龍無首。江上嘅火之後，呢一索改咗往後所有帳。往後尚未寫入。" };
-  var cityHuarongCapture = { id: "liubei_city_huarong_capture", category: "glory", title: "華容擒曹", epithet: "城還在，營裡多囚一個", desc: "新野仲係你嘅。你要嘅唔係放，亦唔止係斬。華容窄路裡，曹操被縛住，再講唔出第二句求饒。人在你營，北軍群龍無首。江上嘅火之後，呢一索改咗往後所有帳。往後尚未寫入。", setHere: "xinye", setControl: { xinye: "liubei" } };
+  var huarongSlay = { id: "liubei_huarong_slay", category: "glory", title: "華容誅曹", epithet: "火未熄透，狹路先送終", desc: "華容泥路裡，你冇放人。曹操倒在窄路，殘騎散盡。江上破軍之後，北軍再無呢一個主。聯盟未破，地圖卻已經唔再係舊時嗰盤。後面條路，未定。", setControl: { huarong: "liubei" } };
+  var cityHuarongSlay = { id: "liubei_city_huarong_slay", category: "glory", title: "華容誅曹", epithet: "城還在，華容唔再留人", desc: "新野仲係你嘅。華容泥路裡，你冇放人。曹操倒在窄路，殘騎散盡。江上破軍之後，北軍再無呢一個主。聯盟未破，地圖卻已經唔再係舊時嗰盤。後面條路，未定。", setHere: "xinye", setControl: { xinye: "liubei", huarong: "liubei" } };
+  var huarongCapture = { id: "liubei_huarong_capture", category: "glory", title: "華容擒曹", epithet: "泥路一索，把奸雄縛返營", desc: "你要嘅唔係放，亦唔止係斬。華容窄路裡，曹操被縛住，再講唔出第二句求饒。人在你營，北軍群龍無首。江上嘅火之後，呢一索改咗往後所有帳。後面條路，未定。" };
+  var cityHuarongCapture = { id: "liubei_city_huarong_capture", category: "glory", title: "華容擒曹", epithet: "城還在，營裡多囚一個", desc: "新野仲係你嘅。你要嘅唔係放，亦唔止係斬。華容窄路裡，曹操被縛住，再講唔出第二句求饒。人在你營，北軍群龍無首。江上嘅火之後，呢一索改咗往後所有帳。後面條路，未定。", setHere: "xinye", setControl: { xinye: "liubei" } };
   var huarongFled = { id: "liubei_huarong_fled", category: "path", title: "華容走脫", epithet: "要殺嘅人，喺泥裡走甩咗", desc: "你在華容下令動手，泥路一亂，曹操沒入北林。放，你冇放；斬，你亦未斬到。江上已經打過一仗，狹路卻交白卷。南郡一路，尚未寫入。" };
   var cityHuarongFled = { id: "liubei_city_huarong_fled", category: "path", title: "華容走脫", epithet: "城還在，該截嘅人截唔住", desc: "新野仲係你嘅。你在華容下令動手，泥路一亂，曹操沒入北林。放，你冇放；斬，你亦未斬到。江上已經打過一仗，狹路卻交白卷。南郡一路，尚未寫入。", setHere: "xinye", setControl: { xinye: "liubei" } };
   huarongRelease.alts = [{ flags: ["held_xinye"], id: "liubei_city_huarong_release" }];
   huarongSlay.alts = [{ flags: ["held_xinye"], id: "liubei_city_huarong_slay" }];
   huarongCapture.alts = [{ flags: ["held_xinye"], id: "liubei_city_huarong_capture" }];
   huarongFled.alts = [{ flags: ["held_xinye"], id: "liubei_city_huarong_fled" }];
-  var trueHold = { id: "liubei_true_hold", category: "path", title: "江夏還在，南北未分", epithet: "江上未分，先守住眼前呢座城", desc: "你沒有再出江。周瑜沒有再同你一齊把仗打完。曹軍仍在北岸收攏，江夏城門還開。兩邊都未追盡。赤壁呢一仗，到此仍係上半場。", setHere: "jiangxia" };
-  var cityTrueHold = { id: "liubei_city_true_hold", category: "path", title: "兩城還在，江上未分", epithet: "屋企同江夏都在，仗卻未完", desc: "新野仲係你嘅。你守住江夏，亦守住自己座城，沒有再出江把未完嘅仗打穿。北軍未潰，東吳未再同你把江上收成。赤壁只係打完上半場，兩座城卻都還在。", setHere: "xinye", setControl: { xinye: "liubei" } };
-  var trueRift = { id: "liubei_true_rift", category: "path", title: "盟未破，心先涼", epithet: "聯軍二字仲掛住，帳裡已經各坐各", desc: "江上未分勝負。你沒有同東吳再強求出江，兩邊各守各岸。周瑜不再把你當完場盟友。你守住江夏，北軍仍在對面。盟旗未撕，往後各行各路。", setHere: "jiangxia" };
+  var trueHold = { id: "liubei_true_hold", category: "path", title: "江夏還在，南北未分", epithet: "江上未分，先守住眼前呢座城", desc: "你冇再出江。周瑜冇再同你一齊將仗打完。曹軍仲喺北岸收攏，江夏城門還開。兩邊都未追盡。赤壁呢一仗，到此仍係上半場。", setHere: "jiangxia" };
+  var cityTrueHold = { id: "liubei_city_true_hold", category: "path", title: "兩城還在，江上未分", epithet: "屋企同江夏都在，仗卻未完", desc: "新野仲係你嘅。你守住江夏，亦守住自己座城，冇再出江將未完嘅仗打穿。北軍未潰，東吳未再同你將江上收成。赤壁只係打完上半場，兩座城卻都還在。", setHere: "xinye", setControl: { xinye: "liubei" } };
+  var trueRift = { id: "liubei_true_rift", category: "path", title: "盟未破，心先涼", epithet: "聯軍二字仲掛住，帳裡已經各坐各", desc: "江上未分勝負。你冇同東吳再強求出江，兩邊各守各岸。周瑜不再將你當完場盟友。你守住江夏，北軍仲喺對面。盟旗未撕，往後各行各路。", setHere: "jiangxia" };
   var cityTrueRift = { id: "liubei_city_true_rift", category: "path", title: "兩城還在，盟心已涼", epithet: "城門各自守，聯軍只剩一個名", desc: "新野仲係你嘅。江上未分勝負，你同東吳各守各岸，不再強求一齊打。你守住江夏，亦守住自己座城。北軍未潰。盟旗未撕，往後各行各路。", setHere: "xinye", setControl: { xinye: "liubei" } };
-  var truePress = { id: "liubei_true_press", category: "path", title: "再出江，仍然未分", epithet: "第二場都未打完，兩邊又收兵", desc: "你再出江打過一場。船一交手，兩邊都有損傷。曹軍仍未潰，東吳亦未再讓你做主。你收兵回江夏，城門還開，勝負仍然未定。", setHere: "jiangxia" };
-  var cityTruePress = { id: "liubei_city_true_press", category: "path", title: "再出江，兩城仍在", epithet: "第二場未完，屋企門還沒關", desc: "新野仲係你嘅。你再出江打過一場，兩邊都有損傷，曹軍仍未潰。你收兵回來，江夏同新野都還在。勝負仍然未定。", setHere: "xinye", setControl: { xinye: "liubei" } };
-  var trueGain = { id: "liubei_true_press_gain", category: "glory", title: "再迫一程，南北仍在", epithet: "火未燒盡，又撞多一場先收", desc: "你再出江，迫近北岸又撞過一回。對岸沒有潰，可係亦知你不是收工嗰種人。東吳在側，未必把功記在你身上。江夏還在，勝負仍未寫死，可係呢一場你沒有先退。", setHere: "jiangxia" };
-  var cityTrueGain = { id: "liubei_city_true_press_gain", category: "glory", title: "再迫一程，兩城仍在", epithet: "又撞一場，屋企火燭都未救完", desc: "新野仲係你嘅。你再出江，迫近北岸又撞過一回。對岸沒有潰，你亦沒有先退。江夏同新野都還在。勝負仍未寫死，可係兩座城都沒有丟在呢一場。", setHere: "xinye", setControl: { xinye: "liubei" } };
+  var truePress = { id: "liubei_true_press", category: "path", title: "再出江，仍然未分", epithet: "第二場都未打完，兩邊又收兵", desc: "你再出江打過一場。船一交手，兩邊都有損傷。曹軍仲係未潰，東吳亦未再讓你做主。你收兵回江夏，城門還開，勝負仍然未定。", setHere: "jiangxia" };
+  var cityTruePress = { id: "liubei_city_true_press", category: "path", title: "再出江，兩城仍在", epithet: "第二場未完，屋企門還沒關", desc: "新野仲係你嘅。你再出江打過一場，兩邊都有損傷，曹軍仲係未潰。你收兵回來，江夏同新野都還在。勝負仍然未定。", setHere: "xinye", setControl: { xinye: "liubei" } };
+  var trueGain = { id: "liubei_true_press_gain", category: "glory", title: "再迫一程，南北仍在", epithet: "火未燒盡，又撞多一場先收", desc: "你再出江，迫近北岸又撞過一回。對岸冇潰，可係亦知你唔係收工嗰種人。東吳在側，未必將功記在你身上。江夏還在，勝負未定，可係呢一場你冇先退。", setHere: "jiangxia" };
+  var cityTrueGain = { id: "liubei_city_true_press_gain", category: "glory", title: "再迫一程，兩城仍在", epithet: "又撞一場，屋企火燭都未救完", desc: "新野仲係你嘅。你再出江，迫近北岸又撞過一回。對岸冇潰，你亦冇先退。江夏同新野都還在。勝負未定，可係兩座城都冇丟在呢一場。", setHere: "xinye", setControl: { xinye: "liubei" } };
   trueHold.alts = [{ flags: ["held_xinye"], id: "liubei_city_true_hold" }];
   trueRift.alts = [{ flags: ["held_xinye"], id: "liubei_city_true_rift" }];
   truePress.alts = [{ flags: ["held_xinye"], id: "liubei_city_true_press" }];
   trueGain.alts = [{ flags: ["held_xinye"], id: "liubei_city_true_press_gain" }];
-  var jlStand = { id: "liubei_jl_stand", category: "path", title: "江陵還在，城頭無盟", epithet: "東吳要城，城門當面回咗一句唔", desc: "東吳來索江陵，你沒有交城。城下打過或守過，對方退了一程。周瑜仍不認你這座城，北面一時未再壓大軍。江陵還在你手上。盟已經沒有。你不是回到佔領當天那一句「西南軍閥」——你係由守城，走到斷盟之後，把城再守住一場。", setHere: "jiangling" };
-  var jlTruce = { id: "liubei_jl_truce", category: "path", title: "城下暫和", epithet: "城門未開，亦未再動手", desc: "東吳兵臨城下。你沒有交城，亦沒有把仗打穿。兩邊先各退一箭之地。江陵仍是你的，倉或曾分開一截米，盟卻沒有回來。城下這一份安靜，只係暫時。", setHere: "jiangling" };
-  var jlFeiLeave = { id: "liubei_jl_fei_leave", category: "path", title: "城在人走", epithet: "城守住咗，細佬卻不再回頭", desc: "江陵你守住，東吳未必破門。張飛終於離開城門，不再入你帳，亦不再在這支軍裡。當日十萬人那一筆，沒有因為你佔住城就勾銷，而家連人亦沒有留下。結拜到此已盡。城還在，只係帳裡再沒有細佬。", setHere: "jiangling", removeRoster: ["張飛"] };
-  var jlWuxiStill = { id: "liubei_jl_wuxi_still", category: "path", title: "武陵一山之隔", epithet: "五溪記仇未消，江陵獨自守", desc: "沙摩柯沒有回來。武陵不歸你，五溪記仇未消。你擋過東吳一程，江陵還在，山界那一側卻始終不是自己人。你在江陵做一邊的主，背後是一層未合的傷口。", setHere: "jiangling", setControl: { wuling: "man" } };
-  var jlWuxiEase = { id: "liubei_jl_wuxi_ease", category: "path", title: "記仇未消，刀暫時未出", epithet: "倉搶過，鹽同鐵先送返一截", desc: "你沒有當五溪已經算完。鹽鐵送上山，沙摩柯沒有立刻回來，武陵亦沒有歸你。可係山路暫時冇夜襲。江陵你守住，東吳亦未破門。記仇未消，刀暫時未出。", setHere: "jiangling", setControl: { wuling: "man" } };
-  var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你的。你曾斷過曹操的後路，亦同東吳翻過臉，而家連腳下呢座城都沒有了。武陵若本就不歸你，山亦不是退路；若武陵仍在，你也只是從一座守不住的城向外走。", setControl: { jiangling: "sun" } };
-  var c14West = { id: "liubei_c14_west_gate", category: "path", title: "西望門開", epithet: "峽口外見門，未入先留一縫", desc: "你沒有攻入益州。遣使問峽，來得門檻的形狀。荊上有基，或東邊暫緩，令你敢把「西望」寫進帳冊。成都仍遠，劉璋的城門未因你這一眼而開。前奏止步於此——門開一線，正文他日。" };
-  var c14Hold = { id: "liubei_c14_hold_jing", category: "path", title: "守荊不西", epithet: "西風入耳，腳仍在荊", desc: "你收下西面的議論，沒有遣大隊問峽。荊南或眼前城的佈局繼續，降將與鄰聲留在本章之後的日子裡慢慢熬。入蜀未開篇。你選的是厚基，不是捷徑。" };
-  var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望沒有在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有的只是把刀放低一寸的時間。" };
+  var jlStand = { id: "liubei_jl_stand", category: "path", title: "江陵還在，城頭無盟", epithet: "東吳要城，城門當面回咗一句唔", desc: "東吳來索江陵，你冇交城。城下打過或守過，對方退了一程。周瑜仲係唔認你呢座城，北面一時未再壓大軍。江陵還在你手上。盟已經冇。你唔係回到佔領當天嗰一句「西南軍閥」——你係由守城，走到斷盟之後，將城再守住一場。", setHere: "jiangling" };
+  var jlTruce = { id: "liubei_jl_truce", category: "path", title: "城下暫和", epithet: "城門未開，亦未再動手", desc: "東吳兵臨城下。你冇交城，亦冇將仗打穿。兩邊先各退一箭之地。江陵仍是你嘅，倉或曾分開一截米，盟卻冇回來。城下呢一份安靜，只係暫時。", setHere: "jiangling" };
+  var jlFeiLeave = { id: "liubei_jl_fei_leave", category: "path", title: "城在人走", epithet: "城守住咗，細佬卻不再回頭", desc: "江陵你守住，東吳未必破門。張飛終於離開城門，不再入你帳，亦不再在這支軍裡。當日十萬人嗰一筆，冇因為你佔住城就勾銷，而家連人亦冇留下。結拜到此已盡。城還在，只係帳裡再冇細佬。", setHere: "jiangling", removeRoster: ["張飛"] };
+  var jlWuxiStill = { id: "liubei_jl_wuxi_still", category: "path", title: "武陵一山之隔", epithet: "五溪記仇未消，江陵獨自守", desc: "沙摩柯冇回來。武陵不歸你，五溪記仇未消。你擋過東吳一程，江陵還在，山界嗰一側卻始終唔係自己人。你在江陵做一邊嘅主，背後是一層未合嘅傷口。", setHere: "jiangling", setControl: { wuling: "man" } };
+  var jlWuxiEase = { id: "liubei_jl_wuxi_ease", category: "path", title: "記仇未消，刀暫時未出", epithet: "倉搶過，鹽同鐵先送返一截", desc: "你冇當五溪已經算完。鹽鐵送上山，沙摩柯冇立刻回來，武陵亦冇歸你。可係山路暫時冇夜襲。江陵你守住，東吳亦未破門。記仇未消，刀暫時未出。", setHere: "jiangling", setControl: { wuling: "man" } };
+  var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你嘅。你曾斷過曹操嘅後路，亦同東吳翻過臉，而家連腳下呢座城都冇了。武陵若本就不歸你，山亦唔係退路", setControl: { jiangling: "sun" } };
+  var c14West = { id: "liubei_c14_west_gate", category: "path", title: "西望門開", epithet: "峽口外見門，未入先留一縫", desc: "你冇攻入益州。遣使問峽，來得門檻嘅形狀。荊上有基，或東邊暫緩，令你敢將「西望」寫進帳冊。成都仍遠，劉璋嘅城門未因你呢一眼而開。前奏到呢度為止，成都仲係遠。" };
+  var c14Hold = { id: "liubei_c14_hold_jing", category: "path", title: "守荊不西", epithet: "西風入耳，腳仍在荊", desc: "你收下西面嘅議論，冇遣大隊問峽。荊南或眼前城嘅佈局繼續，降將與鄰聲留在本章之後嘅日子裡慢慢熬。入蜀未開篇。你選嘅是厚基，唔係捷徑。" };
+  var c14Pause = { id: "liubei_c14_wu_pause", category: "path", title: "聯吳暫緩", epithet: "刀放低一寸，峽口暫不叩", desc: "你與東吳換來一截暫緩——還期、巡船或北窺，總有一項放下。西望冇在今朝寫成開門，卻換來東邊燈距拉開。無盟可重結；有嘅只是將刀放低一寸嘅時間。" };
   var c14Alone = { id: "liubei_c14_alone_probe", category: "path", title: "孤軍探蜀", epithet: "無伴問峽，路瘦仍標在圖", desc: "你少帶人，止於峽口外見。無東吳旗在側，回報瘦，路卻標進自己圖裡。益州腹地未入，成都未望見城磚。前奏以探路收束——孤軍二字，既是無奈，亦是決心。" };
-  var c14Back = { id: "liubei_c14_back_pressed", category: "path", title: "腹背未解", epithet: "西面記下，身後仍熱", desc: "你望過西面，或只聽過風聲，卻承認腹背未解——東鄰仍熱，或內裂未消，或山界不友善。西望沒有寫成開門，只寫成警惕。荊還在手上；入蜀正文，仍被擋在門檻之外。" };
+  var c14Back = { id: "liubei_c14_back_pressed", category: "path", title: "腹背未解", epithet: "西面記下，身後仍熱", desc: "你望過西面，或只聽過風聲，卻承認腹背未解——東鄰仍熱，或內裂未消，或山界不友善。西望冇寫成開門，只寫成警惕。荊還在手上；入蜀呢條路，暫時未開。" };
   var cityC14West = { id: "liubei_city_c14_west_gate", category: "path", title: "西望門開·新野仲在", epithet: "峽口外見門，未入先留一縫", desc: c14West.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
   var cityC14Hold = { id: "liubei_city_c14_hold_jing", category: "path", title: "守荊不西·新野仲在", epithet: "西風入耳，腳仍在荊", desc: c14Hold.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
   var cityC14Pause = { id: "liubei_city_c14_wu_pause", category: "path", title: "聯吳暫緩·新野仲在", epithet: "刀放低一寸，峽口暫不叩", desc: c14Pause.desc, setHere: "xinye", setControl: { xinye: "liubei" } };
@@ -205,11 +205,11 @@
   c14Pause.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_wu_pause" }];
   c14Alone.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_alone_probe" }];
   c14Back.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_back_pressed" }];
-  var c15Stay = { id: "liubei_c15_price", category: "path", title: "這一季的價", epithet: "城池沒有易手", desc: "這一季的價，有人接了，有人頂了。城池沒有易手。下一程，才輪到望北或望西。" };
-  var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
-  var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仍沒有易手。" };
-  var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仍是分開的", desc: "退守之後，劉備病了。病沒有好。他死了。天下仍是分開的。一統，沒有成。" };
-  var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也敗了。天下，收到一處。" };
+  var c15Stay = { id: "liubei_c15_price", category: "path", title: "這一季的價", epithet: "城池沒有易手", desc: "呢一季嘅價，有人接了，有人頂了。城池冇易手。下一程，才輪到望北或望西。" };
+  var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仍冇易手。" };
+  var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仍冇易手。" };
+  var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仍是分開的", desc: "退守之後，劉備病了。病冇好。他死咗。天下仍是分開嘅。一統，冇成。" };
+  var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也輸咗。天下，收到一處。" };
   c15Stay.alts = [
     { flags: ["zhuge_left_liu"], id: "liubei_c15_left" },
     { flags: ["zhuge_to_wu"], id: "liubei_c15_flag" }
@@ -829,7 +829,7 @@
         year: 208,
         character: "諸葛亮",
         title: "歸帳",
-        dialogue: "諸葛亮行入營帳，收埋把扇：「江夏個糧倉我執理過一轉，應該帶走啲米，我帶返入營帳。」",
+        dialogue: "諸葛亮行入營帳，收埋將扇：「江夏個糧倉我執理過一轉，應該帶走啲米，我帶返入營帳。」",
         beatResolve: { effect: { food: 2 }, rejoin: "諸葛亮", flags: ["zhuge_returned"] },
         choices: []
       },
