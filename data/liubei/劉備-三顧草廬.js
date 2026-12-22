@@ -60,7 +60,7 @@
         year: 207,
         character: "諸葛亮",
         title: "改日再訪",
-        dialogue: "你照返之前嘅約定，再上隆中。諸葛亮企喺門口：「你爭嗰一截，依家補返未？度門開唔開，我依然要睇新野有冇人信你，同你個名立咗未。得呢一次機會。」",
+        dialogue: "你照返之前嘅約定，再上隆中。諸葛亮企喺門口：「你爭嗰一截，依家補返未？度門開唔開，我仲係要睇新野有冇人信你，同你個名立咗未。得呢一次機會。」",
         choices: [
           opt("再貼安民榜，把名做響", { army: 300, people: 2, food: 2, prestige: 1 }, "p2_visits", {
             policy: { track: "anmin", delta: 1 },
@@ -81,7 +81,7 @@
         character: "諸葛亮",
         title: "孔明出計",
         requireFlags: ["zhuge_accept"],
-        dialogue: "孔明喺個沙盤度畫咗兩條路。曹操話咁快就殺到埋嚟，新野呢邊，一係準備放把火燒咗佢，一係即刻收埋晒啲糧草先。",
+        dialogue: "孔明喺個沙盤度畫咗兩條路。曹操話咁快就殺到埋嚟，新野呢邊，一係準備放將火燒咗佢，一係即刻收埋晒啲糧草先。",
         choices: [
           opt("照佢講，先備火攻", { army: -200, food: -3, prestige: 2 }, "p2_ready", {
             flags: ["fire_ready"],
