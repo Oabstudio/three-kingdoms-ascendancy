@@ -150,7 +150,8 @@
       ],
       append: [
         { hasFlags: ["c15_refused_zhuge"], lacksFlags: ["zhuge_to_wu"], text: "孔明仍在帳裡。" },
-        { lacksFlags: ["zhuge_to_wu"], text: "下一程，才輪到望北或望西。" }
+        { lacksFlags: ["zhuge_to_wu"], text: "下一程，才輪到望北或望西。" },
+        { hasFlags: ["c15_north_pause"], text: "北邊停咗一步，東邊巡船亦退遠少少。兩邊都冇讓城。" }
       ],
       choices: [
         opt("這一季收到呢度。城未易手。", {}, null, { ending: "liubei_c15_price" })
