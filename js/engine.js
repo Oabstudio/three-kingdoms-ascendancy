@@ -2238,8 +2238,57 @@
     hideDeathAlternatives(view, event);
     cutAllianceReturns(view, event);
     ensurePlayableChoices(view, event);
+    if (event && event.mergedLead) {
+      var mergedText = resolveMergedLead(event.mergedLead);
+      if (mergedText) view.dialogue = mergedText + "\n\n" + (view.dialogue || "");
+    }
     if (state.passLead) view.dialogue = state.passLead + (view.dialogue || "");
     return view;
+  }
+
+  /* 已刪 pass 場嘅正文、voice、append，入場時貼喺下一場前面。 */
+  function resolveMergedLead(lead) {
+    if (!lead) return "";
+    var view = {
+      character: lead.character || "",
+      title: lead.title || "",
+      dialogue: lead.dialogue || ""
+    };
+    applyVoice(view, lead);
+    applyAppend(view, lead);
+    return String(view.dialogue || "").replace(/^\s+/, "").replace(/\s+$/, "");
+  }
+
+  var MERGED_PASS_NEXT = {
+    pb_winter: "pb_reed",
+    pb_fan_road: "pb_fan_wall",
+    c15_price: "c15_choice",
+    c16_staff: "c16_settle",
+    c19_three: "c19_lose_jing"
+  };
+
+  function remapMergedPassId(eventId) {
+    if (!eventId) return "";
+    return MERGED_PASS_NEXT[eventId] || eventId;
+  }
+
+  function pushMergedLeadNotice(event) {
+    var line = event && event.mergedLead && event.mergedLead.afterLine;
+    if (!line || !line.text) return;
+    var who = line.who || "";
+    pushNotice({
+      kind: "line",
+      kicker: who,
+      title: who,
+      body: line.text
+    });
+  }
+
+  function absorbMergedPassSave(fromId) {
+    var nextEvent = findEventById(remapMergedPassId(fromId));
+    if (!nextEvent) return null;
+    if (fromId === "pb_winter") pushMergedLeadNotice(nextEvent);
+    return nextEvent;
   }
 
   /* choices 全表：人不在班底時改成鎖定替代項。保留兩筆可玩替代，其餘隱藏。 */
@@ -2904,6 +2953,7 @@
     if (event.id === "p4_stand") noteXinyeSacked();
     applyEntry(event);
     noteC15Markers(event);
+    pushMergedLeadNotice(event);
     if (event.introduce && event.introduce.length) queueBios(event.introduce, "相遇");
   }
 
@@ -3202,7 +3252,7 @@
   }
 
   function resolveNextEvent(choice, nextOverride) {
-    var nextId = nextOverride || nextIdFromChoice(choice);
+    var nextId = remapMergedPassId(nextOverride || nextIdFromChoice(choice));
     if (nextId) {
       var linked = findEventById(nextId);
       if (linked && hasAllFlags(linked.requireFlags)) {
@@ -3211,7 +3261,7 @@
       }
     }
     if (state.resumeEventId) {
-      var resumeId = state.resumeEventId;
+      var resumeId = remapMergedPassId(state.resumeEventId);
       state.resumeEventId = "";
       var resume = findEventById(resumeId);
       if (resume && hasAllFlags(resume.requireFlags)) return resume;
@@ -4019,6 +4069,7 @@
     state.deferEndingId = typeof data.deferEndingId === "string" ? data.deferEndingId : "";
     state.beatHostId = typeof data.beatHostId === "string" ? data.beatHostId : "";
     state.passLead = typeof data.passLead === "string" ? data.passLead : "";
+    state.resumeEventId = remapMergedPassId(state.resumeEventId);
     saveSeq = typeof data.saveSeq === "number" && isFinite(data.saveSeq) ? data.saveSeq : 0;
     saveCommit = false;
     state.pendingToasts = [];
@@ -4036,10 +4087,16 @@
       return snapshot();
     }
     completedRun = null;
-    state.currentEvent = findEventById(data.currentEventId);
+    var savedEventId = data.currentEventId;
+    var mergedFrom = MERGED_PASS_NEXT[savedEventId] ? savedEventId : "";
+    state.currentEvent = mergedFrom ? absorbMergedPassSave(mergedFrom) : findEventById(savedEventId);
     if (!state.currentEvent) {
       restore(saved);
       throw new Error("上一鋪嘅劇情對唔上，要由頭再嚟。");
+    }
+    if (mergedFrom) {
+      placeLord(state.currentEvent);
+      noteC15Markers(state.currentEvent);
     }
     syncOccupiedLands();
     if (isWakeEvent(state.currentEvent)) presentEvent(state.currentEvent);

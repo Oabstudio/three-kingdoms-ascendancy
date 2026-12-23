@@ -35,7 +35,7 @@
         { hasFlags: ["zhuge_to_wu"], text: "\n帳中已無孔明。東邊嘅書，語氣比上回更熟，像有人替佢哋將你嘅舊路看過一遍。" }
       ],
       choices: [
-        opt("聽東邊今季要乜嘢。城先不交。", {}, "c15_price", {
+        opt("聽東邊今季要乜嘢。城先不交。", {}, "c15_choice", {
           nextIf: [
             {
               all: ["zhuge_refused"],
@@ -44,7 +44,7 @@
               absent: "諸葛亮",
               next: "c15_rumor"
             },
-            { next: "c15_price" }
+            { next: "c15_choice" }
           ]
         })
       ]
@@ -59,25 +59,7 @@
       hereIf: jingHere,
       dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動，說是請一位未出山嘅人過江議事。請帖寫得客氣。去了冇，沒人說得準。人各有路。這則傳聞，聽過就算。",
       choices: [
-        opt("傳聞聽過就算，不派人去隆中追。", {}, "c15_price", { flags: ["c15_rumor_seen"] })
-      ]
-    },
-    {
-      id: "c15_price",
-      pass: true,
-      stage: 20,
-      year: 209,
-      character: "魯肅",
-      title: "東鄰要價",
-      hereIf: jingHere,
-      dialogue: "魯肅將話說完之前，先將呢一季嘅價擺上桌。還期、地界嘅說法，或一個讓步，三樣裡要有一樣。",
-      append: [
-        { hasFlags: ["debt_to_wu"], text: "\n借地嘅還期，仍是第一句。" },
-        { hasFlags: ["c12_from_broke"], text: "\n冇盟。這唔係勸，是將價錢放在桌上。" },
-        { hasFlags: ["c12_from_rift"], text: "\n帳裡有缺口。東邊趁勢壓價。" }
-      ],
-      choices: [
-        opt("聽他要還期、地界說法，還是一個讓步。", {}, "c15_choice")
+        opt("傳聞聽過就算，不派人去隆中追。", {}, "c15_choice", { flags: ["c15_rumor_seen"] })
       ]
     },
     {
@@ -88,6 +70,15 @@
       character: "魯肅",
       title: "一季的價",
       hereIf: jingHere,
+      mergedLead: {
+        dialogue: "魯肅將話說完之前，先將呢一季嘅價擺上桌。還期、地界嘅說法，或一個讓步，三樣裡要有一樣。",
+        hereIf: jingHere,
+        append: [
+          { hasFlags: ["debt_to_wu"], text: "\n借地嘅還期，仍是第一句。" },
+          { hasFlags: ["c12_from_broke"], text: "\n冇盟。這唔係勸，是將價錢放在桌上。" },
+          { hasFlags: ["c12_from_rift"], text: "\n帳裡有缺口。東邊趁勢壓價。" }
+        ]
+      },
       dialogue: "荊州嘅事，紙上寫過幾次。今日不談舊盟能唔可以續。只問呢一季：還期、地界嘅說法，或一個讓步。你給一樣，東邊嘅巡船可以遠一點。城仲喺原處。",
       append: [
         { hasFlags: ["north_window_closed"], text: "\n北窗已關，這條換不成。" }
