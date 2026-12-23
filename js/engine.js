@@ -827,6 +827,27 @@
     }
   }
 
+  function fillMissingControl() {
+    var base = initialControl(state.scenario);
+    var key;
+    if (!state.control) state.control = {};
+    for (key in base) {
+      if (!Object.prototype.hasOwnProperty.call(base, key)) continue;
+      if (!state.control[key]) state.control[key] = base[key];
+    }
+  }
+
+  /* 旗標已寫到手、但舊局 control 未跟上時，補返地圖同佔領提示。 */
+  function syncOccupiedLands() {
+    fillMissingControl();
+    if (hasFlag("jingnan_push") || hasFlag("jingnan_base") || hasFlag("took_changsha")) {
+      applyControl({ changsha: "liubei", guiyang: "liubei", lingling: "liubei" });
+    }
+    if (hasFlag("took_yizhou")) {
+      applyControl({ chengdu: "liubei", bajun: "liubei", linjiang: "liubei" });
+    }
+  }
+
   function regionName(id) {
     var regions = state.scenario && state.scenario.mapRegions ? state.scenario.mapRegions : [];
     var i;
@@ -1048,6 +1069,8 @@
         merged[key] = choice[key];
       }
     }
+    merged.fromGone = true;
+    merged.goneNeed = choice.need || choice.recruit || choice.goneNeed || "";
     merged.text = alt.text || choice.text;
     if (alt.effect) merged.effect = alt.effect;
     merged.setFlags = alt.setFlags || [];
@@ -2211,8 +2234,172 @@
     applySailFallback(view, event);
     refreshHoldReady();
     applyC15Break(view, event);
+    applyWakeEcho(view, event);
+    hideDeathAlternatives(view, event);
+    cutAllianceReturns(view, event);
+    ensurePlayableChoices(view, event);
+    if (event && event.mergedLead) {
+      var mergedText = resolveMergedLead(event.mergedLead);
+      if (mergedText) view.dialogue = mergedText + "\n\n" + (view.dialogue || "");
+    }
     if (state.passLead) view.dialogue = state.passLead + (view.dialogue || "");
     return view;
+  }
+
+  /* 已刪 pass 場嘅正文、voice、append，入場時貼喺下一場前面。 */
+  function resolveMergedLead(lead) {
+    if (!lead) return "";
+    var view = {
+      character: lead.character || "",
+      title: lead.title || "",
+      dialogue: lead.dialogue || ""
+    };
+    applyVoice(view, lead);
+    applyAppend(view, lead);
+    return String(view.dialogue || "").replace(/^\s+/, "").replace(/\s+$/, "");
+  }
+
+  var MERGED_PASS_NEXT = {
+    pb_winter: "pb_reed",
+    pb_fan_road: "pb_fan_wall",
+    c15_price: "c15_choice",
+    c16_staff: "c16_settle",
+    c19_three: "c19_lose_jing"
+  };
+
+  function remapMergedPassId(eventId) {
+    if (!eventId) return "";
+    return MERGED_PASS_NEXT[eventId] || eventId;
+  }
+
+  function pushMergedLeadNotice(event) {
+    var line = event && event.mergedLead && event.mergedLead.afterLine;
+    if (!line || !line.text) return;
+    var who = line.who || "";
+    pushNotice({
+      kind: "line",
+      kicker: who,
+      title: who,
+      body: line.text
+    });
+  }
+
+  function absorbMergedPassSave(fromId) {
+    var nextEvent = findEventById(remapMergedPassId(fromId));
+    if (!nextEvent) return null;
+    if (fromId === "pb_winter") pushMergedLeadNotice(nextEvent);
+    return nextEvent;
+  }
+
+  /* choices 全表：人不在班底時改成鎖定替代項。保留兩筆可玩替代，其餘隱藏。 */
+  function isKeptGoneAlt(choice) {
+    var text = choice && choice.text ? choice.text : "";
+    return text === "孔明唔喺帳，呢條計冇人講得出" || text === "趙雲已經戰死，殘兵自己編隊";
+  }
+
+  function goneNeedName(choice) {
+    if (!choice) return "";
+    return choice.goneNeed || choice.need || choice.recruit || "";
+  }
+
+  /* 只隱藏「需要嘅人唔喺班底」先換出嚟嘅鎖定替代。派出未歸、窄路未封等其他鎖仍顯示。 */
+  function isHiddenDeathAlt(choice) {
+    if (!choice || !choice.locked || isKeptGoneAlt(choice)) return false;
+    if (!choice.fromGone && !choice.goneNeed) return false;
+    var who = goneNeedName(choice);
+    return !!who && !living(who);
+  }
+
+  function hideDeathAlternatives(view, event) {
+    if (!view) return;
+    var next = [];
+    var i;
+    var choices = view.choices || [];
+    for (i = 0; i < choices.length; i++) {
+      if (isHiddenDeathAlt(choices[i])) continue;
+      next.push(choices[i]);
+    }
+    view.choices = next;
+  }
+
+  function isWakeEvent(event) {
+    return !!(event && event.id && event.id.indexOf("die_") === 0);
+  }
+
+  function wakeEchoSentence(event, view) {
+    var source = (view && view.dialogue) || (event && event.dialogue) || "";
+    source = String(source).replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!source) return "";
+    var cut = source.indexOf("。");
+    if (cut === -1) return source;
+    return source.slice(0, cut + 1);
+  }
+
+  function mournChoiceFrom(event) {
+    var choices = (event && event.choices) || [];
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      if (choices[i] && choices[i].text === "營中悼念，先收殮") return copyChoice(choices[i]);
+    }
+    return choices[0] ? copyChoice(choices[0]) : null;
+  }
+
+  /* 陣亡場正文只留 1 句原有回聲；悼念掣同暴怒掣都唔再出。續行自動過場。 */
+  function applyWakeEcho(view, event) {
+    if (!isWakeEvent(event) || !view) return;
+    var echo = wakeEchoSentence(event, view);
+    if (echo) view.dialogue = echo;
+    var mourn = mournChoiceFrom(event);
+    if (!mourn) {
+      view.choices = [];
+      return;
+    }
+    mourn.locked = false;
+    view.choices = [mourn];
+  }
+
+  /* 廢盟後斷開再出江／聯盟回頭，留已有自保去向。 */
+  function cutAllianceReturns(view, event) {
+    if (!view || !event || !allianceSevered()) return;
+    var id = event.id;
+    var next = [];
+    var i;
+    var choices = view.choices || [];
+    for (i = 0; i < choices.length; i++) {
+      var choice = choices[i];
+      if (!choice) continue;
+      if (id === "sw_open" && choice.text === "先問魯肅仲有冇轉圜") continue;
+      if (id === "p15_ash" && choice.text === "先問周瑜點打算") continue;
+      if (id === "p15_sun" && choice.text === "答應再出江，等東吳一齊") continue;
+      if (id === "p15_city" && choice.text === "把剩餘兵力再集中，準備出江") continue;
+      if (id === "p15_fork" && choice.text === "再出江，打過第二場") continue;
+      if (id === "p16_wu" && (choiceHasFlag(choice, "parley_wu") || (choice.text && (choice.text.indexOf("出城談判") === 0 || choice.text.indexOf("出城見使") === 0)))) continue;
+      next.push(choice);
+    }
+    view.choices = next;
+  }
+
+  /* 隱藏之後若冇得揀，只補同場仍可用嘅原選項。陣亡替代項任何情況都唔解鎖。 */
+  function ensurePlayableChoices(view, event) {
+    if (!view || openCount(view.choices) > 0) return;
+    if (event && event.id === "p11_split" && !living("張飛")) {
+      applyBannerSplit(view, event);
+      hideDeathAlternatives(view, event);
+      if (openCount(view.choices) > 0) return;
+    }
+    var originals = (event && event.choices) || [];
+    var i;
+    for (i = 0; i < originals.length; i++) {
+      var raw = originals[i];
+      if (!raw) continue;
+      if (raw.need && !living(raw.need)) continue;
+      if (raw.needFlags && !hasAllFlags(raw.needFlags)) continue;
+      var resolved = resolveChoice(raw);
+      if (resolved && !resolved.locked && !isHiddenDeathAlt(resolved)) {
+        view.choices = [resolved];
+        return;
+      }
+    }
   }
 
   /* 無抉擇的單選場：正文併入下一場，效果、旗標、結果句仍走原選項。 */
@@ -2229,7 +2416,8 @@
   var passDepth = 0;
 
   function maybeAutoPass(event) {
-    if (!event || !event.pass || event.beat) return false;
+    if (!event || event.beat) return false;
+    if (!event.pass && !isWakeEvent(event)) return false;
     if (passDepth >= 8) return false;
     var view = resolveView(event);
     var choices = view && view.choices ? view.choices : [];
@@ -2409,6 +2597,8 @@
     view.choices = [{
       text: "張飛已倒，呢招冇咗",
       locked: true,
+      fromGone: true,
+      goneNeed: "張飛",
       effect: {},
       setFlags: [],
       addRoster: [],
@@ -2676,15 +2866,27 @@
     });
   }
 
-  /* 談崩之後唔再滑入聯軍點兵、借箭或赤壁主線。 */
+  /* 同 skipCoalition：solo_war 斷盟；alliance_void 要冇硬跟火船、冇降級盟友先當斷盟。 */
+  function allianceSevered() {
+    return hasFlag("solo_war") || (hasFlag("alliance_void") && !hasFlag("followed_fireship") && !hasFlag("degraded_ally"));
+  }
+
+  /* 談崩或廢盟之後，唔再滑入聯軍點兵、借箭或赤壁主線。硬跟火船仍行原路。 */
   function skipCoalition(event) {
-    if (!event || !hasFlag("solo_war")) return event;
+    if (!event) return event;
+    var severed = hasFlag("solo_war") || (hasFlag("alliance_void") && !hasFlag("followed_fireship") && !hasFlag("degraded_ally"));
+    if (!severed) return event;
     var id = event.id || "";
     var blocked = id.indexOf("p8") === 0 || id.indexOf("p9_") === 0 || id.indexOf("p10_") === 0;
     if (!blocked) return event;
-    if (state.historyIds.indexOf("sw_open") !== -1) return event;
-    var open = findEventById("sw_open");
-    return open || event;
+    if (hasFlag("solo_war")) {
+      if (state.historyIds.indexOf("sw_open") !== -1) return event;
+      var open = findEventById("sw_open");
+      return open || event;
+    }
+    if (state.historyIds.indexOf("sw_watch1") !== -1 || state.historyIds.indexOf("p15_ash") !== -1) return event;
+    var watch = findEventById("sw_watch1");
+    return watch || findEventById("p15_ash") || event;
   }
 
   var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東依然喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時之間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
@@ -2744,12 +2946,14 @@
       state.currentEvent = null;
       return;
     }
+    if (event.setControl) applyControl(event.setControl);
+    syncOccupiedLands();
     if (maybeAutoPass(event)) return;
     if (event.id === "p4_hold_win") noteXinyeHeld();
     if (event.id === "p4_stand") noteXinyeSacked();
-    if (event.setControl) applyControl(event.setControl);
     applyEntry(event);
     noteC15Markers(event);
+    pushMergedLeadNotice(event);
     if (event.introduce && event.introduce.length) queueBios(event.introduce, "相遇");
   }
 
@@ -2874,6 +3078,16 @@
     if (add.length || remove.length) changeRoster(add, remove);
     if (ending.setControl) applyControl(ending.setControl);
     if (ending.setHere) state.here = ending.setHere;
+  }
+
+  function attachWakeEchoToEnding(echo) {
+    echo = String(echo || "").replace(/^\s+/, "").replace(/\s+$/, "");
+    if (!echo || !state.ending || !state.ending.endingId) return;
+    var id = state.ending.endingId;
+    if (id === "liubei_huarong_release" || id === "liubei_city_huarong_release" ||
+        id === "liubei_huarong_fled" || id === "liubei_city_huarong_fled") return;
+    if ((state.ending.desc || "").indexOf(echo) !== -1) return;
+    state.ending.desc = echo + (state.ending.desc || "");
   }
 
   function finishEnding(endingObj, type) {
@@ -3038,7 +3252,7 @@
   }
 
   function resolveNextEvent(choice, nextOverride) {
-    var nextId = nextOverride || nextIdFromChoice(choice);
+    var nextId = remapMergedPassId(nextOverride || nextIdFromChoice(choice));
     if (nextId) {
       var linked = findEventById(nextId);
       if (linked && hasAllFlags(linked.requireFlags)) {
@@ -3047,7 +3261,7 @@
       }
     }
     if (state.resumeEventId) {
-      var resumeId = state.resumeEventId;
+      var resumeId = remapMergedPassId(state.resumeEventId);
       state.resumeEventId = "";
       var resume = findEventById(resumeId);
       if (resume && hasAllFlags(resume.requireFlags)) return resume;
@@ -3283,6 +3497,13 @@
     return choice.deathNext || "";
   }
 
+  function publicView(event) {
+    var view = resolveView(event);
+    if (!view || !isWakeEvent(event)) return view;
+    view.choices = [];
+    return view;
+  }
+
   /* 對外只交快照，避免畫面直接改到局內狀態。 */
   function snapshot() {
     return {
@@ -3292,7 +3513,7 @@
       flags: state.flags.slice(),
       roster: state.roster.slice(),
       currentEvent: state.currentEvent,
-      view: resolveView(state.currentEvent),
+      view: publicView(state.currentEvent),
       turnCount: state.turnCount,
       ending: state.ending ? {
         endingId: state.ending.endingId,
@@ -3428,10 +3649,18 @@
     if (choice.locked) {
       throw new Error("呢個選擇而家鎖住。");
     }
+    if (isWakeEvent(state.currentEvent)) {
+      var mournFlag = "mourn_" + state.currentEvent.id;
+      if (hasFlag(mournFlag)) {
+        choice = copyChoice(choice);
+        choice.effect = {};
+        choice.setFlags = [];
+      }
+    }
     var saved = checkpoint();
     saveCommit = true;
     try {
-      if (state.currentEvent && state.currentEvent.pass) absorbPassDialogue();
+      if (state.currentEvent && (state.currentEvent.pass || isWakeEvent(state.currentEvent))) absorbPassDialogue();
       else state.passLead = "";
       if (state.currentEvent && state.currentEvent.beat) {
         applyEffect(choice.effect);
@@ -3505,6 +3734,7 @@
       changeRoster(choice.addRoster, choice.removeRoster);
       if (choice.c15Discord) commitC15Discord();
       applyControl(choice.setControl);
+      syncOccupiedLands();
       if (choice.setHere) state.here = choice.setHere;
 
       if (state.currentEvent && state.currentEvent.id === "crisis_pay") {
@@ -3614,9 +3844,11 @@
 
       if (answered && answered.id && answered.id.indexOf("die_") === 0 && state.pendingEndingId) {
         var pendingId = state.pendingEndingId;
+        var wakeEcho = state.passLead || "";
         state.pendingEndingId = "";
         pushAfterLine(choice);
         finishStory(pendingId);
+        attachWakeEchoToEnding(wakeEcho);
         return snapshot();
       }
 
@@ -3837,6 +4069,7 @@
     state.deferEndingId = typeof data.deferEndingId === "string" ? data.deferEndingId : "";
     state.beatHostId = typeof data.beatHostId === "string" ? data.beatHostId : "";
     state.passLead = typeof data.passLead === "string" ? data.passLead : "";
+    state.resumeEventId = remapMergedPassId(state.resumeEventId);
     saveSeq = typeof data.saveSeq === "number" && isFinite(data.saveSeq) ? data.saveSeq : 0;
     saveCommit = false;
     state.pendingToasts = [];
@@ -3854,11 +4087,19 @@
       return snapshot();
     }
     completedRun = null;
-    state.currentEvent = findEventById(data.currentEventId);
+    var savedEventId = data.currentEventId;
+    var mergedFrom = MERGED_PASS_NEXT[savedEventId] ? savedEventId : "";
+    state.currentEvent = mergedFrom ? absorbMergedPassSave(mergedFrom) : findEventById(savedEventId);
     if (!state.currentEvent) {
       restore(saved);
       throw new Error("上一鋪嘅劇情對唔上，要由頭再嚟。");
     }
+    if (mergedFrom) {
+      placeLord(state.currentEvent);
+      noteC15Markers(state.currentEvent);
+    }
+    syncOccupiedLands();
+    if (isWakeEvent(state.currentEvent)) presentEvent(state.currentEvent);
     return snapshot();
   }
 
