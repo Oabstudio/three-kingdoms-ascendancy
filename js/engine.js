@@ -827,6 +827,27 @@
     }
   }
 
+  function fillMissingControl() {
+    var base = initialControl(state.scenario);
+    var key;
+    if (!state.control) state.control = {};
+    for (key in base) {
+      if (!Object.prototype.hasOwnProperty.call(base, key)) continue;
+      if (!state.control[key]) state.control[key] = base[key];
+    }
+  }
+
+  /* 旗標已寫到手、但舊局 control 未跟上時，補返地圖同佔領提示。 */
+  function syncOccupiedLands() {
+    fillMissingControl();
+    if (hasFlag("jingnan_push") || hasFlag("jingnan_base") || hasFlag("took_changsha")) {
+      applyControl({ changsha: "liubei", guiyang: "liubei", lingling: "liubei" });
+    }
+    if (hasFlag("took_yizhou")) {
+      applyControl({ chengdu: "liubei", bajun: "liubei", linjiang: "liubei" });
+    }
+  }
+
   function regionName(id) {
     var regions = state.scenario && state.scenario.mapRegions ? state.scenario.mapRegions : [];
     var i;
@@ -2211,8 +2232,114 @@
     applySailFallback(view, event);
     refreshHoldReady();
     applyC15Break(view, event);
+    applyWakeEcho(view, event);
+    hideDeathAlternatives(view, event);
+    cutAllianceReturns(view, event);
+    ensurePlayableChoices(view, event);
     if (state.passLead) view.dialogue = state.passLead + (view.dialogue || "");
     return view;
+  }
+
+  /* choices 全表：人不在班底時改成鎖定替代項。保留兩筆可玩替代，其餘隱藏。 */
+  function isKeptGoneAlt(choice) {
+    var text = choice && choice.text ? choice.text : "";
+    return text === "孔明唔喺帳，呢條計冇人講得出" || text === "趙雲已經戰死，殘兵自己編隊";
+  }
+
+  function isHiddenDeathAlt(choice) {
+    if (!choice || !choice.locked || isKeptGoneAlt(choice)) return false;
+    var text = choice.text || "";
+    return text.indexOf("已倒") !== -1 || text.indexOf("呢招冇咗") !== -1;
+  }
+
+  function hideDeathAlternatives(view, event) {
+    if (!view) return;
+    var next = [];
+    var i;
+    var choices = view.choices || [];
+    for (i = 0; i < choices.length; i++) {
+      if (isHiddenDeathAlt(choices[i])) continue;
+      next.push(choices[i]);
+    }
+    view.choices = next;
+  }
+
+  /* 陣亡場只留原有悼念句做回聲；暴怒選項唔再佔位。續行沿用原「營中悼念，先收殮」。 */
+  function applyWakeEcho(view, event) {
+    if (!event || !event.id || event.id.indexOf("die_") !== 0 || !view) return;
+    var choices = view.choices || [];
+    var mourn = null;
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      if (choices[i] && choices[i].text === "營中悼念，先收殮") {
+        mourn = copyChoice(choices[i]);
+        break;
+      }
+    }
+    if (!mourn && choices.length) mourn = copyChoice(choices[0]);
+    if (!mourn) return;
+    mourn.locked = false;
+    view.choices = [mourn];
+  }
+
+  /* 廢盟後斷開再出江／聯盟回頭，留已有自保去向。 */
+  function cutAllianceReturns(view, event) {
+    if (!view || !event || !allianceSevered()) return;
+    var id = event.id;
+    var next = [];
+    var i;
+    var choices = view.choices || [];
+    for (i = 0; i < choices.length; i++) {
+      var choice = choices[i];
+      if (!choice) continue;
+      if (id === "sw_open" && choice.text === "先問魯肅仲有冇轉圜") continue;
+      if (id === "p15_ash" && choice.text === "先問周瑜點打算") continue;
+      if (id === "p15_sun" && choice.text === "答應再出江，等東吳一齊") continue;
+      if (id === "p15_city" && choice.text === "把剩餘兵力再集中，準備出江") continue;
+      if (id === "p15_fork" && choice.text === "再出江，打過第二場") continue;
+      if (id === "p16_wu" && (choiceHasFlag(choice, "parley_wu") || (choice.text && (choice.text.indexOf("出城談判") === 0 || choice.text.indexOf("出城見使") === 0)))) continue;
+      next.push(choice);
+    }
+    view.choices = next;
+  }
+
+  /* 隱藏之後若冇得揀，用同場仍可用嘅原選項，或者已有替代去向，保證行得落去。 */
+  function ensurePlayableChoices(view, event) {
+    if (!view || openCount(view.choices) > 0) return;
+    var originals = (event && event.choices) || [];
+    var i;
+    for (i = 0; i < originals.length; i++) {
+      var raw = originals[i];
+      if (!raw) continue;
+      if (raw.need && !living(raw.need)) continue;
+      if (raw.needFlags && !hasAllFlags(raw.needFlags)) continue;
+      var resolved = resolveChoice(raw);
+      if (resolved && !resolved.locked && !isHiddenDeathAlt(resolved)) {
+        view.choices = [resolved];
+        return;
+      }
+    }
+    for (i = 0; i < originals.length; i++) {
+      var goneChoice = originals[i];
+      var alt = goneChoice && goneChoice.ifGone;
+      if (!alt) continue;
+      if (!alt.nextEventId && !goneChoice.nextEventId) continue;
+      view.choices = [{
+        text: alt.text || goneChoice.text,
+        effect: alt.effect || {},
+        setFlags: alt.setFlags ? alt.setFlags.slice() : [],
+        addRoster: [],
+        removeRoster: [],
+        nextEventId: alt.nextEventId || goneChoice.nextEventId || null,
+        locked: false
+      }];
+      return;
+    }
+    if (event && event.id && event.id.indexOf("die_") === 0 && originals[0]) {
+      var wake = copyChoice(originals[0]);
+      wake.locked = false;
+      view.choices = [wake];
+    }
   }
 
   /* 無抉擇的單選場：正文併入下一場，效果、旗標、結果句仍走原選項。 */
@@ -2676,15 +2803,26 @@
     });
   }
 
-  /* 談崩之後唔再滑入聯軍點兵、借箭或赤壁主線。 */
+  function allianceSevered() {
+    return hasFlag("solo_war") || hasFlag("alliance_void");
+  }
+
+  /* 談崩或廢盟之後，唔再滑入聯軍點兵、借箭或赤壁主線。硬跟火船仍行原路。 */
   function skipCoalition(event) {
-    if (!event || !hasFlag("solo_war")) return event;
+    if (!event) return event;
+    var severed = hasFlag("solo_war") || (hasFlag("alliance_void") && !hasFlag("followed_fireship") && !hasFlag("degraded_ally"));
+    if (!severed) return event;
     var id = event.id || "";
     var blocked = id.indexOf("p8") === 0 || id.indexOf("p9_") === 0 || id.indexOf("p10_") === 0;
     if (!blocked) return event;
-    if (state.historyIds.indexOf("sw_open") !== -1) return event;
-    var open = findEventById("sw_open");
-    return open || event;
+    if (hasFlag("solo_war")) {
+      if (state.historyIds.indexOf("sw_open") !== -1) return event;
+      var open = findEventById("sw_open");
+      return open || event;
+    }
+    if (state.historyIds.indexOf("sw_watch1") !== -1 || state.historyIds.indexOf("p15_ash") !== -1) return event;
+    var watch = findEventById("sw_watch1");
+    return watch || findEventById("p15_ash") || event;
   }
 
   var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東依然喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時之間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
@@ -2744,10 +2882,11 @@
       state.currentEvent = null;
       return;
     }
+    if (event.setControl) applyControl(event.setControl);
+    syncOccupiedLands();
     if (maybeAutoPass(event)) return;
     if (event.id === "p4_hold_win") noteXinyeHeld();
     if (event.id === "p4_stand") noteXinyeSacked();
-    if (event.setControl) applyControl(event.setControl);
     applyEntry(event);
     noteC15Markers(event);
     if (event.introduce && event.introduce.length) queueBios(event.introduce, "相遇");
@@ -3505,6 +3644,7 @@
       changeRoster(choice.addRoster, choice.removeRoster);
       if (choice.c15Discord) commitC15Discord();
       applyControl(choice.setControl);
+      syncOccupiedLands();
       if (choice.setHere) state.here = choice.setHere;
 
       if (state.currentEvent && state.currentEvent.id === "crisis_pay") {
@@ -3859,6 +3999,7 @@
       restore(saved);
       throw new Error("上一鋪嘅劇情對唔上，要由頭再嚟。");
     }
+    syncOccupiedLands();
     return snapshot();
   }
 

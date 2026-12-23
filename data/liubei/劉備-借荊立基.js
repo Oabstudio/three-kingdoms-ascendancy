@@ -227,14 +227,17 @@
       choices: [
         opt("先下長沙，再取桂陽、零陵。三郡都會到手，兵糧先損。", { army: -300, food: -2, prestige: 1 }, "c12_south_camp", {
           flags: ["took_changsha", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "先入長沙，桂陽、零陵隨後亦到手。三郡都在帳上，未再佔別城。" }
         }),
         opt("分兵同時壓長沙、桂陽、零陵。三郡到手快，兵散得更多。", { army: -500, food: -3, prestige: 2 }, "c12_south_camp", {
           flags: ["jingnan_tri", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "三路齊壓。長沙、桂陽、零陵都到手，兵散得較多，未再佔別城。" }
         }),
         opt("圍而不攻，先下書招降。三郡仍要到手，少流血，糧會耗。", { food: -2, people: 1, prestige: 1 }, "c12_south_camp", {
           flags: ["jingnan_letter", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "書先到，刀未屠城。長沙、桂陽、零陵都到手，未再佔別城。" }
         })
       ]
