@@ -1459,6 +1459,7 @@
       if (line.lacksFlags && hasAnyFlag(line.lacksFlags)) continue;
       if (line.has && !allLiving(line.has)) continue;
       if (line.lacks && anyLiving(line.lacks)) continue;
+      if (typeof line.armyAtMost === "number" && state.stats.army > line.armyAtMost) continue;
       view.dialogue += line.text;
     }
   }

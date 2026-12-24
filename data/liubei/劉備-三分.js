@@ -16,9 +16,9 @@
       character: "劉備",
       title: "三方並立",
       hereIf: jingHere,
-      dialogue: "益州已在帳下。荊州仲喺另一頭。天下，要收成三方並立。",
+      dialogue: "益州已在帳下。荊州仍在另一頭。天下，要收成三方並立。",
       append: [
-        { text: "\n「西邊到手了。天下呢一局，未收完。」" }
+        { text: "\n「西邊到手了。天下這一局，未收完。」" }
       ],
       choices: [
         opt("天下要收成三方並立。", {}, "c19_lose_jing")
@@ -33,19 +33,19 @@
       title: "荊州這一頭",
       hereIf: jingHere,
       mergedLead: {
-        dialogue: "天下收成三方。曹操、孫權、劉備，各守一頭。一統，冇成。",
+        dialogue: "天下收成三方。曹操、孫權、劉備，各守一頭。一統，未成。",
         hereIf: jingHere,
         voice: [
-          { hasFlags: ["cao_slain"], character: "劉備", dialogue: "天下收成三方。魏、孫權、劉備，各守一頭。一統，冇成。" },
-          { hasFlags: ["cao_caught"], character: "劉備", dialogue: "天下收成三方。魏、孫權、劉備，各守一頭。一統，冇成。" }
+          { hasFlags: ["cao_slain"], character: "劉備", dialogue: "天下收成三方。魏、孫權、劉備，各守一頭。一統，未成。" },
+          { hasFlags: ["cao_caught"], character: "劉備", dialogue: "天下收成三方。魏、孫權、劉備，各守一頭。一統，未成。" }
         ],
         append: [
-          { text: "\n「三分已成。天下，唔係我一個人嘅。」" }
+          { text: "\n「三分已成。天下，不是我一個人的。」" }
         ]
       },
-      dialogue: "荊州呢一頭，失去了。東邊拿了嗰一頭。宿命，往下收。",
+      dialogue: "荊州這一頭，失去了。東邊拿了那一頭。宿命，往下收。",
       append: [
-        { text: "\n「荊州冇晒。益州還在。呢一頭，回不來。」" }
+        { text: "\n「荊州盡失。益州還在。這一頭，回不來。」" }
       ],
       choices: [
         opt("荊州這一頭失去了。", {}, "c19_canon_settle", {

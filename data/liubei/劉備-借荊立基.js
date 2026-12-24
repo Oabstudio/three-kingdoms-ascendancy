@@ -322,7 +322,9 @@
       append: [
         { hasFlags: ["held_xinye"], text: "新野燈火在後。前哨還在，北進唔係空拳。" },
         { hasFlags: ["held_cao_hostage"], text: "營中人質仲喺。對面出兵，先要掂量那條繩。" },
-        { hasFlags: ["cao_slain"], text: "主帥已死嘅消息沿路傳。城頭有人夜裡商量投降，城仲係未交到你手。" }
+        { hasFlags: ["cao_slain"], text: "主帥已死嘅消息沿路傳。城頭有人夜裡商量投降，城仲係未交到你手。" },
+        { lacksFlags: ["held_xinye"], armyAtMost: 300, text: "帳下兵力不夠這一探。若轉向宛城，兵會扣盡，全軍覆沒。" },
+        { hasFlags: ["held_xinye"], armyAtMost: 200, text: "帳下兵力不夠這一探。若轉向宛城，兵會扣盡，全軍覆沒。" }
       ],
       choices: [
         opt("逼近樊城，收降或小戰。只試探，不佔樊城，不入許昌。", { army: -400 }, "c12_north_camp", {

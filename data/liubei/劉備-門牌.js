@@ -23,8 +23,10 @@
       append: [
         { hasFlags: ["west_gate_open"], hasAny: northPeek, text: "門牌擺出來了。上一程只走了半步。今日把西、北、東，收成下一程的門。" },
         { lacksFlags: ["west_gate_open"], hasAny: northPeek, text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線。今日把北、東，收成下一程的門。" },
-        { hasFlags: ["west_gate_open"], lacksFlags: northPeek, text: "門牌擺出來了。上一程只走了半步。北邊沒有望過。今日把西、東，收成下一程的門。" },
-        { lacksFlags: ["west_gate_open", "north_peek_done", "peeked_wancheng", "peeked_fancheng"], text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線，北邊也沒有望過。今日擺出來的，是東邊，或三向都不揭。" },
+        { hasFlags: ["west_gate_open"], lacksFlags: northPeek.concat(["c16_look_north"]), text: "門牌擺出來了。上一程只走了半步。北邊未試探過宛、樊。今日把西、東，收成下一程的門。" },
+        { hasFlags: ["west_gate_open", "c16_look_north"], lacksFlags: northPeek, text: "門牌擺出來了。上一程只走了半步。半步時派過探子望北，只記探報，宛、樊未試探。今日把西、東，收成下一程的門。" },
+        { lacksFlags: ["west_gate_open", "north_peek_done", "peeked_wancheng", "peeked_fancheng", "c16_look_north"], text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線，北邊未試探過宛、樊。今日擺出來的，是東邊，或三向都不揭。" },
+        { hasFlags: ["c16_look_north"], lacksFlags: ["west_gate_open", "north_peek_done", "peeked_wancheng", "peeked_fancheng"], text: "門牌擺出來了。上一程只走了半步。西門先前沒有開過一線。半步時派過探子望北，只記探報，宛、樊未試探。今日擺出來的，是東邊，或三向都不揭。" },
         { text: "\n劉備：「門可以揭。腳，還未跨。」" }
       ],
       choices: [
@@ -68,7 +70,7 @@
       dialogue: "西牌揭了。來日問峽。今日只將峽口認下，兵不入川。",
       append: [
         { text: "\n「門在峽口。今日只揭牌，不入。」" },
-        { hasFlags: ["zhuge_to_wu"], text: "\n吳軍師在東邊掣肘。西牌揭了，呢一層也在。" }
+        { hasFlags: ["zhuge_to_wu"], text: "\n吳軍師在東邊掣肘。西牌揭了，這一層也在。" }
       ],
       choices: [
         opt("西牌揭了。今日不入。", {}, "c17_fork")
@@ -82,10 +84,10 @@
       character: "劉備",
       title: "北牌",
       setHere: "fancheng",
-      dialogue: "北牌揭了。下一步看宛、樊方向。唔係北伐。城，不取。",
+      dialogue: "北牌揭了。下一步看宛、樊方向。不是北伐。城，不取。",
       append: [
         { text: "\n「望得見宛、樊。兵，不出。」" },
-        { hasFlags: ["zhuge_to_wu"], text: "\n吳軍師在東邊掣肘。北牌揭了，呢一層也在。" }
+        { hasFlags: ["zhuge_to_wu"], text: "\n吳軍師在東邊掣肘。北牌揭了，這一層也在。" }
       ],
       choices: [
         opt("北牌揭了。城不取。", {}, "c17_fork")
@@ -101,8 +103,8 @@
       hereIf: jingHere,
       dialogue: "東牌揭了。再緩一截，或認長期對峙。",
       append: [
-        { text: "\n「東邊嘅價，先唔喺今日結清。」" },
-        { hasFlags: ["zhuge_to_wu", "zhuge_refused"], text: "\n江東那位軍師，從未歸過呢度。對手，是定了嘅。" },
+        { text: "\n「東邊的價，先不在今日結清。」" },
+        { hasFlags: ["zhuge_to_wu", "zhuge_refused"], text: "\n江東那位軍師，從未歸過這裡。對手，是定了的。" },
         { hasFlags: ["zhuge_to_wu", "zhuge_left_liu"], text: "\n他離了這帳，去了江東。對手，不再改口。" }
       ],
       choices: [
@@ -118,7 +120,7 @@
       hereIf: jingHere,
       dialogue: "三向都不揭。人留在荊上。",
       append: [
-        { text: "\n「牌不揭。腳，仲喺荊。」" }
+        { text: "\n「牌不揭。腳，仍在荊。」" }
       ],
       choices: [
         opt("牌不揭。人留在荊上。", {}, "c17_fork"),
@@ -133,7 +135,7 @@
       character: "劉備",
       title: "下一程分開",
       hereIf: jingHere,
-      dialogue: "門牌已定。下一程點走，要在呢度分開。",
+      dialogue: "門牌已定。下一程怎樣走，要在這裡分開。",
       choices: [
         opt("照門牌所指，走正史。", {}, "c17_canon", { flags: ["c17_canon"] }),
         opt("不把三分當終局。離開正史。", {}, "c17_change", { flags: ["c17_change"] })
@@ -148,7 +150,7 @@
       hereIf: jingHere,
       dialogue: "照門牌所指，走正史。這一章不收束。",
       append: [
-        { hasFlags: ["c17_door_west"], text: "\n來日問峽嘅說法，接到下一程。" },
+        { hasFlags: ["c17_door_west"], text: "\n來日問峽的說法，接到下一程。" },
         { hasFlags: ["c17_door_east"], text: "\n東邊的價，今日沒有結清。照正史走，下一程不在東邊結這筆價。兵要過峽，往益州。" },
         { hasFlags: ["c17_door_north"], text: "\n北牌只是望過宛、樊，城沒有取。照正史走，下一程不在北邊取城。兵要過峽，往益州。" },
         { hasFlags: ["c17_door_stay"], text: "\n牌沒有揭，人先前留在荊上。照正史走，下一程仍要過峽，往益州。" }
@@ -164,7 +166,7 @@
       character: "劉備",
       title: "離開正史",
       hereIf: jingHere,
-      dialogue: "離開正史。門牌仍是剛才嗰一面。下一程，不重走取益州。",
+      dialogue: "離開正史。門牌仍是剛才那一面。下一程，不重走取益州。",
       append: [
         { text: "\n「這條路，不照舊門走完。」" }
       ],
