@@ -2820,6 +2820,7 @@
       if (choice && choice.needAnyFlags && !hasAnyFlag(choice.needAnyFlags)) continue;
       if (choice && choice.hideFlags && hasAnyFlag(choice.hideFlags)) continue;
       if (choice && typeof choice.anminBelow === "number" && (state.anminPoints || 0) >= choice.anminBelow) continue;
+      if (choice && typeof choice.armyBelow === "number" && state.stats.army >= choice.armyBelow) continue;
       if (choiceHeldBack(choice)) continue;
       next.push(choice);
     }
@@ -2827,7 +2828,7 @@
     var gated = false;
     for (i = 0; i < choices.length; i++) {
       var item = choices[i];
-      if (item && (item.needFlags || item.needAnyFlags || item.hideFlags || typeof item.anminBelow === "number" || choiceHeldBack(item))) gated = true;
+      if (item && (item.needFlags || item.needAnyFlags || item.hideFlags || typeof item.anminBelow === "number" || typeof item.armyBelow === "number" || choiceHeldBack(item))) gated = true;
     }
     return gated ? [] : choices;
   }

@@ -150,6 +150,10 @@
         opt("收回城裡，這半步先不爭。", {}, "c16_settle", {
           flags: ["c16_pulled"],
           afterLine: { who: "劉備", text: "人先收回來。爭，留待看清。" }
+        }),
+        opt("不請歸。隔江與吳軍師對一局。", {}, "c3_open", {
+          needFlags: ["zhuge_to_wu"],
+          afterLine: { who: "劉備", text: "人不請回來。棋，隔江下。" }
         })
       ]
     },

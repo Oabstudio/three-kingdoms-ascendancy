@@ -30,7 +30,7 @@
       title: "荊能否撐到西",
       hereIf: jingHere,
       voice: openVoice,
-      dialogue: "西面有消息：益州牧個門關咗好耐，峽口外面另有盤棋。今朝要先問：荊州頂唔頂得住你向西望一眼。地穩，西望就係開門；地裂，西望就像逃走。東吳熱不熱、張飛在不在、五溪出不出刀，都會卡住你。入蜀的正文還沒寫。這一章只問你想怎樣。",
+      dialogue: "西面有消息：益州牧個門關咗好耐，峽口外面另有盤棋。今朝要先問：荊州頂唔頂得住你向西望一眼。地穩，西望就係開門；地裂，西望就像逃走。東吳熱不熱、張飛在不在、五溪出不出刀，都會卡住你。",
       append: [
         { hasAny: ["layout_stable", "jingnan_base"], text: "荊南有基，帳裡大致齊。西望，像有路。" },
         { hasAny: ["layout_rift", "fei_left_aside", "fei_old_debt"], text: "裂縫還在。西行之前，要承認自己帶著傷。" },
@@ -101,6 +101,10 @@
         opt("收到呢度：守荊不西。腳仍在荊，西邊只聽不走。", {}, null, {
           ending: "liubei_c14_hold_jing",
           afterLine: { who: "劉備", text: "西邊的風，我聽見。腳，仍在荊。" }
+        }),
+        opt("荊州自治。不爭天下，偏安一隅。", {}, "c4_hold", {
+          hideFlags: ["north_peek_done", "peeked_wancheng", "peeked_fancheng"],
+          afterLine: { who: "劉備", text: "天下先不爭。這一隅，自己守。" }
         })
       ]
     },

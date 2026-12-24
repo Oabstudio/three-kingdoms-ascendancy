@@ -203,6 +203,8 @@
     if (c15Ids.indexOf(endingId) !== -1) return "這一季收到呢度。城池沒有易手。";
     if (endingId === "liubei_c20_death") return "退守之後，病沒有好。一統沒有成。";
     if (endingId === "liubei_c20_unify") return "天下收到一處。";
+    if (endingId === "liubei_c4_jing_autonomy") return "荊州自治。偏安一隅，不爭天下。";
+    if (endingId === "liubei_c5_fields") return "印綬放下。田園收到呢度。";
     if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
       return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
     }
@@ -1544,7 +1546,8 @@
   ], "chibi");
   paintScenes(["p11_shan"], "jingshan");
   paintScenes([
-    "p12_arrive", "p12_flood", "p12_oath", "p12_oath_cold", "p13_news"
+    "p12_arrive", "p12_flood", "p12_oath", "p12_oath_cold", "p13_news",
+    "c2_enter", "c2_meet", "c2_raid", "c2_return"
   ], "wuling");
   paintScenes([
     "p13_fall", "p13_pincer", "die_shamoke", "die_jiangling_guan",
@@ -1568,9 +1571,12 @@
   paintScenes([
     "c13_sun", "c13_layout",
     "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold",
+    "c4_hold", "c4_rule",
     "c15_open", "c15_rumor", "c15_price", "c15_choice", "c15_zhuge_break", "c15_settle",
     "c16_open", "c16_axis", "c16_keep", "c16_counter", "c16_staff", "c16_settle",
+    "c3_open", "c3_board", "c3_close",
     "c17_open", "c17_doors", "c17_east", "c17_stay", "c17_fork", "c17_canon", "c17_change",
+    "c5_stir", "c5_leave", "c5_fields", "c5_after",
     "c18_canon_settle",
     "c19_canon_open", "c19_three", "c19_lose_jing", "c19_canon_settle",
     "c19_change_open", "c19_sun", "c19_sun_won", "c19_zhuge_wu", "c19_change_settle",
