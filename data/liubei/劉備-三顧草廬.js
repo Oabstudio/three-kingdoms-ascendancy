@@ -157,7 +157,7 @@
         choices: [
           opt("叫兄弟聽令", { army: 300, prestige: 1 }, "p2_ready", { flags: ["brothers_ready"] }),
           opt("自己默好打法", { army: 200, food: 1 }, "p2_ready"),
-          opt("再望一眼草廬，門還係關", { people: 1, prestige: 1 }, "p2_ready", { flags: ["looked_back"] })
+          opt("再望一眼草廬，門還係關", { people: 1, prestige: 1 }, "p2_ready", { flags: ["looked_hut"] })
         ]
       },
 {

@@ -1673,6 +1673,7 @@
       if (group === "parley" && !gateTone && hasFlag("broke_alliance")) view.dialogue = scriptLine(event, "parleyBroke");
       if (group === "parley" && gateTone === "aid" && hasFlag("claimed_no_merit")) view.dialogue += scriptLine(event, "noMerit");
       if (group === "parley" && (hasFlag("alliance_harsh") || hasFlag("begged_alliance"))) view.dialogue += scriptLine(event, "harshDue");
+      if (hasFlag("strike_wuxi")) view.dialogue += scriptLine(findEventById("p16_wu"), "strike");
       view.choices = (view.choices || []).filter(function (choice) {
         if (!choice || choice.gateGroup !== group) return false;
         if (choice.needFlags && !hasAllFlags(choice.needFlags)) return false;
@@ -4030,6 +4031,19 @@
     };
   }
 
+  /* 舊檔只記 looked_back，冇記來源。未行完 p13_news 先可以肯定係草廬寫入，先改記 looked_hut。
+     已行完 p13_news 就分唔到草廬定折返，唔改舊旗，p16 仍按舊檔嘅 looked_back 讀。 */
+  function splitCottageLookBack(data) {
+    if (state.flags.indexOf("looked_back") === -1) return;
+    if (state.historyIds.indexOf("p13_news") !== -1) return;
+    var eventId = data && data.currentEventId ? data.currentEventId : "";
+    var event = findEventById(eventId);
+    var beforeP13 = eventId === "p13_news" || (event && typeof event.stage === "number" && event.stage < 13);
+    if (!beforeP13) return;
+    state.flags = state.flags.filter(function (flag) { return flag !== "looked_back"; });
+    if (state.flags.indexOf("looked_hut") === -1) state.flags.push("looked_hut");
+  }
+
   function resumeRun(data) {
     if (!data || data.version !== 1 || !data.factionId || !data.currentEventId) {
       throw new Error("搵唔到上一鋪。");
@@ -4046,6 +4060,7 @@
     state.flags = stringList(data.flags);
     state.roster = stringList(data.roster);
     state.historyIds = stringList(data.historyIds);
+    splitCottageLookBack(data);
     state.turnCount = typeof data.turnCount === "number" && isFinite(data.turnCount) ? data.turnCount : 0;
     state.period = typeof data.period === "number" ? data.period : 0;
     state.entryResolved = copyMap(data.entryResolved);
