@@ -18,32 +18,11 @@
       title: "下游收兵",
       dialogue: "東吳喺江陵城下討城唔成，退返下游赤壁。呢一退，先真正收兵。傷兵一個個抬上岸，燒穿嘅戰船拖返船塢。周瑜：「船未補好，唔好再上溯。」魯肅：「江陵嗰邊，先用書信問住。」嗰晚天未光趕到江陵城門、同你翻臉嘅，只係一個快馬使者。後來上溯討城嗰隊人，亦都係趕住嚟，未真正歇過。",
       choices: [
-        opt("望一眼傷兵營，先記住傷勢，再入冬。", {}, "pb_winter", {
+        opt("望一眼傷兵營，先記住傷勢，再入冬。", {}, "pb_reed", {
           afterLine: { who: "旁白", text: "一排排竹床，有人拆繃帶，有人寫家書。" }
         }),
-        opt("望一眼船塢，先記住船傷，再入冬。", {}, "pb_winter", {
+        opt("望一眼船塢，先記住船傷，再入冬。", {}, "pb_reed", {
           afterLine: { who: "旁白", text: "斧聲不斷，燒焦嘅船身一塊塊換過新板。" }
-        })
-      ]
-    },
-    {
-      id: "pb_winter",
-      pass: true,
-      stage: 16,
-      year: 208,
-      character: "劉備",
-      title: "城裡過冬",
-      dialogue: "江陵城下嘅東吳營帳，一座座拆走。蘆花白咗，又落咗一場霜。傷兵拆咗繃帶，市集慢慢有人擺檔。一個冬天，就咁過去。",
-      append: [
-        { hasFlags: ["c12_via_fei"], text: "南門換咗人守。張飛走嗰日，冇人送。" },
-        { hasFlags: ["c12_via_truce"], lacksFlags: ["c12_via_fei"], text: "城下冇再響箭，街坊出城打柴，膽大咗少少。" },
-        { hasFlags: ["c12_via_stand"], lacksFlags: ["c12_via_fei", "c12_via_truce"], text: "城頭你支旗，一日都冇落過。" },
-        { hasFlags: ["gift_wuxi"], lacksFlags: ["c12_via_fei", "c12_via_truce", "c12_via_stand"], text: "送上山嘅鹽鐵冇退返嚟，山上亦冇人落嚟。" },
-        { hasFlags: ["robbed_tribe"], lacksFlags: ["gift_wuxi", "c12_via_fei", "c12_via_truce", "c12_via_stand"], text: "武陵山界嗰邊，夜夜有火光，冇人落嚟。" }
-      ],
-      choices: [
-        opt("上城樓望下游。船未返，這座城先記住。", {}, "pb_reed", {
-          afterLine: { who: "劉備", text: "下游冇船。冇船，唔等於冇人記得呢座城。" }
         })
       ]
     },
@@ -53,6 +32,17 @@
       year: 208,
       character: "",
       title: "蘆葦蕩",
+      mergedLead: {
+        dialogue: "江陵城下嘅東吳營帳，一座座拆走。蘆花白咗，又落咗一場霜。傷兵拆咗繃帶，市集慢慢有人擺檔。一個冬天，就咁過去。",
+        append: [
+          { hasFlags: ["c12_via_fei"], text: "南門換咗人守。張飛走嗰日，冇人送。" },
+          { hasFlags: ["c12_via_truce"], lacksFlags: ["c12_via_fei"], text: "城下冇再響箭，街坊出城打柴，膽大咗少少。" },
+          { hasFlags: ["c12_via_stand"], lacksFlags: ["c12_via_fei", "c12_via_truce"], text: "城頭你支旗，一日都冇落過。" },
+          { hasFlags: ["gift_wuxi"], lacksFlags: ["c12_via_fei", "c12_via_truce", "c12_via_stand"], text: "送上山嘅鹽鐵冇退返嚟，山上亦冇人落嚟。" },
+          { hasFlags: ["robbed_tribe"], lacksFlags: ["gift_wuxi", "c12_via_fei", "c12_via_truce", "c12_via_stand"], text: "武陵山界嗰邊，夜夜有火光，冇人落嚟。" }
+        ],
+        afterLine: { who: "劉備", text: "下游冇船。冇船，唔等於冇人記得呢座城。" }
+      },
       dialogue: "開春前，江邊蘆葦蕩有人嗌救命。一隻細船翻咗，一個男人攬住船板，半身浸喺凍水入面。岸邊兩個散兵企喺度，冇人郁。散兵甲：「邊個知佢係邊個。救返嚟，多張口食米。」水入面嘅人：「……救我。」",
       choices: [
         opt("自己落水拉佢上來。人可活，眾人亦見到你做咗。", { prestige: 1 }, "pb_reed_saved", { flags: ["pb_tan_saved"] }),
@@ -97,26 +87,9 @@
         { hasFlags: ["held_xinye"], text: "北面新野仲在，舊路行得。" }
       ],
       choices: [
-        opt("北上打樊城外郭，搶糧，不入內城。", {}, "pb_fan_road"),
+        opt("北上打樊城外郭，搶糧，不入內城。", {}, "pb_fan_wall"),
         opt("落城外碼頭，睇有冇奇人可招。成敗未定，先去問。", {}, "pb_quay"),
         opt("邊度都唔去，守住江陵", {}, "pb_stay")
-      ]
-    },
-    {
-      id: "pb_fan_road",
-      pass: true,
-      stage: 16,
-      year: 208,
-      character: "劉備",
-      title: "新野舊路",
-      dialogue: "兵馬沿住舊路北上。路過新野，舊城牆燒黑咗一截，路邊有人認得你支旗。",
-      append: [
-        { hasFlags: ["held_xinye"], text: "新野城頭仲掛住你支旗，守城嘅人開城迎你。" },
-        { lacksFlags: ["held_xinye"], text: "新野城頭換咗旗，你繞過城外行。" },
-        { has: ["趙雲"], text: "「前面就係樊城。外郭有糧。」" }
-      ],
-      choices: [
-        opt("繼續北上，直指樊城外郭，不入城。", {}, "pb_fan_wall")
       ]
     },
     {
@@ -125,6 +98,14 @@
       year: 208,
       character: "",
       title: "樊城外郭",
+      mergedLead: {
+        dialogue: "兵馬沿住舊路北上。路過新野，舊城牆燒黑咗一截，路邊有人認得你支旗。",
+        append: [
+          { hasFlags: ["held_xinye"], text: "新野城頭仲掛住你支旗，守城嘅人開城迎你。" },
+          { lacksFlags: ["held_xinye"], text: "新野城頭換咗旗，你繞過城外行。" },
+          { has: ["趙雲"], text: "「前面就係樊城。外郭有糧。」" }
+        ]
+      },
       dialogue: "樊城外郭守兵唔多，見到你支旗，先亂咗一陣。內城不入，城頭仍係曹軍支旗。",
       choices: [
         opt("正面攻外郭，搶糧即走，不佔樊城。", { food: 3 }, "pb_fan_market", {

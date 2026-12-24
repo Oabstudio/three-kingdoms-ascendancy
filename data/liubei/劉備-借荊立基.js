@@ -53,7 +53,8 @@
       },
       append: [
         { hasFlags: ["held_xinye"], text: "新野仲在。北線有一座前哨，唔係空話。" },
-        { hasFlags: ["borrowed_arrows"], text: "草船嗰一夜借來嘅箭，帳裡人仲記得——談判桌上，可以當一句硬氣，唔好當已有南郡。" }
+        { hasFlags: ["borrowed_arrows"], text: "草船嗰一夜借來嘅箭，帳裡人仲記得——談判桌上，可以當一句硬氣，唔好當已有南郡。" },
+        { hasFlags: ["cao_released"], lacksFlags: ["cao_slain", "cao_caught"], text: "華容泥路上，你曾經放佢走。呢筆，帳裡人都記得。" }
       ],
       choices: [
         opt("先看清帳裡局面，再決定腳踏邊處。人未出城。", {}, null, {
@@ -227,14 +228,17 @@
       choices: [
         opt("先下長沙，再取桂陽、零陵。三郡都會到手，兵糧先損。", { army: -300, food: -2, prestige: 1 }, "c12_south_camp", {
           flags: ["took_changsha", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "先入長沙，桂陽、零陵隨後亦到手。三郡都在帳上，未再佔別城。" }
         }),
         opt("分兵同時壓長沙、桂陽、零陵。三郡到手快，兵散得更多。", { army: -500, food: -3, prestige: 2 }, "c12_south_camp", {
           flags: ["jingnan_tri", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "三路齊壓。長沙、桂陽、零陵都到手，兵散得較多，未再佔別城。" }
         }),
         opt("圍而不攻，先下書招降。三郡仍要到手，少流血，糧會耗。", { food: -2, people: 1, prestige: 1 }, "c12_south_camp", {
           flags: ["jingnan_letter", "jingnan_push"],
+          map: { changsha: "liubei", guiyang: "liubei", lingling: "liubei" },
           afterLine: { who: "劉備", text: "書先到，刀未屠城。長沙、桂陽、零陵都到手，未再佔別城。" }
         })
       ]
@@ -251,7 +255,8 @@
       append: [
         { hasFlags: ["jingnan_letter"], text: "招降書先到嘅城，門開得齊整些。" },
         { hasFlags: ["jingnan_tri"], text: "三路並進，地到手快，兵亦散。" },
-        { hasAny: ["cao_slain", "cao_caught", "north_defectors"], text: "北軍舊部與荊州舊吏有人來投——收則兵力威望增，孫劉都更忌你。" }
+        { hasAny: ["cao_slain", "cao_caught", "north_defectors"], text: "北軍舊部與荊州舊吏有人來投——收則兵力威望增，孫劉都更忌你。" },
+        { hasFlags: ["took_changsha"], text: "先入長沙，再逐郡推進，兵糧損得少啲，腳步亦穩。" }
       ],
       choices: [
         opt("收起地圖回帳。長沙、桂陽、零陵已到手，下一程再理人。", {}, "c12_settle", {

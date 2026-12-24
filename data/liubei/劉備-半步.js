@@ -11,7 +11,7 @@
   ];
   var afterHalf = [
     { all: ["zhuge_to_wu"], notFallen: "諸葛亮", next: "c16_counter" },
-    { next: "c16_staff" }
+    { next: "c16_settle" }
   ];
   var gossip = "另有閒話傳到帳外。話唔係衝著城來嘅，是衝著還在列嘅那幾個人。誰聽了，誰沒聽，今日冇定論。";
   kit.registerEvents([
@@ -76,7 +76,7 @@
         { text: "\n「看見就夠。兵，不出。城，不取。」" }
       ],
       choices: [
-        opt("探報收下。兵不出，城不取。", {}, "c16_staff", { nextIf: afterHalf })
+        opt("探報收下。兵不出，城不取。", {}, "c16_settle", { nextIf: afterHalf })
       ]
     },
     {
@@ -96,7 +96,7 @@
         { text: "\n「來意送到峽口，刀未出鞘。」" }
       ],
       choices: [
-        opt("來意送到峽口。人未入。", {}, "c16_staff", { nextIf: afterHalf })
+        opt("來意送到峽口。人未入。", {}, "c16_settle", { nextIf: afterHalf })
       ]
     },
     {
@@ -116,7 +116,7 @@
         { text: "\n「兩頭都聽見。腳，仲喺荊。」" }
       ],
       choices: [
-        opt("兩頭都不進。腳仍在荊。", {}, "c16_staff", { nextIf: afterHalf })
+        opt("兩頭都不進。腳仍在荊。", {}, "c16_settle", { nextIf: afterHalf })
       ]
     },
     {
@@ -139,43 +139,18 @@
         { text: "\n東邊呢一下，唔係開戰。是將你剛定嘅半步，按回你從前順手嘅那條路。你點接？" }
       ],
       choices: [
-        opt("先停住，看他逼的是哪一頭。", {}, "c16_staff", {
+        opt("先停住，看他逼的是哪一頭。", {}, "c16_settle", {
           flags: ["c16_saw"],
           afterLine: { who: "劉備", text: "不追。先看他要我往哪裡跑。" }
         }),
-        opt("照舊，把人再往順手的那邊推。", {}, "c16_staff", {
+        opt("照舊，把人再往順手的那邊推。", {}, "c16_settle", {
           flags: ["c16_missed"],
           afterLine: { who: "劉備", text: "舊路我熟。再走一次。" }
         }),
-        opt("收回城裡，這半步先不爭。", {}, "c16_staff", {
+        opt("收回城裡，這半步先不爭。", {}, "c16_settle", {
           flags: ["c16_pulled"],
           afterLine: { who: "劉備", text: "人先收回來。爭，留待看清。" }
         })
-      ]
-    },
-    {
-      id: "c16_staff",
-      pass: true,
-      stage: 21,
-      year: 209,
-      character: "劉備",
-      title: "班底再認",
-      hereIf: jingHere,
-      dialogue: "半步已定。門口、前哨、南門，再認一次。",
-      append: [
-        { hasFlags: ["zhuge_to_wu"], has: ["龐統"], text: "\n" + gossip },
-        { hasFlags: ["zhuge_to_wu"], has: ["法正"], lacks: ["龐統"], text: "\n" + gossip },
-        { hasFlags: ["zhuge_to_wu"], has: ["黃忠"], lacks: ["龐統", "法正"], text: "\n" + gossip },
-        { hasFlags: ["zhuge_to_wu"], has: ["魏延"], lacks: ["龐統", "法正", "黃忠"], text: "\n" + gossip },
-        { hasFlags: ["roster_huang"], has: ["黃忠"], text: "\n「城我守。西行或北望，唔係所有刀都要離開門口。」\n「門口交給你。」" },
-        { hasFlags: ["roster_weiyan"], has: ["魏延"], text: "\n「前哨我願先。只是今日說嘅是半步，我聽令。」" },
-        { hasFlags: ["weiyan_held_back"], lacksFlags: ["roster_weiyan"], text: "\n魏延仲喺副伍。他請嘅位置，今日只再問一句，不改佢嘅列。" },
-        { has: ["張飛"], hasAny: ["fei_returned", "fei_back"], text: "\n「刀我拎。你望邊，我跟到你叫停。」" },
-        { hasAny: ["fei_gate_only", "fei_left_aside"], lacksFlags: ["fei_returned", "fei_back"], lacks: ["張飛"], text: "\n張飛守門，不入帳。再認嘅是門，唔係舊帳翻完。" },
-        { lacks: ["張飛"], lacksFlags: ["fei_gate_only", "fei_left_aside"], text: "\n南門嗰一列是空嘅。今日不將唔喺嘅人寫回來。" }
-      ],
-      choices: [
-        opt("班底再認過。半步收到呢度。", {}, "c16_settle")
       ]
     },
     {
@@ -185,6 +160,22 @@
       character: "劉備",
       title: "半步走完",
       hereIf: jingHere,
+      mergedLead: {
+        dialogue: "半步已定。門口、前哨、南門，再認一次。",
+        hereIf: jingHere,
+        append: [
+          { hasFlags: ["zhuge_to_wu"], has: ["龐統"], text: "\n" + gossip },
+          { hasFlags: ["zhuge_to_wu"], has: ["法正"], lacks: ["龐統"], text: "\n" + gossip },
+          { hasFlags: ["zhuge_to_wu"], has: ["黃忠"], lacks: ["龐統", "法正"], text: "\n" + gossip },
+          { hasFlags: ["zhuge_to_wu"], has: ["魏延"], lacks: ["龐統", "法正", "黃忠"], text: "\n" + gossip },
+          { hasFlags: ["roster_huang"], has: ["黃忠"], text: "\n「城我守。西行或北望，唔係所有刀都要離開門口。」\n「門口交給你。」" },
+          { hasFlags: ["roster_weiyan"], has: ["魏延"], text: "\n「前哨我願先。只是今日說嘅是半步，我聽令。」" },
+          { hasFlags: ["weiyan_held_back"], lacksFlags: ["roster_weiyan"], text: "\n魏延仲喺副伍。他請嘅位置，今日只再問一句，不改佢嘅列。" },
+          { has: ["張飛"], hasAny: ["fei_returned", "fei_back"], text: "\n「刀我拎。你望邊，我跟到你叫停。」" },
+          { hasAny: ["fei_gate_only", "fei_left_aside"], lacksFlags: ["fei_returned", "fei_back"], lacks: ["張飛"], text: "\n張飛守門，不入帳。再認嘅是門，唔係舊帳翻完。" },
+          { lacks: ["張飛"], lacksFlags: ["fei_gate_only", "fei_left_aside"], text: "\n南門嗰一列是空嘅。今日不將唔喺嘅人寫回來。" }
+        ]
+      },
       dialogue: "半步走完了。北是探報，西是峽口，或兩頭都不進。城池冇易手。下一程，才是門牌。",
       voice: [
         { hasFlags: ["zhuge_to_wu", "c16_saw"], character: "劉備", dialogue: "東邊嘅壓還在。陣腳冇散。城池冇易手。下一程，才是門牌。" },
