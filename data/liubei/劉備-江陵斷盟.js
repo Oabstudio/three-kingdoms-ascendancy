@@ -144,8 +144,7 @@
         choices: [
           opt("死守待變，等東吳先退。旗不降，糧同兵都會損。", { food: -2, army: -300, prestige: 1 }, null, { gateGroup: "hold", jlKind: "hold", deathRoll: "jl", afterLine: { who: "劉備", text: "城上的旗沒有降。東吳攻過一輪，沒有破門，其後收遠一截。江陵還在。" } }),
           opt("夜間出襲對方營栅。能擾營，亦會折兵。", { army: -500, prestige: 1 }, null, { gateGroup: "hold", jlKind: "raid" }),
-          opt("開一小門放東南殘部入城，再繼續守。糧更緊，罵聲會少。", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["looked_back"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
-          opt("開一小門放東南殘部入城，再繼續守。糧更緊，罵聲會少。", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needFlags: ["abandoned_people"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
+          opt("開一小門放東南殘部入城，再繼續守。糧更緊，罵聲會少。", { food: -2, people: 2, prestige: 1 }, null, { gateGroup: "hold", jlKind: "open", needAny: ["looked_back", "abandoned_people"], afterLine: { who: "劉備", text: "門開一縫，人入城，糧更緊，城裡卻少了一截罵聲。" } }),
           opt("開倉分米，城不交，換雙方收兵。倉會薄，城仍不寫給東吳。", { food: -3, people: 1, prestige: 1 }, null, { gateGroup: "parley", jlKind: "rice", afterLine: { who: "劉備", text: "米可以分一截。城，不寫在你的帳上。" } }),
           opt("米同城都不讓，談判到此為止。話聽完，門同倉都不開。", { prestige: 1 }, null, { gateGroup: "parley", jlKind: "hold", afterLine: { who: "劉備", text: "話我聽完。城同倉，我都不開。" } }),
           opt("承認日後再議，先換對方退兵。今日城仍在，名會損，明日還要再談。", { prestige: -1, people: 1 }, null, { gateGroup: "parley", jlKind: "later", afterLine: { who: "劉備", text: "城今日是我的。明日怎麼寫，另算。你先退。" } }),

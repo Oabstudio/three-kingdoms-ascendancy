@@ -1677,6 +1677,7 @@
       view.choices = (view.choices || []).filter(function (choice) {
         if (!choice || choice.gateGroup !== group) return false;
         if (choice.needFlags && !hasAllFlags(choice.needFlags)) return false;
+        if (choice.needAnyFlags && !hasAnyFlag(choice.needAnyFlags)) return false;
         return true;
       });
       var seenGate = {};
