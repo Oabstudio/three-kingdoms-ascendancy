@@ -134,13 +134,6 @@
           opt("收到呢度，兩邊都未追盡", { people: 1, prestige: 1 }, "p15_ash", {
             needFlags: ["fire_short"]
           }),
-          opt("退守江夏，保住城", { army: 300, people: 1, prestige: -1 }, null, {
-            ending: "liubei_retreat",
-            flags: ["fell_back"],
-            needFlags: ["fire_short"],
-            here: "jiangxia",
-            map: { chibi: "cao", jiangxia: "liubei" }
-          }),
           opt("夜襲得手，收埋呢一仗", { people: 1, food: 1, prestige: 1 }, "p14_order", {
             flags: ["claimed_raid"],
             needFlags: ["raid_success"],
@@ -155,20 +148,13 @@
           opt("收到呢度，兩邊都未追盡", { people: 1, prestige: 1 }, "p15_ash", {
             needFlags: ["raid_ambushed"]
           }),
-          opt("退守江夏，保住城", { army: 300, people: 1, prestige: -1 }, null, {
-            ending: "liubei_retreat",
-            flags: ["fell_back"],
-            needFlags: ["raid_ambushed"],
-            here: "jiangxia",
-            map: { chibi: "cao", jiangxia: "liubei" }
-          }),
           opt("江面未分勝負，先收到呢度", { prestige: 1 }, "p15_ash", {
             needFlags: ["bitter_fight"]
           }),
           opt("退守江夏，保住城", { army: 300, people: 1, prestige: -1 }, null, {
             ending: "liubei_retreat",
             flags: ["fell_back"],
-            needFlags: ["bitter_fight"],
+            needAny: ["fire_short", "raid_ambushed", "bitter_fight"],
             here: "jiangxia",
             map: { chibi: "cao", jiangxia: "liubei" }
           }),
