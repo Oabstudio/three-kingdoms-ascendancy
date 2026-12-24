@@ -111,7 +111,6 @@
     },
     {
       id: "c17_stay",
-      pass: true,
       stage: 22,
       year: 209,
       character: "劉備",
@@ -122,7 +121,8 @@
         { text: "\n「牌不揭。腳，仲喺荊。」" }
       ],
       choices: [
-        opt("牌不揭。人留在荊上。", {}, "c17_fork")
+        opt("牌不揭。人留在荊上。", {}, "c17_fork"),
+        opt("印綬放下，歸田。", {}, "c5_stir")
       ]
     },
     {

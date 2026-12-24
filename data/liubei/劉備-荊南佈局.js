@@ -28,7 +28,6 @@
   kit.registerEvents([
     {
       id: "c13_open",
-      pass: true,
       stage: 18,
       year: 209,
       character: "諸葛亮",
@@ -48,6 +47,11 @@
         opt("先理降將同舊吏。地在人手裡，才算是你的地。", {}, "c13_people", {
           flags: ["c13_begun"],
           afterLine: { who: "劉備", text: "地在人手裡，才叫地。" }
+        }),
+        opt("盟已冷，兵又薄。入山問五溪，請沙摩柯做主力。", {}, "c2_enter", {
+          needAny: ["c12_from_broke", "c12_from_rift", "broke_alliance", "broke_sun_liu"],
+          armyBelow: 20000,
+          afterLine: { who: "劉備", text: "正面不夠。山裡若還肯認，就去問一句。" }
         })
       ]
     },
@@ -225,7 +229,8 @@
         { hasFlags: ["jingnan_base"], text: "對方不認你自取為「無主之地」。" },
         { hasFlags: ["north_peek_done"], text: "賀詞像刀：恭喜北進——下一句是問你還認不認江東。" },
         { hasFlags: ["c12_from_broke"], text: "無盟。來聲唔係勸，是壓。" },
-        { hasFlags: ["accepted_defectors", "north_peek_done"], text: "巡船已近岸。白熱，就在今夜嘅燈距裡。" }
+        { hasFlags: ["accepted_defectors", "north_peek_done"], text: "巡船已近岸。白熱，就在今夜嘅燈距裡。" },
+        { hasFlags: ["pardoned_watch"], lacksFlags: ["roster_huang", "weiyan_held_back", "generals_deferred"], text: "赦而不重用的風聲還在。郡將沒有來見，城裡只把這句話又聽了一次。" }
       ],
       choices: [
         opt("回書軟中帶硬：願一齊拒北軍，地界可以再談。刀先對外。", {}, "c13_layout", {
