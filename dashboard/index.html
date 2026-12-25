@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 虛擬辦公室 MVP</title>
+  <style>
+    :root {
+      --bg: #161310;
+      --panel: #221c17;
+      --ink: #f3eadb;
+      --muted: #b7aa97;
+      --line: #3a3128;
+      --gold: #d4b483;
+      --working: #3dbe7a;
+      --resting: #7f8b99;
+      --waiting: #e0b14a;
+      --blocked: #d4534a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+    .banner {
+      background: linear-gradient(180deg, #2b231c, var(--panel));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .banner h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0.04em;
+    }
+    .banner p { margin: 6px 0; color: var(--muted); }
+    .banner strong { color: var(--gold); }
+    .banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    .progress-track {
+      margin-top: 14px;
+      height: 10px;
+      background: #3a3128;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .role-name { font-size: 20px; font-weight: 700; }
+    .lamp {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--resting);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.04);
+    }
+    .lamp.WORKING { background: var(--working); }
+    .lamp.RESTING { background: var(--resting); }
+    .lamp.WAITING { background: var(--waiting); }
+    .lamp.BLOCKED { background: var(--blocked); }
+    .status-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .status-text {
+      font-size: 18px;
+      margin: 0 0 12px;
+    }
+    .quota-label, .reset-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .quota-track {
+      margin: 6px 0 10px;
+      height: 8px;
+      background: #3a3128;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .quota-fill {
+      height: 100%;
+      width: 0;
+      background: #8fb7d8;
+    }
+    .error {
+      background: #3a1d1b;
+      border: 1px solid #7a3a34;
+      color: #ffd8d4;
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .note { color: var(--muted); font-size: 13px; margin-top: 18px; }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="error" class="error" hidden></div>
+    <section class="banner" id="banner">
+      <h1>AI 虛擬辦公室 MVP</h1>
+      <p id="banner-text">正在讀取專案狀態…</p>
+      <p id="banner-meta" class="banner-meta"></p>
+      <div class="progress-track" aria-label="專案總進度">
+        <div class="progress-fill" id="project-progress"></div>
+      </div>
+    </section>
+    <section class="grid" id="staff-grid" aria-label="六崗員工卡"></section>
+    <p class="note" id="test-note"></p>
+  </main>
+  <script>
+    const STATUS_LABEL = {
+      WORKING: "工作中",
+      RESTING: "休息",
+      WAITING: "等待",
+      BLOCKED: "停損"
+    };
+
+    function showError(message) {
+      const box = document.getElementById("error");
+      box.hidden = false;
+      box.textContent = message;
+    }
+
+    function pct(used, limit) {
+      if (!limit) return 0;
+      return Math.max(0, Math.min(100, (used / limit) * 100));
+    }
+
+    function render(project, ledger) {
+      const progress = project.progress || {};
+      const percent = Number(progress.percent || 0);
+      document.getElementById("banner-text").textContent =
+        progress.banner || "尚未寫入總進度說明。";
+      document.getElementById("banner-meta").innerHTML =
+        "<span>目前主線：<strong>" + (project.current_route_label || project.current_route) + "</strong></span>" +
+        "<span>階段：<strong>" + project.current_stage + "</strong>（" + project.current_stage_status + "）</span>" +
+        "<span>當前章節：<strong>" + (project.current_chapter_label || project.current_chapter || "無") + "</strong></span>" +
+        "<span>下一棒：<strong>" + (project.next_role_label || project.next_role) + "</strong></span>" +
+        "<span>下一階段：<strong>" + project.next_stage + "</strong></span>";
+      document.getElementById("project-progress").style.width = percent + "%";
+
+      const resetLabel = ledger.reset_at_is_test_value
+        ? "RESET（測試值）"
+        : "RESET";
+      const resetAt = ledger.reset_at || "未設定";
+      const grid = document.getElementById("staff-grid");
+      grid.innerHTML = "";
+
+      (ledger.roles || []).forEach(function (role) {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.dataset.role = role.id || role.name;
+        const used = Number(role.used_tokens || 0);
+        const limit = Number(role.weekly_limit || 0);
+        card.innerHTML =
+          '<div class="card-head">' +
+            '<div class="role-name"></div>' +
+            '<span class="lamp" title=""></span>' +
+          "</div>" +
+          '<div class="status-line"><span class="status-code"></span><span class="task-id"></span></div>' +
+          '<p class="status-text"></p>' +
+          '<div class="quota-label"><span>已用 / 每週上限</span><span class="quota-num"></span></div>' +
+          '<div class="quota-track"><div class="quota-fill"></div></div>' +
+          '<div class="reset-line"><span class="reset-label"></span><span class="reset-at"></span></div>';
+        card.querySelector(".role-name").textContent = role.name;
+        const lamp = card.querySelector(".lamp");
+        lamp.classList.add(role.status);
+        lamp.title = role.status;
+        card.querySelector(".status-code").textContent =
+          (STATUS_LABEL[role.status] || role.status) + " · " + role.status;
+        card.querySelector(".task-id").textContent =
+          role.current_task_id ? ("工單 " + role.current_task_id) : "尚未派工";
+        card.querySelector(".status-text").textContent = role.status_text;
+        card.querySelector(".quota-num").textContent = used + " / " + limit;
+        card.querySelector(".quota-fill").style.width = pct(used, limit) + "%";
+        card.querySelector(".reset-label").textContent = resetLabel;
+        card.querySelector(".reset-at").textContent = resetAt;
+        grid.appendChild(card);
+      });
+
+      const notes = [];
+      if (ledger.is_test_baseline) notes.push(ledger.notes);
+      if (ledger.reset_at_is_test_value) notes.push(ledger.reset_at_note);
+      if (project.notes) notes.push(project.notes);
+      document.getElementById("test-note").textContent = notes.join(" ");
+    }
+
+    async function loadJson(path) {
+      const response = await fetch(path, { cache: "no-store" });
+      if (!response.ok) throw new Error(path + " 讀取失敗（" + response.status + "）");
+      return response.json();
+    }
+
+    async function boot() {
+      try {
+        const project = await loadJson("../state/project_state.json");
+        const ledger = await loadJson("../state/quota_ledger.json");
+        render(project, ledger);
+      } catch (err) {
+        showError(
+          "無法讀取 state JSON。請在倉庫根目錄啟動本地靜態伺服器後開啟 /dashboard/index.html。" +
+          " 例如：python3 -m http.server 8765 。直接用 file:// 開檔時，瀏覽器通常會擋 fetch。" +
+          " 錯誤：" + err.message
+        );
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "notes": "測試基準帳本，不是真實用量。weekly_limit 先六崗均分，只供儀表板與流水線測試。",
+  "is_test_baseline": true,
+  "weekly_pool_tokens": 600000,
+  "split_rule": "even_six_roles_for_testing",
+  "reset_at": "2026-12-29T00:00:00+08:00",
+  "reset_at_is_test_value": true,
+  "reset_at_note": "測試用 RESET 時間，不是真實用量重置紀錄。",
+  "allowed_statuses": ["WORKING", "RESTING", "WAITING", "BLOCKED"],
+  "status_text_rule": "嚴格 5 至 8 個字",
+  "roles": [
+    {
+      "id": "leader",
+      "name": "Leader",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "WAITING",
+      "status_text": "劉備線已暫停",
+      "current_task_id": null
+    },
+    {
+      "id": "programmer",
+      "name": "程式員",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "RESTING",
+      "status_text": "暫停修補待命",
+      "current_task_id": null
+    },
+    {
+      "id": "artist",
+      "name": "美術",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "RESTING",
+      "status_text": "美術崗位休息",
+      "current_task_id": null
+    },
+    {
+      "id": "writer",
+      "name": "編劇",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "WAITING",
+      "status_text": "等待曹操大綱",
+      "current_task_id": null
+    },
+    {
+      "id": "playtester",
+      "name": "試玩員",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "RESTING",
+      "status_text": "試玩崗位休息",
+      "current_task_id": null
+    },
+    {
+      "id": "game_designer",
+      "name": "遊戲設計師",
+      "weekly_limit": 100000,
+      "used_tokens": 0,
+      "status": "WAITING",
+      "status_text": "等待大綱開工",
+      "current_task_id": null
+    }
+  ]
+}
