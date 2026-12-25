@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "office": "ai-virtual-office-mvp",
+  "notes": "測試用專案狀態。劉備線細修目前暫停，可轉 ready。曹操線大綱尚未開始拆解，亦未建立 cao_outline.json。",
+  "current_route": "liu_bei",
+  "current_route_label": "劉備線細修",
+  "current_stage": "liu_bei_maint",
+  "current_stage_status": "paused",
+  "current_chapter": null,
+  "current_chapter_label": "劉備線細修暫停，尚未進入曹操章節",
+  "next_stage": "cao_cao_outline",
+  "next_role": "Leader",
+  "next_role_label": "Leader",
+  "dispatch_open": false,
+  "outline_started": false,
+  "state_machine": {
+    "order": [
+      "liu_bei_maint",
+      "cao_cao_outline",
+      "cao_cao_ch01",
+      "cao_cao_chNN",
+      "sun_quan_outline"
+    ],
+    "chapter_pattern": "cao_cao_chNN",
+    "chapter_count_note": "曹操線章數待 cao_cao_outline 拆解後再定。此處只預留 ch01 與後續章節位置。",
+    "stages": {
+      "liu_bei_maint": {
+        "label": "劉備線細修",
+        "status": "paused",
+        "allowed_statuses": ["paused", "ready"],
+        "can_transition_to_ready": true,
+        "next": "cao_cao_outline"
+      },
+      "cao_cao_outline": {
+        "label": "曹操線大綱",
+        "status": "not_started",
+        "next": "cao_cao_ch01"
+      },
+      "cao_cao_ch01": {
+        "label": "曹操線第 1 章",
+        "status": "not_started",
+        "next": "cao_cao_chNN"
+      },
+      "cao_cao_chNN": {
+        "label": "曹操線後續章節",
+        "status": "not_started",
+        "pattern": "cao_cao_chNN",
+        "next": "sun_quan_outline"
+      },
+      "sun_quan_outline": {
+        "label": "孫權線大綱",
+        "status": "not_started",
+        "next": null
+      }
+    }
+  },
+  "stop_loss": {
+    "same_task_consecutive_rejections": 2,
+    "on_threshold_status": "BLOCKED",
+    "rule": "同一工單連續退件 2 次，該工單與負責崗位轉 BLOCKED，停止再派。"
+  },
+  "progress": {
+    "completed_stages": 0,
+    "total_stages": 5,
+    "percent": 0,
+    "banner": "劉備線細修暫停。下一階段是曹操線大綱，尚未開始拆解。"
+  }
+}
