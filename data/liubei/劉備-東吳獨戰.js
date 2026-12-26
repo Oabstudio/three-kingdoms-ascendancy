@@ -183,9 +183,9 @@
           flags: ["wu_won_alone", "aid_helped_wu"],
           afterLine: { who: "劉備", text: "冷書收下。助過，冇盟。江夏，我自己守。" }
         }),
-        opt("回書一句：助過，唔争功", { prestige: 1 }, "p15_ash", {
+        opt("回書一句：助過，唔爭功", { prestige: 1 }, "p15_ash", {
           flags: ["aid_helped_wu", "claimed_no_merit"],
-          afterLine: { who: "劉備", text: "助過，唔争功。回書就呢一句。" }
+          afterLine: { who: "劉備", text: "助過，唔爭功。回書就呢一句。" }
         })
       ]
     },

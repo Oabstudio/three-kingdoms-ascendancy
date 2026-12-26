@@ -65,7 +65,7 @@
       title: "得箭回營",
       dialogue: "點算啲箭入冊，周瑜個樣窒一窒，跟住即刻笑返：「孔明真係神算。」魯肅唞返啖氣，營帳上面暫時唔提廢除聯盟。火攻前一晚，聯軍名冊上面，你仲有份。",
       choices: [
-        opt("不争功，請示連環下一步", { prestige: 1 }, "p9_chain", {
+        opt("不爭功，請示連環下一步", { prestige: 1 }, "p9_chain", {
           flags: ["borrowed_arrows"],
           afterLine: { who: "劉備", text: "箭已交。下一計，聽營中令。" }
         }),
