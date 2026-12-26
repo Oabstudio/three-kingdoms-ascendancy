@@ -293,7 +293,7 @@
       append: [
         { hasFlags: ["borrowed_arrows"], text: "回書提了一句舊事：箭曾過船。借地，便當新帳。" },
         { hasAny: ["c12_from_broke", "broke_sun_liu", "broke_alliance"], text: "對方不認舊盟。借，只作權宜，字字是債。" },
-        { hasFlags: ["c12_from_stalemate"], hasAny: ["self_first", "c12_via_rift"], text: "盟未撕，心已凉。借地像在薄冰上走路。" }
+        { hasFlags: ["c12_from_stalemate"], hasAny: ["self_first", "c12_via_rift"], text: "盟未撕，心已涼。借地像在薄冰上走路。" }
       ],
       choices: [
         opt("接受借地，先落地再算債。腳下有地，名損一截，紙上有還期。", { prestige: -1 }, "c12_settle", {

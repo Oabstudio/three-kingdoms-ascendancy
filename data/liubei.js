@@ -211,7 +211,7 @@
   var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仍沒有易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已無諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仍冇易手。" };
   var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仍是分開的", desc: "退守之後，劉備病了。病冇好。他死咗。天下仍是分開嘅。一統，冇成。" };
   var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也輸咗。天下，收到一處。" };
-  var c4Jing = { id: "liubei_c4_jing_autonomy", category: "path", title: "荊州自治・偏安一隅", epithet: "孤城不爭，日子仍在荊上", desc: "你守荊不西，亦未北窺。西、北、天下，都不再問。城門按時開閉，倉廪按季入冊。荊州不再是問鼎的跳板，只是一隅可以過夜的地方。" };
+  var c4Jing = { id: "liubei_c4_jing_autonomy", category: "path", title: "荊州自治・偏安一隅", epithet: "孤城不爭，日子仍在荊上", desc: "你守荊不西，亦未北窺。西、北、天下，都不再問。城門按時開閉，倉廩按季入冊。荊州不再是問鼎的跳板，只是一隅可以過夜的地方。" };
   var c5Fields = { id: "liubei_c5_fields", category: "path", title: "歸隱田園", epithet: "印綬放下，旗不再叫人去死", desc: "三向都不揭之後，你把印綬放下。城交給留下的人守。田壟上的草比旗高。江上有船經過，沒有靠岸。你沒有追問是誰的旗。" };
   c15Stay.alts = [
     { flags: ["zhuge_left_liu"], id: "liubei_c15_left" },

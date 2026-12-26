@@ -107,7 +107,7 @@
       character: "劉備",
       title: "只養荊",
       hereIf: jingHere,
-      dialogue: "北面嘅探子召回。西面嘅使節不遣。城防加冊，倉廪按季。半步，走在自己城裡。",
+      dialogue: "北面嘅探子召回。西面嘅使節不遣。城防加冊，倉廩按季。半步，走在自己城裡。",
       append: [
         { hasFlags: ["chose_hold_jing"], text: "\n先前就守荊不西。今日將呢個守，再養厚一點。" },
         { hasFlags: ["layout_stable"], text: "\n佈局穩。養，是將穩嘅留下。" },

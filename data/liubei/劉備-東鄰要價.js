@@ -98,7 +98,7 @@
           c15Route: true,
           afterLines: [
             { who: "劉備", text: "價我不接。門，加木。" },
-            { who: "魯肅", text: "那這一季，就各自看着。" }
+            { who: "魯肅", text: "那這一季，就各自看著。" }
           ]
         }),
         opt("北邊先停一步，換東邊少逼一季。城不動，名損一截。", { prestige: -1 }, null, {

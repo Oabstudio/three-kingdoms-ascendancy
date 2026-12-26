@@ -37,7 +37,7 @@
       dialogue: "地有了說法。城牆換旗之後，人未齊，鄰未安。降將在觀望，舊吏兩頭看，東吳在聽風聲，北邊餘波未盡。帳裡若還有缺口，張飛唔喺，或五溪記仇，就更要趁早佈置。呢一章不談入川。先問：人收不收，鄰穩不穩。",
       append: [
         { hasFlags: ["jingnan_base"], text: "長沙、桂陽、零陵初定。倉要清，兵要編，城門要自己嘅人。" },
-        { hasFlags: ["debt_to_wu"], text: "脚下有一截是借來嘅。東吳嘅眼，比地圖更近。" },
+        { hasFlags: ["debt_to_wu"], text: "腳下有一截是借來嘅。東吳嘅眼，比地圖更近。" },
         { hasFlags: ["only_hold"], text: "未取三郡，佈局就在眼前城裡做——更窄，亦更易看清裂縫。" },
         { hasFlags: ["north_peek_done"], text: "北窺過一程，來投者未安插完。孫劉兩邊都更忌你手長。" },
         { hasFlags: ["held_cao_hostage"], text: "營中人質仲喺。每道軍令，都像隔住一條繩寫。" },
@@ -260,7 +260,7 @@
       append: [
         { hasFlags: ["fei_returned"], lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean"], text: "佈局大致穩。可以談西望。" },
         { lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean", "fei_estranged", "ignored_fei", "c12_via_fei", "fei_returned"], text: "佈局大致穩。可以談西望。" },
-        { hasAny: ["fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge"], text: "內裡未平。西進之前，先防自己绊自己。" },
+        { hasAny: ["fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge"], text: "內裡未平。西進之前，先防自己絆自己。" },
         { hasAny: ["sun_liu_hot", "sun_ignored"], text: "東鄰已熱。腹背之間，西望像逃，亦像破局。" }
       ],
       choices: [
