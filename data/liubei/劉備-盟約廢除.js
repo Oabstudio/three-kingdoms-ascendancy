@@ -29,7 +29,7 @@
       choices: [
         opt("請魯肅傳話，願聽苛刻條件", { prestige: -1 }, "av_beg_terms", { flags: ["begged_alliance"] }),
         opt("求情唔叩頭，只請寬限", { prestige: -2 }, "av_beg_terms", { flags: ["begged_alliance", "begged_soft"] }),
-        opt("算吧，唔求", {}, "av_solo_gate", { flags: ["alliance_void"] })
+        opt("算喇，唔求", {}, "av_solo_gate", { flags: ["alliance_void"] })
       ]
     },
     {
@@ -38,7 +38,7 @@
       year: 208,
       character: "周瑜",
       title: "苛刻續盟",
-      dialogue: "回覆掟咗喺你面前，周瑜唔見你，淨係派人讀出嚟：續盟可以——開打前再撥一倉米畀江東一齊用；前鋒啲搏命位你頂先；火攻令依然歸周瑜，你唔准爭做主帥。讀完之後，使者等緊你簽名確認。",
+      dialogue: "回覆掟咗喺你面前，周瑜唔見你，淨係派人讀出嚟：續盟可以——開打前再撥一倉米畀江東一齊用；前鋒啲搏命位你頂先；火攻令仲係歸周瑜，你唔准爭做主帥。讀完之後，使者等緊你簽名確認。",
       append: [
         { hasFlags: ["begged_soft"], text: "使者補多一句：唔會畀寬限，啲米要即日點交。" },
         { lacks: ["諸葛亮", "龐統", "徐庶", "法正", "司馬徽", "李鐵", "胡三"], text: "營帳入面一個軍師都冇，連環船嗰一關要有人出計，軍令先傳得落去。如果你簽咗名續盟，下一關就會喺連環船之前斷咗——唔係條路斷，係營帳入面冇人出計。想避開呢個局，可以揀「唔簽，寧願廢盟」。" }
@@ -67,7 +67,7 @@
           flags: ["retreated_jiangxia", "alliance_void"],
           afterLine: { who: "劉備", text: "門關上。盟紙揭走，赤壁嗰一仗，我唔再上冊。" }
         }),
-        opt("岸上仍派人探赤壁結果（純旁觀）", {}, "sw_watch1", { flags: ["retreated_jiangxia", "alliance_void", "solo_watch"] })
+        opt("岸上仲派人探赤壁結果（純旁觀）", {}, "sw_watch1", { flags: ["retreated_jiangxia", "alliance_void", "solo_watch"] })
       ]
     },
     {
@@ -88,7 +88,7 @@
         }
       },
       choices: [
-        opt("降級參戰，仍進連環計", { army: -200, prestige: -1 }, "p9_chain", {
+        opt("降級參戰，仲進連環計", { army: -200, prestige: -1 }, "p9_chain", {
           flags: ["followed_fireship", "alliance_void", "degraded_ally"],
           afterLine: { who: "劉備", text: "名可以無。船，我跟。" }
         })

@@ -82,7 +82,7 @@
             map: { fancheng: "liubei" },
             policy: { track: "anmin", delta: 1 },
             policyLabel: "準備・安民 +1",
-            afterLine: { who: "劉備", text: "樊城記住呢份人情，亦係個名。單靠呢一場，安民仲未齊，回頭仍要靠榜同稅。" }
+            afterLine: { who: "劉備", text: "樊城記住呢份人情，亦係個名。單靠呢一場，安民仲未齊，回頭仲要靠榜同稅。" }
           }),
           opt("只派趙雲去看，大軍留低", { army: 200, prestige: 1 }, "p1_gate", {
             recruit: "趙雲",

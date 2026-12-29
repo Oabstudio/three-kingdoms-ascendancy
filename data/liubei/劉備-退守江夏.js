@@ -127,7 +127,7 @@
         whenGone: {
           "趙雲": {
             character: "劉備",
-            dialogue: "江夏有漁民又有殘兵。趙雲已經戰死咗，新兵要搵其他人帶。你亦可以徵兵徵到盡，不過啲糧會好甘。"
+            dialogue: "江夏有漁民又有殘兵。趙雲已經戰死咗，新兵要搵其佢人帶。你亦可以徵兵徵到盡，不過啲糧會好甘。"
           }
         },
         dialogue: "江夏有漁民又有殘兵。趙雲已經喺你身邊，唔使再請過，可以叫佢帶新兵。你亦可以徵兵徵到盡，不過啲糧會好甘。",
@@ -152,7 +152,7 @@
         choices: [
           opt("聽魯肅講聯吳", { prestige: 2, people: 1 }, null, { flags: ["heard_lusu"] }),
           opt("先同自己軍師商量", { prestige: 3 }, null, { flags: ["asked_advisor"] }),
-          opt("推卻，話江夏自己守得住", { army: 200, people: 2, prestige: -2 }, null, { flags: ["refused_lusu"] })
+          opt("推但係，話江夏自己守得住", { army: 200, people: 2, prestige: -2 }, null, { flags: ["refused_lusu"] })
         ]
       }
   ]);

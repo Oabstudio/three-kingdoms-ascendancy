@@ -180,7 +180,7 @@
     var stalemateF = ["liubei_true_hold", "liubei_true_rift", "liubei_true_press", "liubei_true_press_gain", "liubei_city_true_hold", "liubei_city_true_rift", "liubei_city_true_press", "liubei_city_true_press_gain"];
     var jianglingG = ["liubei_jl_stand", "liubei_jl_truce", "liubei_jl_fei_leave", "liubei_jl_wuxi_still", "liubei_jl_wuxi_ease", "liubei_jl_fall"];
     if (huarongD.indexOf(endingId) !== -1) return "華容呢一段收到呢度。南郡一路，往後另寫。";
-    if (huarongE.indexOf(endingId) !== -1) return "華容呢一段收到呢度。曹操已唔再係北軍之主。往後另寫。";
+    if (huarongE.indexOf(endingId) !== -1) return "華容呢一段收到呢度。曹操已唔再係北軍嘅主。往後另寫。";
     if (stalemateF.indexOf(endingId) !== -1) {
       if (flags.indexOf("wu_won_alone") !== -1) {
         return "江面已定，東吳獨力打完赤壁。你自保江夏，呢一段收到呢度。南郡一路，往後另寫。";
@@ -189,27 +189,27 @@
           flags.indexOf("wu_won_alone") === -1 && flags.indexOf("wu_lost_chibi") === -1) {
         return "江夏自守呢一段，收到呢度。南郡一路，往後另寫。";
       }
-      return "江上未分勝負呢一段，收到呢度。南郡尚未寫入。";
+      return "江面仲未分勝負，戰事暫時停喺呢一幕，後續局勢未定。";
     }
-    if (jianglingG.indexOf(endingId) !== -1) return "江陵斷盟呢一段，收到呢度。往後尚未寫入。";
+    if (jianglingG.indexOf(endingId) !== -1) return "江陵斷盟之後，局勢暫時靜咗落嚟，往後風雲未定。";
     var preludeH = [
       "liubei_c14_west_gate", "liubei_c14_hold_jing", "liubei_c14_wu_pause",
       "liubei_c14_alone_probe", "liubei_c14_back_pressed",
       "liubei_city_c14_west_gate", "liubei_city_c14_hold_jing", "liubei_city_c14_wu_pause",
       "liubei_city_c14_alone_probe", "liubei_city_c14_back_pressed"
     ];
-    if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文他日。";
+    if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文佢日。";
     var c15Ids = ["liubei_c15_price", "liubei_c15_flag", "liubei_c15_left"];
-    if (c15Ids.indexOf(endingId) !== -1) return "這一季收到呢度。城池沒有易手。";
-    if (endingId === "liubei_c20_death") return "退守之後，病沒有好。一統沒有成。";
+    if (c15Ids.indexOf(endingId) !== -1) return "呢一季收到呢度。城池冇易手。";
+    if (endingId === "liubei_c20_death") return "退守之後，病冇好。一統冇成。";
     if (endingId === "liubei_c20_unify") return "天下收到一處。";
     if (endingId === "liubei_c4_jing_autonomy") return "荊州自治。偏安一隅，不爭天下。";
     if (endingId === "liubei_c5_fields") return "印綬放下。田園收到呢度。";
     if (chibiWin.indexOf(endingId) !== -1 && enteredHuarong) {
-      return "江上呢一段已收科。華容小道你沒有追，呢一仗就計到江上。南郡一路，往後另寫。";
+      return "江上呢一段已收科。華容小道你冇追，呢一仗就計到江上。南郡一路，往後另寫。";
     }
     if (chibiWin.indexOf(endingId) !== -1) {
-      return "江上呢一段已收科。你沒有追擊北退嘅殘軍，先收兵回江夏。南郡一路，往後另寫。";
+      return "江上呢一段已收科。你冇追擊北退嘅殘軍，先收兵回江夏。南郡一路，往後另寫。";
     }
     if (chibi.indexOf(endingId) !== -1) return "江上呢一段收到呢度。南郡一路，往後另寫。";
     if (west.indexOf(endingId) !== -1) return "你冇行赤壁江上，而係由漢水入武陵、取江陵。呢條路到呢度收科。";
