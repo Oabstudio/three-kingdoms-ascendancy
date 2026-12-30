@@ -39,11 +39,11 @@
       choices: [
         opt("先截住東邊的船陣。", {}, "c19_sun_won", {
           flags: ["c19_press_sun"],
-          afterLine: { who: "劉備", text: "船陣被截住。東邊的船散開，接不上前面的陣。孫權這一頭，敗了。「船陣散了。東邊這一頭，敗了。」" }
+          afterLine: { who: "劉備", text: "船陣被截住。東邊的船散開，接不上前面的陣。孫權呢一頭，敗了。「船陣散了。東邊呢一頭，敗了。」" }
         }),
-        opt("從側翼逼過去，不跟他正面耗。", {}, "c19_sun_won", {
+        opt("從側翼逼過去，不跟佢正面耗。", {}, "c19_sun_won", {
           flags: ["c19_cut_sun"],
-          afterLine: { who: "劉備", text: "側翼一逼，東邊收不住陣。孫權這一頭，敗了。「側翼逼開了。東邊這一頭，敗了。」" }
+          afterLine: { who: "劉備", text: "側翼一逼，東邊收不住陣。孫權呢一頭，敗了。「側翼逼開了。東邊呢一頭，敗了。」" }
         })
       ]
     },
@@ -54,9 +54,9 @@
       year: 209,
       character: "劉備",
       title: "東邊這一頭",
-      dialogue: "東邊的陣，已經散了。這一仗，收到這裡。",
+      dialogue: "東邊的陣，已經散了。呢一仗，收到呢度。",
       choices: [
-        opt("東邊這一頭敗了。", {}, "c19_change_settle", { nextIf: afterSun })
+        opt("東邊呢一頭敗了。", {}, "c19_change_settle", { nextIf: afterSun })
       ]
     },
     {
@@ -66,17 +66,17 @@
       year: 209,
       character: "劉備",
       title: "仍是吳方的人",
-      dialogue: "吳方敗了，他隨吳方離開戰場。他仍是吳方的人。",
+      dialogue: "吳方敗了，佢隨吳方離開戰場。佢仲係吳方的人。",
       voice: [
-        { hasFlags: ["zhuge_refused"], character: "劉備", dialogue: "江東那位軍師，從未歸過這裡。吳方敗了，他隨吳方離開戰場。他仍是吳方的人。" },
-        { hasFlags: ["zhuge_left_liu"], character: "劉備", dialogue: "他離了這帳，去了江東。吳方敗了，他隨吳方離開戰場。他仍是吳方的人。" }
+        { hasFlags: ["zhuge_refused"], character: "劉備", dialogue: "江東嗰位軍師，從未歸過呢度。吳方敗了，佢隨吳方離開戰場。佢仲係吳方的人。" },
+        { hasFlags: ["zhuge_left_liu"], character: "劉備", dialogue: "佢離了呢帳，去了江東。吳方敗了，佢隨吳方離開戰場。佢仲係吳方的人。" }
       ],
       append: [
-        { hasFlags: ["zhuge_refused"], text: "\n諸葛亮：「我從未歸過這裡。吳方敗了，我隨吳方走。」" },
-        { hasFlags: ["zhuge_left_liu"], lacksFlags: ["zhuge_refused"], text: "\n諸葛亮：「我離了這帳，去了江東。今日，我仍隨吳方走。」" }
+        { hasFlags: ["zhuge_refused"], text: "\n諸葛亮：「我從未歸過呢度。吳方敗了，我隨吳方走。」" },
+        { hasFlags: ["zhuge_left_liu"], lacksFlags: ["zhuge_refused"], text: "\n諸葛亮：「我離了呢帳，去了江東。今日，我仲隨吳方走。」" }
       ],
       choices: [
-        opt("他仍是吳方的人。", {}, "c19_change_settle")
+        opt("佢仲係吳方的人。", {}, "c19_change_settle")
       ]
     },
     {

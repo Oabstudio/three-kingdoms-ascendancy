@@ -46,16 +46,16 @@
                   map: { xinye: "cao", fancheng: "cao" }
                 })
               }),
-              opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+              opt("開城門放百姓向安全地方散", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
             ]
           }
         },
         planDialogue: "城出面有幾個人都想出計，得孔明先有燒城呢條計。你揀一個嚟聽。",
         planTitle: "新野用邊個條計",
         planMore: opt("再聽另一個軍師", { prestige: 1 }, "p4_more"),
-        planTail: opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] }),
+        planTail: opt("安排班百姓先撤出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] }),
         planExtras: [
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("優先護送老弱婦孺走", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ],
         plans: [
           {
@@ -99,7 +99,7 @@
         ],
         choices: [
           opt("燒新野，帶人過河", { army: -900, people: 1, food: -3, prestige: 2 }, "p4_flee", { flags: ["burned_xinye"], map: { xinye: "cao", fancheng: "cao" } }),
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("唔理軍需住，帶百姓走先", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ]
       },
 {
@@ -115,10 +115,10 @@
         planTitle: "另一個計",
         planMore: opt("再聽下一個", { prestige: 1 }, "p4_more2"),
         planExtras: [
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("叫前隊開路，送百姓離開戰圈", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ],
         choices: [
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("趁夜色秘密轉移城入面啲人", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ]
       },
 {
@@ -131,10 +131,10 @@
         planSource: "p4_fire",
         planOffset: 4,
         planExtras: [
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("收隊掩護，保住啲百姓條命要緊", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ],
         choices: [
-          opt("先送百姓出城", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
+          opt("分批帶百姓撤走，唔好困死喺城度", { army: -400, people: 3, food: -2, prestige: 2 }, "p4_people", { flags: ["led_people"] })
         ]
       },
 {
@@ -207,7 +207,7 @@
         whenGone: {
           "關羽": {
             character: "劉備",
-            dialogue: "關羽已經戰死咗，白河得返啲殘兵。上游雖然有水，但已經冇人守住水閘。你可以快馬走佬，亦可以拆咗個渡口擋一擋。"
+            dialogue: "關羽已經戰死咗，白河得返啲殘兵。上游就算有水，但已經冇人守住水閘。你可以快馬走佬，亦可以拆咗個渡口擋一擋。"
           }
         },
         dialogue: "關羽守住白河。上游有水，可以決堤淹浸啲追兵；你亦可以快馬走佬，唔好再回頭。",
@@ -285,12 +285,12 @@
         character: "劉備",
         title: "城門不開",
         setHere: "xiangyang",
-        dialogue: "嗌到半夜，城樓上面先至有人應你。劉琮已經降曹，度門唔會開。十萬百姓坐喺城出面，火把照住一張張面孔。營帳入面冇孔明，冇人敢另外諗條路出嚟。你可以帶住啲百姓照舊向當陽走，或者再求多一次。",
+        dialogue: "嗌到半夜，城樓上面先至有人應你。劉琮已經降曹，道門唔會開。十萬百姓坐喺城出面，火把照住一張張面孔。營帳入面冇孔明，冇人敢另外諗條路出嚟。你可以帶住啲百姓照舊向當陽走，或者再求多一次。",
         voice: [
           {
             has: ["諸葛亮"],
             character: "諸葛亮",
-            dialogue: "嗌到半夜，城樓上面先至有人應你。劉琮已經降曹，度門唔會開。十萬百姓坐喺城出面，火把照住一張張面孔。孔明拉你去埋一邊暗處，話如果照舊向東南走，曹操騎兵實會喺當陽追到你。佢叫你將班百姓交畀張飛，敲鑼打鼓揚起旗號引開主力；你自己就帶精銳騎兵熄晒燈，沿住漢水支流向西走。"
+            dialogue: "嗌到半夜，城樓先應你：劉琮降咗曹，道門唔會開。十萬百姓困喺城外，孔明急急腳拉你埋一邊，話再向東南走實畀曹騎追到。你點決定？"
           }
         ],
         choices: [
@@ -353,12 +353,12 @@
           opt("派人探曹軍下一程", { army: -100, prestige: 1 }, null, { flags: ["scouted_cao"] })
         ]
       },
-wake("die_xinye_guan", 4, 208, "關羽白河戰死", "白河水閘一開，關羽就冇再上返岸，營帳入面靜咗好耐。", "p4_xiang", "兄弟暴怒，反撲一陣"),
-wake("die_xinye_fei", 4, 208, "張飛巷戰戰死", "張飛留喺新野巷口斷後，再冇人見過佢行出城。", "p4_xiang", "兄弟暴怒，反撲一陣"),
-wake("die_xinye_zhao", 4, 208, "趙雲斷後戰死", "趙雲分兵斷後，連塊盾都碎埋，人冇跟住大隊。", "p4_xiang", "少咗子龍，逼住改打法"),
-wake("die_lei_xinye", 4, 208, "李鐵火雷戰死", "火雷炸開西門，李鐵企得太近，冇再行得出新野。", "p4_xiang", "少咗匠人，逼住改打法"),
-wake("die_hu_xinye", 4, 208, "胡三守城戰死", "道城牆守唔住，胡三留喺最後嗰排，冇再跟住大隊。", "p4_xiang", "少咗奇人，逼住改打法"),
-wake("die_hu_hold", 4, 208, "胡三守城戰死", "胡三留喺城牆上面，亂陣頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗奇人，逼住改打法"),
-wake("die_lei_hold", 4, 208, "李鐵守城戰死", "李鐵留喺城牆上面，火器頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗匠人，逼住改打法")
+wake("die_xinye_guan", 4, 208, "關羽白河戰死", "白河水閘一開，關羽就冇再上返岸，營帳入面靜咗好耐。", "p4_xiang", "紅晒眼要報仇，先打返一輪", "暫緩出兵，先喺營入面辦妥後事"),
+wake("die_xinye_fei", 4, 208, "張飛巷戰戰死", "張飛留喺新野巷口斷後，再冇人見過佢行出城。", "p4_xiang", "班將士頂唔順，即刻還拖", "將佢副甲收好，先讓佢安息"),
+wake("die_xinye_zhao", 4, 208, "趙雲斷後戰死", "趙雲分兵斷後，連塊盾都碎埋，人冇跟住大隊。", "p4_xiang", "冇咗子龍衝陣，唯有換個穩陣打法", "營中點香，先送佢最後一程"),
+wake("die_lei_xinye", 4, 208, "李鐵火雷戰死", "火雷炸開西門，李鐵企得太近，冇再行得出新野。", "p4_xiang", "少咗匠人，逼住改打法", "趁夜色靜靜收殮，穩住營內軍心"),
+wake("die_hu_xinye", 4, 208, "胡三守城戰死", "道城牆守唔住，胡三留喺最後嗰排，冇再跟住大隊。", "p4_xiang", "少咗奇人，逼住改打法", "搵班舊部幫佢執好遺物，先安葬"),
+wake("die_hu_hold", 4, 208, "胡三守城戰死", "胡三留喺城牆上面，亂陣頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗奇人，逼住改打法", "叫全軍靜一靜，送走呢位兄弟"),
+wake("die_lei_hold", 4, 208, "李鐵守城戰死", "李鐵留喺城牆上面，火器頂完一輪，人就冇再落返城，新野仲係你嘅。", "p4_hold_win", "少咗匠人，逼住改打法", "暫緩出兵，先喺營入面辦妥後事")
   ]);
 })();

@@ -92,7 +92,7 @@
         planMore: opt("再聽另一個軍師", { prestige: 1 }, "p3_more"),
         planTail: opt("開仗前再拉一個人入帳", { prestige: 1 }, "p3_recruit", { flags: ["seek_more"], skipIfFlags: ["seek_more"] }),
         planExtras: [
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
+          opt("穩守坡口，睇定先再郁", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
           opt("開仗前再拉一個人入帳", { prestige: 1 }, "p3_recruit", { flags: ["seek_more"], skipIfFlags: ["seek_more"] })
         ],
         plans: [
@@ -146,7 +146,7 @@
             policyLabel: "準備・備戰 +1",
             afterLine: { who: "劉備", text: "坡上設伏，呢一步係備戰。" }
           }),
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
+          opt("唔急住衝，卡死條路等佢嚟", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
           opt("開仗前再拉一個人入帳", { prestige: 1 }, "p3_recruit", { flags: ["seek_more"], skipIfFlags: ["seek_more"] })
         ]
       },
@@ -433,10 +433,10 @@
         planTitle: "另一個計",
         planMore: opt("再聽下一個", { prestige: 1 }, "p3_more2"),
         planExtras: [
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] })
+          opt("紮穩陣腳守坡，以逸待勞", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] })
         ],
         choices: [
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
+          opt("按兵不動，專心守住個缺口", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
           opt("開仗前再拉一個人入帳", { prestige: 1 }, "p3_recruit", { flags: ["seek_more"], skipIfFlags: ["seek_more"] })
         ]
       },
@@ -450,16 +450,16 @@
         planSource: "p3_bowang",
         planOffset: 4,
         planExtras: [
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] })
+          opt("先唔出手，睇佢點攻呢個坡口", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] })
         ],
         choices: [
-          opt("守住坡口，唔先出手", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
+          opt("將兵力擺喺坡口硬頂，唔盲目追擊", { army: -300, people: 1, food: -2 }, "p3_hold", { flags: ["held_bowang"] }),
           opt("照張飛咁衝出去", { army: -800, prestige: 1 }, "p3_charge", { flags: ["brothers_charge"] })
         ]
       },
-wake("die_bowang_fei", 3, 208, "張飛追擊戰死", "張飛衝出博望坡之後就冇再返嚟，關羽聽到消息，連把刀都拔咗一半出嚟。", "p3_after", "兄弟暴怒，反撲一陣"),
-wake("die_bowang_guan", 3, 208, "關羽夜襲戰死", "關羽夜晚偷襲後軍，人留咗喺山坡出面，張飛喺營門嗌到聲沙。", "p3_after", "兄弟暴怒，反撲一陣"),
-wake("die_lei_bowang", 3, 208, "李鐵埋炮戰死", "土炮一響，李鐵自己畀火雷炸到飛起，火藥味仲留喺山坡上面。", "p3_after", "少咗匠人，逼住改打法"),
-wake("die_hu_bowang", 3, 208, "胡三醉誘戰死", "胡三扮醉引敵人，個酒葫蘆碎埋，人亦冇再返營。", "p3_after", "少咗奇人，逼住改打法")
+wake("die_bowang_fei", 3, 208, "張飛追擊戰死", "張飛衝出博望坡之後就冇再返嚟，關羽聽到消息，連把刀都拔咗一半出嚟。", "p3_after", "兄弟火滾，即刻殺出去反撲", "營中點香，先送佢最後一程"),
+wake("die_bowang_guan", 3, 208, "關羽夜襲戰死", "關羽夜晚偷襲後軍，人留咗喺山坡出面，張飛喺營門嗌到聲沙。", "p3_after", "唔理勸阻，帶隊衝去咬佢一啖", "軍情急，只可以低調收殮，唔好搞大"),
+wake("die_lei_bowang", 3, 208, "李鐵埋炮戰死", "土炮一響，李鐵自己畀火雷炸到飛起，火藥味仲留喺山坡上面。", "p3_after", "少咗匠人，逼住改打法", "搵班舊部幫佢執好遺物，先安葬"),
+wake("die_hu_bowang", 3, 208, "胡三醉誘戰死", "胡三扮醉引敵人，個酒葫蘆碎埋，人亦冇再返營。", "p3_after", "少咗奇人，逼住改打法", "叫全軍靜一靜，送走呢位兄弟")
   ]);
 })();
