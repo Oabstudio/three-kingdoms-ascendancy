@@ -187,7 +187,7 @@
   trueGain.alts = [{ flags: ["held_xinye"], id: "liubei_city_true_press_gain" }];
   var jlStand = { id: "liubei_jl_stand", category: "path", title: "江陵還在，城頭無盟", epithet: "東吳要城，城門當面回咗一句唔", desc: "東吳來索江陵，你冇交城。城下打過或守過，對方退了一程。周瑜仲係唔認你呢座城，北面一時未再壓大軍。江陵還在你手上。盟已經冇。你唔係回到佔領當天嗰一句「西南軍閥」——你係由守城，走到斷盟之後，將城再守住一場。", setHere: "jiangling" };
   var jlTruce = { id: "liubei_jl_truce", category: "path", title: "城下暫和", epithet: "城門未開，亦未再動手", desc: "東吳兵臨城下。你冇交城，亦冇將仗打穿。兩邊先各退一箭嘅地。江陵仲係你嘅，倉或曾分開一截米，盟但係冇回來。城下呢一份安靜，只係暫時。", setHere: "jiangling" };
-  var jlFeiLeave = { id: "liubei_jl_fei_leave", category: "path", title: "城在人走", epithet: "城守住咗，細佬但係不再回頭", desc: "江陵你守住，東吳未必破門。張飛終喺離開城門，不再入你帳，亦不再在呢支軍裡。當日十萬人嗰一筆，冇因為你佔住城就勾銷，而家連人亦冇留下。結拜到此已盡。城還在，只係帳裡再冇細佬。", setHere: "jiangling", removeRoster: ["張飛"] };
+  var jlFeiLeave = { id: "liubei_jl_fei_leave", category: "path", title: "城在人走", epithet: "城守住咗，細佬但係不再回頭", desc: "江陵你守住，東吳未必破門。張飛終於離開城門，不再入你帳，亦不再在呢支軍裡。當日十萬人嗰一筆，冇因為你佔住城就勾銷，而家連人亦冇留下。結拜到此已盡。城還在，只係帳裡再冇細佬。", setHere: "jiangling", removeRoster: ["張飛"] };
   var jlWuxiStill = { id: "liubei_jl_wuxi_still", category: "path", title: "武陵一山之隔", epithet: "五溪記仇未消，江陵獨自守", desc: "沙摩柯冇回來。武陵不歸你，五溪記仇未消。你擋過東吳一程，江陵還在，山界嗰一側但係始終唔係自己人。你在江陵做一邊嘅主，背後是一層未合嘅傷口。", setHere: "jiangling", setControl: { wuling: "man" } };
   var jlWuxiEase = { id: "liubei_jl_wuxi_ease", category: "path", title: "記仇未消，刀暫時未出", epithet: "倉搶過，鹽同鐵先送返一截", desc: "你冇當五溪已經算完。鹽鐵送上山，沙摩柯冇立刻回來，武陵亦冇歸你。可係山路暫時冇夜襲。江陵你守住，東吳亦未破門。記仇未消，刀暫時未出。", setHere: "jiangling", setControl: { wuling: "man" } };
   var jlFall = { id: "liubei_jl_fall", category: "death", title: "江陵不守", epithet: "搶來的城，守不住第二場", desc: "東吳兵抵城下。糧或者門撐不住，江陵不再是你嘅。你曾斷過曹操之後路，亦同東吳翻過臉，而家連腳下呢座城都冇了。武陵若本就不歸你，山亦唔係退路；若武陵仲在，你也只係從一座守不住的城向外走。", setControl: { jiangling: "sun" } };
@@ -208,7 +208,7 @@
   c14Back.alts = [{ flags: ["held_xinye"], id: "liubei_city_c14_back_pressed" }];
   var c15Stay = { id: "liubei_c15_price", category: "path", title: "呢一季的價", epithet: "城池冇易手", desc: "呢一季嘅價，有人接了，有人頂了。城池冇易手。下一程，才輪到望北或望西。" };
   var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仲冇易手", desc: "東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仲冇易手。" };
-  var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仲冇易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已經冇咗諸葛亮；東吳軍師欄，在魯肅嘅外多了一人。東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仲冇易手。" };
+  var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仲冇易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已經冇咗諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仲冇易手。" };
   var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仲是分開的", desc: "退守之後，劉備病了。病冇好。佢走咗。天下仲係分開嘅。一統，冇成。" };
   var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也輸咗。天下，收到一處。" };
   var c4Jing = { id: "liubei_c4_jing_autonomy", category: "path", title: "荊州自治・偏安一隅", epithet: "孤城不爭，日子仲在荊上", desc: "你守荊不西，亦未北窺。西、北、天下，都不再問。城門按時開閉，倉廩按季入冊。荊州不再是問鼎的跳板，只係一隅可以過夜的地方。" };

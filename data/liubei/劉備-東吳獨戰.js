@@ -25,7 +25,7 @@
         }),
         opt("偏師出手，先付代價", { army: -200, food: -2, prestige: -1 }, "sw_aid1", {
           flags: ["solo_aid"],
-          afterLine: { who: "劉備", text: "盟斷，唔等喺我坐視北軍過江。偏師我出——帳先自己數清楚。" }
+          afterLine: { who: "劉備", text: "盟斷，唔等於我坐視北軍過江。偏師我出——帳先自己數清楚。" }
         }),
         opt("先問魯肅仲有冇轉圜", { prestige: -1 }, "sw_watch1", {
           flags: ["solo_asked_su"],
@@ -133,7 +133,7 @@
       character: "劉備",
       title: "偏師定勝負",
       setHere: "jiangxia",
-      dialogue: "江面嘈到天光，偏師回報同探子回報疊埋一齊。你可以認呢場仗東吳贏——當係你出手幫佢哋贏嘅外；亦可以認江東頂唔順，北岸仲好勁。你認邊一邊，呢場仗就照邊一邊寫定；勝負由你揀，唔會喺你睇唔到嘅地方幫你決定。",
+      dialogue: "江面嘈到天光，偏師回報同探子回報疊埋一齊。你可以認呢場仗東吳贏——當係你出手幫佢哋贏之外；亦可以認江東頂唔順，北岸仲好勁。你認邊一邊，呢場仗就照邊一邊寫定；勝負由你揀，唔會喺你睇唔到嘅地方幫你決定。",
       choices: [
         opt("認定東吳勝，偏師有功無盟", {}, "sw_win_aid", { flags: ["wu_won_alone", "chibi_wu_won", "aid_helped_wu"] }),
         opt("認定東吳敗，偏師挽唔住", {}, "sw_lose_aid", { flags: ["wu_lost_chibi", "aid_failed"] })

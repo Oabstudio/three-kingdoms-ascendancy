@@ -27,7 +27,7 @@
         { lacksFlags: ["zhuge_to_wu"], text: "\n帳裡嘅人還在原位。望哪一邊，由你定。" },
         { hasFlags: ["zhuge_to_wu"], text: "\n東邊嘅旗號換過了。帳裡少了一人，江上多了一面旗。城池仲冇易手。而家帳入面已經冇咗諸葛亮，反而東吳嗰邊魯肅身邊多咗一個人。呢度唔係新嘅易主。" },
         { hasFlags: ["chose_hold_jing"], text: "\n西邊嘅風仲喺。腳仲喺荊。" },
-        { hasAny: ["wu_paused", "sun_liu_eased"], text: "\n東邊冷過一截。冷，不等喺可以兩頭都走。" },
+        { hasAny: ["wu_paused", "sun_liu_eased"], text: "\n東邊冷過一截。冷，不等於可以兩頭都走。" },
         { hasFlags: ["west_gate_open"], text: "\n西門開過一線。未入。" },
         { hasAny: ["alone_probe_done", "chose_alone_probe"], text: "\n路標過。門未敢自稱已開。" },
         { hasFlags: ["back_pressed_noted"], text: "\n身後未淨。半步更要看清楚。" },
@@ -168,7 +168,7 @@
         hereIf: jingHere,
         append: [
           { hasFlags: ["zhuge_to_wu"], has: ["龐統"], text: "\n帳外又有風聲吹入嚟，話今次唔係衝住座城，係衝住仲喺營入面嘅幾個人。邊個聽咗、邊個扮聽唔到，今日仲未有定論。" },
-          { hasFlags: ["zhuge_to_wu"], has: ["法正"], lacks: ["龐統"], text: "\n呢幾日營入面有人細細聲講是非，矛頭似呀指住某幾位舊臣。係真係假，暫時無人敢出嚟認。" },
+          { hasFlags: ["zhuge_to_wu"], has: ["法正"], lacks: ["龐統"], text: "\n呢幾日營入面有人細細聲講是非，矛頭似乎指住某幾位舊臣。係真係假，暫時無人敢出嚟認。" },
           { hasFlags: ["zhuge_to_wu"], has: ["黃忠"], lacks: ["龐統", "法正"], text: "\n夜更巡邏嗰陣聽到幾句閒話，唔關城防事，反而牽涉到帳內嘅人。聽過嘅都唔敢聲張，暗流仲喺度滾緊。" },
           { hasFlags: ["zhuge_to_wu"], has: ["魏延"], lacks: ["龐統", "法正", "黃忠"], text: "\n唔知邊度傳返啲風聲，話外頭盯實嘅係你身邊嗰班人，唔係呢座城。真假未明，人心先有啲唔穩。" },
           { hasFlags: ["roster_huang"], has: ["黃忠"], text: "\n「城我守。西行或北望，唔係所有刀都要離開門口。」\n「門口交給你。」" },

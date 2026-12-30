@@ -261,7 +261,7 @@
         { hasFlags: ["fei_returned"], lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean"], text: "佈局大致穩。可以談西望。" },
         { lacksFlags: ["sun_liu_hot", "sun_ignored", "fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge", "wuxi_anti_liu_lean", "fei_estranged", "ignored_fei", "c12_via_fei", "fei_returned"], text: "佈局大致穩。可以談西望。" },
         { hasAny: ["fei_left_aside", "fei_gate_only", "wuxi_fortified", "harsh_purge"], text: "內裡未平。西進之前，先防自己絆自己。" },
-        { hasAny: ["sun_liu_hot", "sun_ignored"], text: "東鄰已熱。腹背嘅間，西望像逃，亦像破局。" }
+        { hasAny: ["sun_liu_hot", "sun_ignored"], text: "東鄰已熱。腹背之間，西望像逃，亦像破局。" }
       ],
       choices: [
         opt("當佈置已穩，準備西望前奏。荊能撐，先談峽口，人未出發。", {}, "c14_open", {

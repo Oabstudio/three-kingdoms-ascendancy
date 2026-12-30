@@ -11,7 +11,7 @@
   var sharedOpen = "荊已有說法。東鄰遣人來，不問你西望成不成，只問呢一季用乜嘢換安靜。債、面子、讓步，三樣裡總要有一樣上桌。城池仲係原來的城池。";
   var stayLine = "呢一季的價，有人接了，有人頂了。城池冇易手。";
   var flagLine = "東邊的旗號換了。帳裡少了一人，江上多了一面旗。城池仲未易手。";
-  var leaveLine = "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已經冇咗諸葛亮；東吳軍師欄，在魯肅嘅外多了一人。";
+  var leaveLine = "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已經冇咗諸葛亮；東吳軍師欄，在魯肅之外多了一人。";
   var viaFlags = ["c15_via_hold_jing", "c15_via_wu_pause", "c15_via_west_gate", "c15_via_alone_probe", "c15_via_back_pressed"];
   kit.registerEvents([
     {
@@ -25,7 +25,7 @@
       dialogue: sharedOpen,
       voice: [
         { hasFlags: ["c15_via_hold_jing"], character: "劉備", dialogue: "西邊的風我聽見。腳，仲在荊。東邊今日又來問。" },
-        { hasFlags: ["c15_via_wu_pause"], character: "劉備", dialogue: "東邊冷過一截。冷，不等喺不問價。" },
+        { hasFlags: ["c15_via_wu_pause"], character: "劉備", dialogue: "東邊冷過一截。冷，不等於不問價。" },
         { hasFlags: ["c15_via_west_gate"], character: "劉備", dialogue: "門開一線。未入。東邊但係先來討一季安靜。" },
         { hasFlags: ["c15_via_alone_probe"], character: "劉備", dialogue: "路我知。門未敢自稱已開。東邊的船，倒先靠岸。" },
         { hasFlags: ["c15_via_back_pressed"], character: "劉備", dialogue: "身後未淨。西面只記下。東邊偏要在呢時候要價。" }

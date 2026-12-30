@@ -105,9 +105,9 @@
         dialogue: "要派隻細船送假信去曹營。送到過去，連環船就會信多你幾分；送唔穩陣，條友可能返唔到嚟。",
         choices: [
           opt("送假信，約好放火", { prestige: 2, army: -100 }, "p9_ready", { flags: ["fake_letter"] }),
-          opt("幾呀被抓，連夜逃返", { army: -400, people: 1, prestige: -1 }, "p9_ready", {
+          opt("幾乎被抓，連夜逃返", { army: -400, people: 1, prestige: -1 }, "p9_ready", {
             flags: ["almost_caught"],
-            death: { name: "法正", battle: "詐降幾呀被抓", next: "die_fa_fake", chance: 0.4 }
+            death: { name: "法正", battle: "詐降幾乎被抓", next: "die_fa_fake", chance: 0.4 }
           })
         ]
       },

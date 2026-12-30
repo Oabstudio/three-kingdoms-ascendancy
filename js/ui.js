@@ -198,7 +198,7 @@
       "liubei_city_c14_west_gate", "liubei_city_c14_hold_jing", "liubei_city_c14_wu_pause",
       "liubei_city_c14_alone_probe", "liubei_city_c14_back_pressed"
     ];
-    if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文佢日。";
+    if (preludeH.indexOf(endingId) !== -1) return "入蜀前奏收到呢度。益州未入，正文他日。";
     var c15Ids = ["liubei_c15_price", "liubei_c15_flag", "liubei_c15_left"];
     if (c15Ids.indexOf(endingId) !== -1) return "呢一季收到呢度。城池冇易手。";
     if (endingId === "liubei_c20_death") return "退守之後，病冇好。一統冇成。";

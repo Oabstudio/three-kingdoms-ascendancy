@@ -1850,7 +1850,7 @@
     var lines = [];
     if (hasFlag("alliance_void")) lines.push("來使補一句：盟紙早就揭走，今日到城下，無緩和可講。");
     if (hasFlag("alliance_harsh") || hasFlag("begged_alliance")) lines.push("來使挖苦：你求過續盟、讓過米同人前驅——而家仲想把城寫在自己帳上？");
-    if (hasFlag("followed_fireship") || hasFlag("degraded_ally")) lines.push("來使冷認：火船邊見過你降一格——唔等喺今日有權分城。");
+    if (hasFlag("followed_fireship") || hasFlag("degraded_ally")) lines.push("來使冷認：火船邊見過你降一格——唔等於今日有權分城。");
     if (hasFlag("retreated_jiangxia")) lines.push("來使追問：赤壁你收旗返江夏，城點解忽然係你的？");
     if (hasFlag("refused_harsh")) lines.push("來使私怨半句：當日條件你扔返過帥案，今日唔使再望客氣。");
     if (lines.length > 2) return lines.slice(0, 2);
@@ -1907,7 +1907,7 @@
         if (!choice) return choice;
         if (choiceHasFlag(choice, "parley_wu")) {
           var parleyAfter = tone === "aid"
-            ? "我出城見使。城不交。助過唔等喺有盟——開價只會更硬。"
+            ? "我出城見使。城不交。助過唔等於有盟——開價只會更硬。"
             : (tone === "off"
               ? "我出城見使。城不交。完勝在佢哋嗰邊，開價只會硬。"
               : "我出城見使。城不交。佢哋獨勝過一場，開價只會當我無功。");
@@ -2893,7 +2893,7 @@
     return watch || findEventById("p15_ash") || event;
   }
 
-  var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東仲係喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時嘅間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
+  var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東仲係喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時之間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
   var OFFSCREEN_CHIBI_RESULT = "東吳打贏咗赤壁。";
 
   /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。戰果另欄，唔拼入正文。 */

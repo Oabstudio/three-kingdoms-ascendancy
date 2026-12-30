@@ -42,7 +42,7 @@
         opt("正面壓宛城。", {}, "c18_change_settle", {
           flags: ["c18_press_wan"],
           nextIf: afterWan,
-          afterLine: { who: "劉備", text: "兵從正面壓上去。城門撐了一陣，終喺頂不住。宛城呢一頭，從正面拿下。「正面頂開了。人進城。」" }
+          afterLine: { who: "劉備", text: "兵從正面壓上去。城門撐了一陣，終於頂不住。宛城呢一頭，從正面拿下。「正面頂開了。人進城。」" }
         }),
         opt("先圍宛城，逼城裡出來接戰。", {}, "c18_change_settle", {
           flags: ["c18_cut_wan"],
