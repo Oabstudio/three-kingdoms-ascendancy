@@ -1653,12 +1653,12 @@
       else if (dawn === "a" && !living("張飛")) dawn = living("沙摩柯") ? "aDeadFei" : "aDeadBoth";
       else if (dawn === "a" && !living("沙摩柯")) dawn = "a2";
       view.dialogue = scriptLine(event, dawn);
-      if (hasFlag("warned_zhou")) view.dialogue += scriptLine(event, "warned");
       if (hasFlag("looked_back") || hasFlag("abandoned_people")) view.dialogue += scriptLine(event, "people");
-      if (hasFlag("chased_cao_rear")) view.dialogue += scriptLine(event, "chase");
       if (hasFlag("took_granary")) view.dialogue += scriptLine(event, "granary");
       if (hasFlag("burned_granary")) view.dialogue += scriptLine(event, "burned");
       if (hasFlag("scaled_wall")) view.dialogue += scriptLine(event, "scaled");
+      else if (hasFlag("chased_cao_rear")) view.dialogue += scriptLine(event, "chase");
+      else if (hasFlag("warned_zhou")) view.dialogue += scriptLine(event, "warned");
     }
     if (key === "p16_house") {
       var house = "a";
@@ -2961,7 +2961,7 @@
     return watch || findEventById("p15_ash") || event;
   }
 
-  var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東仲係喺下游同北軍對峙。夜晚東南風起，啲火船沿住連環船燒過去，北岸啲營帳連成一條火龍。曹軍散咗一截，人馬爭住向北退走；周瑜帳上面記低贏咗，柴桑旗插滿成條江。北方人執埋殘餘力量退返中原，一時之間好難再向南壓落嚟；江東自己一個攬晒呢場仗嘅功名，荊江一帶嘅話語權亦跟住傾斜。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
+  var OFFSCREEN_CHIBI_LEDE = "你熄晒燈向西行之後，江東仲係喺下游同北軍對峙。呢場仗你冇旗喺名冊、冇船喺陣上面——只係離線傳到去山路嘅一句軍情。";
   var OFFSCREEN_CHIBI_RESULT = "東吳打贏咗赤壁。";
 
   /* 夜渡過灘之後、入山之前，釘死東吳離線打贏。唔動四維。戰果另欄，唔拼入正文。 */

@@ -31,7 +31,6 @@
         { hasFlags: ["c15_via_back_pressed"], character: "劉備", dialogue: "身後未淨。西面只記下。東邊偏要在呢時候要價。" }
       ],
       append: [
-        { hasAny: viaFlags, text: "\n" + sharedOpen },
         { hasFlags: ["zhuge_to_wu"], text: "\n帳中已經冇咗孔明。東邊的書，語氣比上回更熟，像有人替佢哋把你的舊路看過一遍。" }
       ],
       choices: [
@@ -57,7 +56,7 @@
       character: "劉備",
       title: "隆中舊居",
       hereIf: jingHere,
-      dialogue: "江邊有人說，東吳近來派人往隆中舊居一帶走動，說是請一位未出山的人過江議事。請帖寫得客氣。去了冇，沒人說得準。人各有路。呢則傳聞，聽過就算。",
+      dialogue: "",
       choices: [
         opt("傳聞聽過就算，不派人去隆中追。", {}, "c15_choice", { flags: ["c15_rumor_seen"] })
       ]
@@ -71,7 +70,7 @@
       title: "一季的價",
       hereIf: jingHere,
       mergedLead: {
-        dialogue: "魯肅將話說完之前，先將呢一季的價擺上桌。還期、地界的說法，或一個讓步，三樣裡要有一樣。",
+        dialogue: "",
         hereIf: jingHere,
         append: [
           { hasFlags: ["debt_to_wu"], text: "\n借地的還期，仲係第一句。" },

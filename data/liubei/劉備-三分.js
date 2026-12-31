@@ -43,10 +43,7 @@
           { text: "\n「三分已成。天下，唔係我一個人的。」" }
         ]
       },
-      dialogue: "荊州呢一頭，失去了。東邊拿了嗰一頭。宿命，往下收。",
-      append: [
-        { text: "\n「荊州盡失。益州還在。呢一頭，回不來。」" }
-      ],
+      dialogue: "",
       choices: [
         opt("荊州呢一頭失去了。", {}, "c19_canon_settle", {
           flags: ["lost_jingzhou"],
