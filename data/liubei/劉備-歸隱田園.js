@@ -1,5 +1,5 @@
 /* 劉備線・C5 劉備歸隱田園。
-   掛在 c17_stay 之後、c17_fork 之前。可選去向，唔揀就照舊入 c17_fork。
+   掛在 c17_fork「印綬放下，歸田。」之後。C4 仍喺入蜀前奏，觸發位錯開。
    獨立結局。唔加減兵力、民心、糧草、威望。不寫死 displayChapter。 */
 (function () {
   var kit = window.LIUBEI;

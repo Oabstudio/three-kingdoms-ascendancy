@@ -80,21 +80,6 @@
       ]
     },
     {
-      id: "c20_change_open",
-      pass: true,
-      stage: 28,
-      year: 209,
-      character: "劉備",
-      title: "今日收束",
-      dialogue: "孫權呢一頭，先前輸了。北邊嗰一頭，也先前壓住了。",
-      append: [
-        { text: "\n「兩邊都對過了。今日收束。」" }
-      ],
-      choices: [
-        opt("兩邊都對過了。今日收束。", {}, "c20_unify")
-      ]
-    },
-    {
       id: "c20_unify",
       stage: 28,
       year: 209,

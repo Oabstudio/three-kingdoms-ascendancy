@@ -1025,10 +1025,10 @@
 
   function c15AfterChoice() {
     if (state.fallen.indexOf("諸葛亮") !== -1) return "c15_settle";
-    if (hasFlag("zhuge_to_wu")) return "c15_settle";
+    if (hasFlag("zhuge_to_wu")) return afterEastNeighbor();
     if (living("諸葛亮")) return "c15_zhuge_break";
     if (routeADraftFires()) return "c15_zhuge_break";
-    return "c15_settle";
+    return afterEastNeighbor();
   }
 
   function commitC15Discord() {
@@ -1048,6 +1048,18 @@
     if (living("諸葛亮")) return;
     if (!routeADraftFires()) return;
     commitZhugeToWu("A");
+  }
+
+  function feiLandReady() {
+    return hasAnyFlag(["held_jiangling", "c12_from_broke", "c12_from_rift", "jingnan_base", "jingnan_push"]);
+  }
+
+  function feiContactReady() {
+    return hasFlag("pb_tan_north") && !hasFlag("pb_tan_stayed") && feiLandReady();
+  }
+
+  function afterEastNeighbor() {
+    return feiContactReady() ? "pb_fei_contact" : "c17_fork";
   }
 
   /* 吳國對白以後用呢個分史帳。left_liu 係棄劉投吳；never_liu 係從未歸劉。
@@ -1513,6 +1525,14 @@
         if (next.guanDecide) {
           next.afterLine = { who: "關羽", text: rageAtFeiOrZhao() ? scriptLine(event, "cut") : scriptLine(event, "let") };
         }
+        if (hasFlag("let_half") && next.nextEventId === "p14_fight") {
+          next.locked = true;
+          next.effect = {};
+          next.setFlags = [];
+          next.nextEventId = null;
+          next.endingId = null;
+          next.afterLine = null;
+        }
         return next;
       });
     }
@@ -1542,6 +1562,23 @@
         if (choice.deathRoll === "capture") return withDeath(choice, huarongDeath("capture"));
         return choice;
       });
+      var fightOpen = 0;
+      var fightI;
+      for (fightI = 0; fightI < view.choices.length; fightI++) {
+        if (view.choices[fightI] && !view.choices[fightI].locked) fightOpen += 1;
+      }
+      if (!fightOpen) {
+        view.choices = [{
+          text: "窄路未封死，只能放行",
+          effect: {},
+          setFlags: ["cao_released"],
+          addRoster: [],
+          removeRoster: [],
+          nextEventId: null,
+          endingId: "liubei_huarong_release",
+          locked: false
+        }];
+      }
     }
     if (key === "p15_ash") {
       view.character = living("諸葛亮") ? "諸葛亮" : "劉備";
@@ -2262,11 +2299,40 @@
     return String(view.dialogue || "").replace(/^\s+/, "").replace(/\s+$/, "");
   }
 
+  var CHAPTER_YI_STAGE = "章乙占位，等統一重編";
+
   var MERGED_PASS_NEXT = {
     pb_winter: "pb_reed",
     pb_fan_road: "pb_fan_wall",
     c15_price: "c15_choice",
-    c16_staff: "c16_settle",
+    c15_settle: "pb_fei_contact",
+    pb_stay: "pb_sail",
+    c16_staff: "pb_fei_contact",
+    c16_open: "pb_fei_contact",
+    c16_axis: "pb_fei_contact",
+    c16_north: "pb_fei_contact",
+    c16_west: "pb_fei_contact",
+    c16_keep: "pb_fei_contact",
+    c16_counter: "pb_fei_contact",
+    c16_settle: "pb_fei_contact",
+    c17_open: "c17_fork",
+    c17_doors: "c17_fork",
+    c17_west: "c17_fork",
+    c17_north: "c17_fork",
+    c17_east: "c17_fork",
+    c17_stay: "c17_fork",
+    c17_canon: "c18_canon_open",
+    c17_change: "jia_north_muster",
+    c18_change_open: "jia_north_muster",
+    c18_wei: "jia_wan_outer",
+    c18_wan: "jia_wan_close",
+    c18_change_settle: "yi_north_remnant",
+    c19_change_open: "bing_river",
+    c19_sun: "bing_decisive",
+    c19_sun_won: "bing_wu_close",
+    c19_zhuge_wu: "bing_wu_close",
+    c19_change_settle: "c20_unify",
+    c20_change_open: "c20_unify",
     c19_three: "c19_lose_jing"
   };
 
@@ -2288,7 +2354,9 @@
   }
 
   function absorbMergedPassSave(fromId) {
-    var nextEvent = findEventById(remapMergedPassId(fromId));
+    var nextId = remapMergedPassId(fromId);
+    if (nextId === "pb_fei_contact" && !feiContactReady()) nextId = "c17_fork";
+    var nextEvent = findEventById(nextId);
     if (!nextEvent) return null;
     if (fromId === "pb_winter") pushMergedLeadNotice(nextEvent);
     return nextEvent;
@@ -2458,7 +2526,7 @@
       setFlags: [],
       addRoster: [],
       removeRoster: [],
-      nextEventId: "c15_settle",
+      nextEventId: afterEastNeighbor(),
       locked: false
     }];
   }
@@ -2914,6 +2982,9 @@
 
   function presentEvent(event) {
     event = skipCoalition(event);
+    if (event && event.id === "pb_fei_contact" && !feiContactReady()) {
+      event = findEventById("c17_fork") || event;
+    }
     var lead = event && !event.beat ? leadingBeat(event) : null;
     var hostId = "";
     var previousId = state.currentEvent && state.currentEvent.id ? state.currentEvent.id : "";
@@ -2939,7 +3010,7 @@
       state.beatHostId = "";
     }
     if (!event) return;
-    if (typeof event.stage === "number" && !event.insert) state.period = event.stage;
+    if (!event.insert && (typeof event.stage === "number" || event.stage === CHAPTER_YI_STAGE)) state.period = event.stage;
     placeLord(event);
     var achievementNote = onFollowupEntry(event);
     noteChapter(event);
@@ -3237,6 +3308,7 @@
   function nextIdFromChoice(choice) {
     if (!choice) return "";
     if (choice.c15Route) return c15AfterChoice();
+    if (choice.feiGate) return afterEastNeighbor();
     var rules = choice.nextIf;
     var i;
     if (rules && rules.length) {
@@ -3259,6 +3331,7 @@
     var nextId = remapMergedPassId(nextOverride || nextIdFromChoice(choice));
     if (nextId) {
       var linked = findEventById(nextId);
+      if (linked && linked.id === "pb_fei_contact" && !feiContactReady()) linked = findEventById("c17_fork");
       if (linked && hasAllFlags(linked.requireFlags)) {
         state.resumeEventId = "";
         return linked;
@@ -3381,9 +3454,9 @@
     liubei_city_c14_west_gate: "c15_open",
     liubei_city_c14_alone_probe: "c15_open",
     liubei_city_c14_back_pressed: "c15_open",
-    liubei_c15_price: "c16_open",
-    liubei_c15_flag: "c16_open",
-    liubei_c15_left: "c16_open"
+    liubei_c15_price: "pb_fei_contact",
+    liubei_c15_flag: "pb_fei_contact",
+    liubei_c15_left: "pb_fei_contact"
   };
 
   var ENTRY_FLAGS = {
@@ -3451,6 +3524,7 @@
     var note = achievementNotice(fresh);
     if (note) pushNotice(note);
     var next = findEventById(nextId);
+    if (next && next.id === "pb_fei_contact" && !feiContactReady()) next = findEventById("c17_fork");
     if (!next) return false;
     presentEvent(next);
     return true;
@@ -3738,6 +3812,9 @@
       changeRoster(choice.addRoster, choice.removeRoster);
       if (choice.c15Discord) commitC15Discord();
       applyControl(choice.setControl);
+      if (state.currentEvent && state.currentEvent.id === "jia_wan_close" && hasFlag("pb_tan_filed")) {
+        applyControl({ wancheng: "liubei" });
+      }
       syncOccupiedLands();
       if (choice.setHere) state.here = choice.setHere;
 
@@ -3797,8 +3874,9 @@
             return snapshot();
           }
           clampStats();
+          addFlags(["cao_released"]);
           pushAfterLine(choice);
-          presentEvent(findEventById("p14_fight"));
+          finishStory("liubei_huarong_release");
           return snapshot();
         }
         applyEffect({ prestige: 1, people: 1 });
@@ -4065,7 +4143,7 @@
     state.historyIds = stringList(data.historyIds);
     splitCottageLookBack(data);
     state.turnCount = typeof data.turnCount === "number" && isFinite(data.turnCount) ? data.turnCount : 0;
-    state.period = typeof data.period === "number" ? data.period : 0;
+    state.period = (typeof data.period === "number" || data.period === CHAPTER_YI_STAGE) ? data.period : 0;
     state.entryResolved = copyMap(data.entryResolved);
     state.pendingBios = copySavedBios(data.pendingBios);
     state.seenBios = stringList(data.seenBios);
@@ -4105,9 +4183,11 @@
       return snapshot();
     }
     completedRun = null;
-    var savedEventId = data.currentEventId;
-    var mergedFrom = MERGED_PASS_NEXT[savedEventId] ? savedEventId : "";
-    state.currentEvent = mergedFrom ? absorbMergedPassSave(mergedFrom) : findEventById(savedEventId);
+    var savedEventId = remapMergedPassId(data.currentEventId);
+    if (savedEventId === "pb_fei_contact" && !feiContactReady()) savedEventId = "c17_fork";
+    var mergedFrom = MERGED_PASS_NEXT[data.currentEventId] ? data.currentEventId : "";
+    state.currentEvent = mergedFrom ? absorbMergedPassSave(data.currentEventId) : findEventById(savedEventId);
+    if (!state.currentEvent) state.currentEvent = findEventById(savedEventId);
     if (!state.currentEvent) {
       restore(saved);
       throw new Error("上一鋪嘅劇情對唔上，要由頭再嚟。");

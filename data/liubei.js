@@ -40,6 +40,7 @@
     if (extra.jlKind) choice.jlKind = extra.jlKind;
     if (extra.deathRoll) choice.deathRoll = extra.deathRoll;
     if (extra.guanDecide) choice.guanDecide = true;
+    if (extra.feiGate) choice.feiGate = true;
     if (extra.meet) choice.meet = extra.meet;
     if (extra.hideWhenDead) choice.hideWhenDead = true;
     if (extra.unlockCard) choice.unlockCard = true;
@@ -210,6 +211,8 @@
   var c15Flag = { id: "liubei_c15_flag", category: "path", title: "旗號換了", epithet: "城池仲冇易手", desc: "東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仲冇易手。" };
   var c15Left = { id: "liubei_c15_left", category: "path", title: "旗號換了", epithet: "城池仲冇易手", desc: "帳議不歡而散。次日江上，船隊掛出臥龍旗號。蜀軍師欄裡，已經冇咗諸葛亮；東吳軍師欄，在魯肅之外多了一人。東邊嘅旗號換了。帳裡少了一人，江上多了一面旗。城池仲冇易手。" };
   var c20Death = { id: "liubei_c20_death", category: "path", title: "未能一統", epithet: "天下仲是分開的", desc: "退守之後，劉備病了。病冇好。佢走咗。天下仲係分開嘅。一統，冇成。" };
+  var unifyLost = { id: "liubei_unify_lost", category: "path", title: "未能一統", epithet: "錯選之後，天下仍是分開的", desc: "爭一統途中揀錯了。北邊或東邊沒有收到一處。天下，仍是分開的。一統，冇成。" };
+  var baoAssassinate = { id: "liubei_bao_assassinate", category: "death", title: "帳中遇刺", epithet: "鹽車入帳，刀從鹽袋底下出來", desc: "燈芯跳咗一下。鮑娘從鹽袋底下抽出一把短刀，欺近身前。帳裡冇人來得及攔。劉備倒喺案邊，鹽冊散咗一地。江陵呢一夜，就停喺呢度。" };
   var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也輸咗。天下，收到一處。" };
   var c4Jing = { id: "liubei_c4_jing_autonomy", category: "path", title: "荊州自治・偏安一隅", epithet: "孤城不爭，日子仲在荊上", desc: "你守荊不西，亦未北窺。西、北、天下，都不再問。城門按時開閉，倉廩按季入冊。荊州不再是問鼎的跳板，只係一隅可以過夜的地方。" };
   var c5Fields = { id: "liubei_c5_fields", category: "path", title: "歸隱田園", epithet: "印綬放下，旗不再叫人去死", desc: "三向都不揭之後，你把印綬放下。城交給留下的人守。田壟上的草比旗高。江上有船經過，冇靠岸。你冇追問是誰的旗。" };
@@ -618,21 +621,21 @@
       { stage: 11, name: "暗渡漢水", startEventId: "p11_split", here: "xiangyang" },
       { stage: 12, name: "武陵收蠻", startEventId: "p12_arrive", here: "wuling" },
       { stage: 13, name: "突襲江陵", startEventId: "p13_news", here: "wuling" },
-      { stage: 14, name: "華容道", heldName: "帶城追至華容", startEventId: "p14_order", here: "huarong" },
+      { stage: 14, name: "華容狹路", heldName: "帶城華容", startEventId: "p14_order", here: "huarong" },
       { stage: 15, name: "江面未收", startEventId: "p15_ash", here: "jiangxia" },
       { stage: 16, name: "江陵斷盟", startEventId: "p16_dawn", here: "jiangling" },
       { stage: 17, name: "借荊立基", heldName: "帶城借荊", displayChapter: 12, startEventId: "c12_open_win", here: "jiangxia" },
       { stage: 18, name: "荊南佈局", heldName: "帶城佈局", displayChapter: 13, startEventId: "c13_open", here: "jiangling" },
       { stage: 19, name: "入蜀前奏", heldName: "帶城西望", displayChapter: 14, startEventId: "c14_open", here: "jiangling" },
       { stage: 20, name: "東鄰要價", heldName: "帶城要價", startEventId: "c15_open", here: "jiangling" },
-      { stage: 21, name: "半步", heldName: "帶城半步", startEventId: "c16_open", here: "jiangling" },
-      { stage: 22, name: "門牌", heldName: "帶城門牌", startEventId: "c17_open", here: "jiangling" },
+      { stage: 22, name: "前路分途", heldName: "帶城分途", startEventId: "c17_fork", here: "jiangling" },
       { stage: 23, name: "取益州", heldName: "帶城取益州", startEventId: "c18_canon_open", here: "linjiang" },
-      { stage: 24, name: "宛城", heldName: "帶城宛城", startEventId: "c18_change_open", here: "wancheng" },
-      { stage: 25, name: "三分", heldName: "帶城三分", startEventId: "c19_canon_open", here: "jiangling" },
-      { stage: 26, name: "東邊呢一仗", heldName: "帶城東仗", startEventId: "c19_change_open", here: "jiangling" },
-      { stage: 27, name: "失地之後", heldName: "帶城失地之後", startEventId: "c20_canon_open", here: "jiangling" },
-      { stage: 28, name: "一統", heldName: "帶城一統", startEventId: "c20_change_open", here: "jiangling" }
+      { stage: 24, name: "北進壓曹", heldName: "帶城宛城", startEventId: "jia_north_muster", here: "wancheng" },
+      { stage: "章乙占位，等統一重編", name: "南北轉折", heldName: "帶城轉折", startEventId: "yi_north_remnant", here: "wancheng" },
+      { stage: 25, name: "三方並立", heldName: "帶城三分", startEventId: "c19_canon_open", here: "jiangling" },
+      { stage: 26, name: "東征敗吳", heldName: "帶城東仗", startEventId: "bing_river", here: "jiangling" },
+      { stage: 27, name: "失地之後", heldName: "帶城失地", startEventId: "c20_canon_open", here: "jiangling" },
+      { stage: 28, name: "天下一統", heldName: "帶城一統", startEventId: "c20_unify", here: "jiangling" }
     ],
     bios: {
       "劉備": { name: "劉備", role: "主公", portrait: "assets/portraits/劉備.webp" },
@@ -735,6 +738,8 @@
       tagged(c15Flag, "旗號換了"),
       tagged(c15Left, "臥龍旗號"),
       tagged(c20Death, "未能一統"),
+      tagged(unifyLost, "失一統"),
+      tagged(baoAssassinate, "帳中遇刺"),
       tagged(c20Unify, "天下一統"),
       tagged(c4Jing, "荊州自治"),
       tagged(c5Fields, "歸隱田園")
@@ -1000,6 +1005,7 @@
     "pb_salt",
     "pb_cure",
     "pb_recruit",
+    "pb_salt_night",
     "pb_stay",
     "pb_sail",
     "die_huarong_guan",
@@ -1073,50 +1079,40 @@
     "c15_choice",
     "c15_zhuge_break",
     "c15_settle",
-    "c16_open",
-    "c16_axis",
-    "c16_north",
-    "c16_west",
-    "c16_keep",
-    "c16_counter",
+    "pb_fei_contact",
     "c3_open",
     "c3_board",
     "c3_close",
-    "c16_settle",
-    "c17_open",
-    "c17_doors",
-    "c17_west",
-    "c17_north",
-    "c17_east",
-    "c17_stay",
     "c5_stir",
     "c5_leave",
     "c5_fields",
     "c5_after",
     "c17_fork",
-    "c17_canon",
-    "c17_change",
     "c18_canon_open",
     "c18_shu",
     "c18_canon_settle",
-    "c18_change_open",
-    "c18_wei",
-    "c18_wan",
-    "c18_change_settle",
+    "jia_north_muster",
+    "jia_wan_outer",
+    "jia_wan_choice",
+    "jia_cao_counter",
+    "jia_wan_close",
+    "yi_north_remnant",
+    "yi_rear_alarm",
+    "yi_east_or_not",
+    "yi_east_prep",
+    "bing_river",
+    "bing_wu_general",
+    "bing_supply",
+    "bing_decisive",
+    "bing_wu_close",
     "c19_canon_open",
     "c19_lose_jing",
     "c19_canon_settle",
-    "c19_change_open",
-    "c19_sun",
-    "c19_sun_won",
-    "c19_zhuge_wu",
-    "c19_change_settle",
     "c20_canon_open",
     "c20_wu_march",
     "c20_wu_fail",
     "c20_retreat",
     "c20_death",
-    "c20_change_open",
     "c20_unify"
   ];
   var eventById = {};
