@@ -126,7 +126,7 @@
       year: 208,
       character: "周瑜",
       title: "點箭之夜",
-      dialogue: "點算入冊嗰陣，個數對唔上限期，周瑜睇完即刻收埋笑容。無論你催過工匠、求過借箭，定係報過數——營門出面，「廢盟」兩個字已經講到埋口。",
+      dialogue: "點算入冊嗰陣，個數對唔上限期，周瑜睇完即刻收埋笑容。",
       append: [
         { hasFlags: ["forced_fletching"], text: "工匠交咗少少出嚟，但都仲唔夠。" },
         { hasFlags: ["begged_arrows"], text: "江東軍械庫覆話：冇多餘箭可以撥畀你。" },

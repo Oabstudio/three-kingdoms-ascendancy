@@ -98,7 +98,7 @@
       title: "北邊未定",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "探子回報：曹仁用監國嘅名義收攏殘部；曹彰在外帶兵，曹植門下舊人未散。爭位還沒完，但坐上魏王席嘅會是曹丕。曹彰、曹植嘅舊部仲有餘波，北方短期先顧內部。你所以有一個窗口，可以北窺宛城、樊城，只係試探，城未到你手。許昌只遠望，唔好當成已經到手。",
+      dialogue: "你所以有一個窗口，可以北窺宛城、樊城，只係試探，城未到你手。",
       append: [
         { hasFlags: ["held_cao_hostage"], text: "人質仲喺營中。北邊整頓之外，仲要分神望南。" },
         { hasFlags: ["ransomed_cao"], text: "人已換走。暫緩係紙上約，紙會黃。" },
@@ -183,7 +183,6 @@
       voice: zhugeOrLiu,
       dialogue: "地圖攤開：南面長沙、桂陽、零陵可以打嚟做根基；眼前江夏／江陵可以守住先抖氣；東面亦可以向東吳借地，不過借咗始終要還。",
       append: [
-        { hasAny: ["north_window", "cao_slain", "cao_caught", "held_cao_hostage"], text: "地圖攤開：南面長沙、桂陽、零陵可以打落嚟做根基；眼前江夏或江陵亦可以守住先抖氣；東面仲可以向東吳借地，不過借咗始終要還。" },
         { lacksFlags: ["north_window", "cao_slain", "cao_caught", "held_cao_hostage"], text: "北方壓力仲喺。南取或守，先顧自己能踩實嘅地。" },
         { hasFlags: ["c12_from_broke"], text: "無盟嘅人開口借地，對方會開更高價。" },
         { hasFlags: ["c12_from_stalemate"], text: "兵糧緊。取三郡要付代價；只守則慢，但係穩一陣。" },
@@ -292,7 +291,7 @@
       dialogue: "書信向東送出。你開口借嘅唔係南郡，是借荊南一塊地方立足，或沿江一角用來養兵。回書來得慢。東吳肯借，一定附條件：他日歸還、一齊拒北軍，或要你認佢哋主盟。已經破盟嘅人開口，價更高。草船有舊交嘅，話可以軟中帶硬。債從落筆嗰天算起。",
       append: [
         { hasFlags: ["borrowed_arrows"], text: "回書提了一句舊事：箭曾過船。借地，便當新帳。" },
-        { hasAny: ["c12_from_broke", "broke_sun_liu", "broke_alliance"], text: "對方不認舊盟。借，只作權宜，字字是債。" },
+        { hasAny: ["c12_from_broke", "broke_sun_liu", "broke_alliance"], text: "對方不認舊盟。" },
         { hasFlags: ["c12_from_stalemate"], hasAny: ["self_first", "c12_via_rift"], text: "盟未撕，心已涼。借地像在薄冰上走路。" }
       ],
       choices: [
@@ -318,7 +317,7 @@
       title: "北窺窗口",
       setHere: "fancheng",
       voice: guanZhaoLiu,
-      dialogue: "曹魏中樞未穩。宛城、樊城是南陽要衝同襄樊門戶，守軍有嘅觀望，有嘅死守舊令。你呢次只係北窺，試探，不佔城，亦唔係攻許昌。許昌遠在望中，今夜不入。有新野在手，路近一截，損耗小一截。北軍舊部同荊州舊吏，已有人觀望來投。",
+      dialogue: "曹魏中樞未穩。宛城、樊城是南陽要衝同襄樊門戶，守軍有嘅觀望，有嘅死守舊令。有新野在手，路近一截，損耗小一截。北軍舊部同荊州舊吏，已有人觀望來投。",
       append: [
         { hasFlags: ["held_xinye"], text: "新野燈火在後。前哨還在，北進唔係空拳。" },
         { hasFlags: ["held_cao_hostage"], text: "營中人質仲喺。對面出兵，先要掂量嗰條繩。" },
@@ -375,7 +374,7 @@
       title: "立基收束",
       hereIf: jingHere,
       voice: zhugeOrLiu,
-      dialogue: "呢一轉暫時收爐。地盤、人馬同周邊關係有齊有缺，接下來局勢仲喺度郁緊，準備好就睇下一步點行。",
+      dialogue: "",
       append: [
         { hasFlags: ["jingnan_base"], text: "長沙、桂陽、零陵在帳上。城要人填，吏要人管。" },
         { hasFlags: ["only_hold"], text: "只守得眼前。慢，但係未斷。" },

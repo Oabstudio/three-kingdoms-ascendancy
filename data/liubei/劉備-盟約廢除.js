@@ -10,9 +10,6 @@
       character: "周瑜",
       title: "周瑜廢盟",
       dialogue: "周瑜拍一拍枱，把聲唔大但字字清楚：「限期前啲箭唔夠數，聯軍名冊依家劃走你。」營帳出面啲江風吹晒入嚟，魯肅想出聲，畀佢眼尾一掃就唔敢講。你可以求情續盟、撤退返江夏，或者話唔要聯盟、火船照樣跟住去——三條都係斷咗之後嘅路，唔係未斷之前嘅商量。",
-      append: [
-        { hasFlags: ["no_zhuge_arrows"], text: "你催過工匠、求過借箭，都係湊唔齊數。" }
-      ],
       choices: [
         opt("求情，看仲續唔續得盟", {}, "av_beg", { flags: ["tried_beg_alliance"] }),
         opt("盟廢就廢，撤返江夏", {}, "av_retreat", { flags: ["retreated_jiangxia", "alliance_void"] }),
