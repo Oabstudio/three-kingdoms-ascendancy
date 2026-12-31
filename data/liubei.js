@@ -215,7 +215,7 @@
   var baoAssassinate = { id: "liubei_bao_assassinate", category: "death", title: "帳中遇刺", epithet: "鹽車入帳，刀從鹽袋底下出來", desc: "燈芯跳咗一下。鮑娘從鹽袋底下抽出一把短刀，欺近身前。帳裡冇人來得及攔。劉備倒喺案邊，鹽冊散咗一地。江陵呢一夜，就停喺呢度。" };
   var c20Unify = { id: "liubei_c20_unify", category: "glory", title: "天下一統", epithet: "兩邊都對過了", desc: "北邊壓住了。東邊也輸咗。天下，收到一處。" };
   var c4Jing = { id: "liubei_c4_jing_autonomy", category: "path", title: "荊州自治・偏安一隅", epithet: "孤城不爭，日子仲在荊上", desc: "你守荊不西，亦未北窺。西、北、天下，都不再問。城門按時開閉，倉廩按季入冊。荊州不再是問鼎的跳板，只係一隅可以過夜的地方。" };
-  var c5Fields = { id: "liubei_c5_fields", category: "path", title: "歸隱田園", epithet: "印綬放下，旗不再叫人去死", desc: "三向都不揭之後，你把印綬放下。城交給留下的人守。田壟上的草比旗高。江上有船經過，冇靠岸。你冇追問是誰的旗。" };
+  var c5Fields = { id: "liubei_c5_fields", category: "path", title: "歸隱田園", epithet: "印綬放下，旗不再叫人去死", desc: "前路分途之處，你把印綬放下。城交給留下的人守。田壟上的草比旗高。江上有船經過，冇靠岸。你冇追問是誰的旗。" };
   c15Stay.alts = [
     { flags: ["zhuge_left_liu"], id: "liubei_c15_left" },
     { flags: ["zhuge_to_wu"], id: "liubei_c15_flag" }

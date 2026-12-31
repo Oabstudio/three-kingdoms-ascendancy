@@ -121,7 +121,7 @@
       append: [
         { hasFlags: ["pb_tan_filed"], text: "\n夜裡，城裡有人打開一道小門。開門的人，是費櫪。佢當年說北邊家中有老母，北上之後，人在宛城幫人搬貨。" },
         { hasFlags: ["pb_tan_filed"], text: "\n費櫪：「你救過我。」" },
-        { hasFlags: ["pb_tan_filed"], text: "\n門開了。宛城呢一頭，隨即拿下。" },
+        { hasFlags: ["pb_tan_filed"], text: "\n門開了。宛城呢一頭，自此歸你。人退不退，城都在。" },
         { lacksFlags: ["pb_tan_filed"], text: "\n「北邊先收住。東邊，下一程再對。」" }
       ],
       choices: [
