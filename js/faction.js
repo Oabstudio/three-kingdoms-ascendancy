@@ -10,8 +10,8 @@
     return list.indexOf(name) !== -1;
   }
 
-  function node(name, seat, status) {
-    return { name: name, seat: seat, status: status, empty: false };
+  function node(name, seat, status, tag) {
+    return { name: name, seat: seat, status: status, empty: false, tag: tag || "" };
   }
 
   function emptySeat(label, seat) {
@@ -144,6 +144,7 @@
     }
     if (liao.shu) underFei.push(node("張遼", "隸屬武將", liao.shu));
     if (huang.shu) underFei.push(node("徐晃", "隸屬武將", huang.shu));
+    if (has(flags, "pb_tan_filed")) underFei.push(node("費櫪", "船工", "在陣", "暗線"));
 
     var xun = listed(fallen, "荀攸") ? "戰死" : "在陣";
     var wuAdvisors = [node("魯肅", "軍師", listed(fallen, "魯肅") ? "戰死" : "在陣")];
@@ -157,7 +158,7 @@
         branches: [
           branch([node("荀攸", "軍師", xun)], []),
           branch([node("張遼", "核心大將", liao.wei)], [node("曹仁", "隸屬武將", "在陣")]),
-          branch([node("徐晃", "核心大將", huang.wei)], [])
+          branch([node("徐晃", "核心大將", huang.wei)], has(flags, "pb_tan_filed") ? [node("費櫪", "船工", "在陣", "暗線")] : [])
         ]
       },
       shu: {

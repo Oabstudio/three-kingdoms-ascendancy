@@ -1,6 +1,6 @@
 /* 劉備線・C3 臥龍隔江對弈。敘事第 16–19 章。
    只讀已有 zhuge_to_wu。不設請歸，不改轉投條件。
-   入口在 c16_counter。對弈之後返 c16_settle，再走原本門牌。
+   入口原在已刪的 c16_counter。C3 留檔，唔入主線。對弈之後若舊存檔行完，轉去分叉前的聯絡點。
    不寫死 displayChapter。 */
 (function () {
   var kit = window.LIUBEI;
@@ -62,7 +62,7 @@
         { text: "\n劉備：「請歸的話，今日不說。棋，先收到呢度。」" }
       ],
       choices: [
-        opt("對弈收到呢度。半步仲要走完。", {}, "c16_settle")
+        opt("對弈收到呢度。下一程再走。", {}, "c17_fork", { feiGate: true })
       ]
     }
   ]);

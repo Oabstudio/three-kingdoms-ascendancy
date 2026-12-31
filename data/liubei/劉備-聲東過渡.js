@@ -89,7 +89,7 @@
       choices: [
         opt("北上打樊城外郭，搶糧，不入內城。", {}, "pb_fan_wall"),
         opt("落城外碼頭，睇有冇奇人可招。成敗未定，先去問。", {}, "pb_quay"),
-        opt("邊度都唔去，守住江陵", {}, "pb_stay")
+        opt("邊度都唔去，守住江陵", {}, "pb_sail")
       ]
     },
     {
@@ -202,32 +202,17 @@
       title: "收唔收",
       dialogue: "後生退咗燒，瞓得著。尹岐抹一抹手，望住你。尹岐：「你幫過我。我冇錢還，得一身手藝。」鮑娘：「我都係。你要鹽，我有鹽。」",
       choices: [
-        opt("請兩位留喺江陵。藥同鹽都留，人不住軍營。", {}, "pb_sail", {
-          flags: ["pb_pu_stays", "pb_ling_stays"],
-          afterLine: { who: "旁白", text: "尹岐：「留就留。不過我隻艇要泊碼頭，唔泊軍營。」鮑娘：「我照賣我啲鹽。」" }
-        }),
         opt("只請尹岐留下行醫。鮑娘仲賣佢的鹽，不入帳。", {}, "pb_sail", {
           flags: ["pb_pu_stays"],
           afterLine: { who: "旁白", text: "尹岐：「得，我留。」鮑娘：「留唔留都一樣，我啲鹽照賣。碼頭見，唔使送。」" }
         }),
-        opt("只請鮑娘留下理鹽。尹岐不入帳，碼頭有病可再叫佢。", {}, "pb_sail", {
+        opt("只請鮑娘留下理鹽。尹岐不入帳，碼頭有病可再叫佢。", {}, "pb_salt_night", {
           flags: ["pb_ling_stays"],
           afterLine: { who: "旁白", text: "鮑娘：「得，爽快。不過我唔入軍營，鹽車停邊度我自己話事。」尹岐：「唔使請我，我陪徒弟。佢燒先退，行唔開。你哋碼頭有人病，叫我一聲就得。」" }
         }),
         opt("不必還，兩位自便。人情到此，人不留。", {}, "pb_sail", {
           afterLine: { who: "尹岐", text: "咁都得。" }
         })
-      ]
-    },
-    {
-      id: "pb_stay",
-      stage: 16,
-      year: 208,
-      character: "劉備",
-      title: "守住江陵",
-      dialogue: "你冇北上，亦冇落碼頭。城門加木，糧按冊發。日子一日一日過。",
-      choices: [
-        opt("等東吳再嚟", {}, "pb_sail")
       ]
     },
     {
@@ -241,6 +226,7 @@
         { has: ["諸葛亮"], text: "「睇，唔等於攞得到。」" },
         { hasFlags: ["pb_pu_stays"], text: "尹岐喺碼頭替守軍同船工煎藥，藥煲冒住煙，佢抬頭望咗一眼江心：「啲船幾靚。燒咗就可惜。」" },
         { hasFlags: ["pb_ling_stays"], text: "鮑娘喺市集壓住碼頭鹽價，街坊買鹽唔使再搶，佢推住鹽車經過：「江東啲船嚟，鹽價又要升。」" },
+        { hasFlags: ["pb_pu_stays", "pb_ling_stays"], text: "舊帳裡兩人都留過。呢句只作舊存檔回聲，新局唔會兩人都收。" },
         {
           hasFlags: ["pb_tan_saved"],
           lacksFlags: ["pb_tan_north", "pb_tan_stayed"],

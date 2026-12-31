@@ -122,14 +122,16 @@
       hereIf: jingHere,
       dialogue: "東邊要的是一個說法。你若再硬頂，帳裡的人會以為你連退一步都不肯。",
       choices: [
-        opt("聽孔明，呢次把說法放軟。軟的是說法，城不動，名薄一截。", { prestige: -1 }, "c15_settle", {
+        opt("聽孔明，呢次把說法放軟。軟的是說法，城不動，名薄一截。", { prestige: -1 }, "c17_fork", {
+          feiGate: true,
           afterLines: [
             { who: "諸葛亮", text: "軟的是說法。城，不動。" }
           ]
         }),
-        opt("不聽孔明，東邊的價不接。帳裡會有爭執，名損得更多。", { prestige: -2 }, "c15_settle", {
+        opt("不聽孔明，東邊的價不接。帳裡會有爭執，名損得更多。", { prestige: -2 }, "c17_fork", {
           flags: ["c15_refused_zhuge"],
           c15Discord: true,
+          feiGate: true,
           afterLines: [
             { who: "諸葛亮", text: "呢一句，我聽過幾次了。" }
           ]
@@ -150,11 +152,11 @@
       ],
       append: [
         { hasFlags: ["c15_refused_zhuge"], lacksFlags: ["zhuge_to_wu"], text: "孔明仲在帳裡。" },
-        { lacksFlags: ["zhuge_to_wu"], text: "下一程，才輪到望北或望西。" },
+        { lacksFlags: ["zhuge_to_wu"], text: "下一程，先看眼前這一季之後怎樣走。" },
         { hasFlags: ["c15_north_pause"], text: "北邊停了一步，東邊巡船也退遠了一些。兩邊都冇讓城。" }
       ],
       choices: [
-        opt("呢一季收到呢度。城未易手。", {}, null, { ending: "liubei_c15_price" })
+        opt("呢一季收到呢度。城未易手。", {}, "c17_fork", { feiGate: true })
       ]
     }
   ]);

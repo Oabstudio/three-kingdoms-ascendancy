@@ -202,6 +202,8 @@
     var c15Ids = ["liubei_c15_price", "liubei_c15_flag", "liubei_c15_left"];
     if (c15Ids.indexOf(endingId) !== -1) return "呢一季收到呢度。城池冇易手。";
     if (endingId === "liubei_c20_death") return "退守之後，病冇好。一統冇成。";
+    if (endingId === "liubei_unify_lost") return "爭一統途中揀錯。一統冇成。";
+    if (endingId === "liubei_bao_assassinate") return "鹽車入帳。劉備遇刺，呢一局停喺江陵。";
     if (endingId === "liubei_c20_unify") return "天下收到一處。";
     if (endingId === "liubei_c4_jing_autonomy") return "荊州自治。偏安一隅，不爭天下。";
     if (endingId === "liubei_c5_fields") return "印綬放下。田園收到呢度。";
@@ -1573,27 +1575,27 @@
     "c14_open", "c14_council", "c14_hold_end", "c14_wu_pause", "c14_threshold",
     "c4_hold", "c4_rule",
     "c15_open", "c15_rumor", "c15_price", "c15_choice", "c15_zhuge_break", "c15_settle",
-    "c16_open", "c16_axis", "c16_keep", "c16_counter", "c16_staff", "c16_settle",
+    "pb_fei_contact",
     "c3_open", "c3_board", "c3_close",
-    "c17_open", "c17_doors", "c17_east", "c17_stay", "c17_fork", "c17_canon", "c17_change",
+    "c17_fork",
     "c5_stir", "c5_leave", "c5_fields", "c5_after",
     "c18_canon_settle",
     "c19_canon_open", "c19_three", "c19_lose_jing", "c19_canon_settle",
-    "c19_change_open", "c19_sun", "c19_sun_won", "c19_zhuge_wu", "c19_change_settle",
-    "c20_canon_open", "c20_wu_march", "c20_wu_fail", "c20_retreat", "c20_death", "c20_change_open", "c20_unify"
+    "yi_rear_alarm", "yi_east_or_not", "yi_east_prep",
+    "bing_river", "bing_wu_general", "bing_supply", "bing_decisive", "bing_wu_close",
+    "c20_canon_open", "c20_wu_march", "c20_wu_fail", "c20_retreat", "c20_death", "c20_unify"
   ], "lingling");
   paintScenes(["c12_north"], "wancheng");
   paintScenes(["c12_north_camp"], "fancheng");
   paintScenes(["c14_probe"], "linjiang");
-  paintScenes(["c16_north", "c17_north"], "fancheng");
-  paintScenes(["c16_west", "c17_west", "c18_canon_open", "c18_shu"], "linjiang");
-  paintScenes(["c18_change_open", "c18_wei", "c18_wan", "c18_change_settle"], "wancheng");
+  paintScenes(["c18_canon_open", "c18_shu"], "linjiang");
+  paintScenes(["jia_north_muster", "jia_wan_outer", "jia_wan_choice", "jia_cao_counter", "jia_wan_close", "yi_north_remnant"], "wancheng");
   paintScenes(["pb_downriver"], "chibi");
   paintScenes(["pb_fan_road"], "xinye");
   paintScenes(["pb_fan_wall", "pb_fan_market"], "fancheng");
   paintScenes([
     "pb_winter", "pb_reed", "pb_reed_saved", "pb_choice", "pb_stay",
-    "pb_quay", "pb_salt", "pb_cure", "pb_recruit", "pb_sail"
+    "pb_quay", "pb_salt", "pb_cure", "pb_recruit", "pb_salt_night", "pb_sail"
   ], "jiangling");
 
   function sceneFor(state) {
@@ -1604,7 +1606,7 @@
       var hostScene = state && (state.sceneAtId || state.resumeEventId);
       if (hostScene && SCENE_BG[hostScene]) id = hostScene;
     }
-    if ((id === "c12_north_camp" || id === "c16_north") && state && state.flags && state.flags.indexOf("peeked_wancheng") !== -1) {
+    if (id === "c12_north_camp" && state && state.flags && state.flags.indexOf("peeked_wancheng") !== -1) {
       return "wancheng";
     }
     return (id && SCENE_BG[id]) || "";
@@ -2375,7 +2377,7 @@
     button.appendChild(factionArtFrame(person.name, person.name));
     var who = document.createElement("span");
     who.className = "faction-node-name";
-    who.textContent = person.name;
+    who.textContent = person.tag ? (person.name + "（" + person.tag + "）") : person.name;
     var mark = document.createElement("span");
     mark.className = "faction-node-status";
     mark.textContent = person.status;
@@ -2474,7 +2476,7 @@
     if (tree) tree.hidden = true;
     detail.hidden = false;
     var heading = byId("faction-person-name");
-    if (heading) heading.textContent = person.name;
+    if (heading) heading.textContent = person.tag ? (person.name + "（" + person.tag + "）") : person.name;
     var seat = byId("faction-seat");
     if (seat) seat.textContent = person.seat || "";
     var info = factionBio(state, person.name);

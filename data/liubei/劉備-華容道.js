@@ -80,22 +80,18 @@
           scale: "長坂嗰陣你肯停低救人，今日面對呢個敗兵，係用同一將尺，定係另一將尺，你自己諗清楚。",
           liao: "張遼企喺你呢邊，望住舊主，冇出聲。",
           let: "關羽向你拱一拱手：「你將呢一刀交畀我，我就按住『義』字去做。」佢側過身，放曹操入條爛泥路。人影行唔見咗，關羽先至再望你一眼，冇解釋多半句。",
-          cut: "關羽合埋雙眼：「義喺度，仇亦喺度。你將軍令交畀我，我就唔會再留手。」把刀拔出嚟，條小路封到實一實。"
+          cut: "關羽按住把刀：「義喺度，仇亦喺度。你將軍令交畀我，我追上去。泥路太窄，人已經沒入北面。」"
         },
         choices: [
           opt("下令放行", { prestige: 1, people: 1 }, null, { meet: "guan", ending: "liubei_huarong_release", flags: ["cao_released"], afterLine: { who: "關羽", text: "關羽收刀，側過身讓路。曹操不敢多言，帶住殘騎沒入北面泥路。" } }),
           opt("下令截殺", { prestige: 1 }, "p14_fight", { meet: "guan", afterLine: { who: "關羽", text: "……得令。" } }),
-          opt("下令生擒，唔准即斬", { people: 1 }, "p14_fight", { meet: "guan", flags: ["try_capture"], afterLine: { who: "關羽", text: "生擒比斬更難。我盡力。" } }),
           opt("交俾關羽自己決", {}, null, { meet: "guan", guanDecide: true, flags: ["left_to_guan"] }),
           opt("攔張飛，放曹操走", { people: 1, prestige: -1 }, null, { meet: "fei", ending: "liubei_huarong_release", flags: ["cao_released"], afterLine: { who: "張飛", text: "大哥要放，我就收。呢筆，我記。" } }),
           opt("唔攔，讓張飛截殺", { prestige: 1 }, "p14_fight", { meet: "fei" }),
-          opt("下令生擒，唔准即斬", { people: 1 }, "p14_fight", { meet: "fei", flags: ["try_capture"], afterLine: { who: "張飛", text: "生擒就生擒。走得甩，你唔好怪我手快。" } }),
           opt("下令放行", { prestige: 1, people: 1 }, null, { meet: "yun", ending: "liubei_huarong_release", flags: ["cao_released"], afterLine: { who: "趙雲", text: "得令。" } }),
           opt("下令截殺", { prestige: 1 }, "p14_fight", { meet: "yun" }),
-          opt("下令生擒，唔准即斬", { people: 1 }, "p14_fight", { meet: "yun", flags: ["try_capture"] }),
           opt("下令放行", { prestige: 1, people: 1 }, null, { meet: "liu", ending: "liubei_huarong_release", flags: ["cao_released"], afterLine: { who: "劉備", text: "你側過身。曹操不敢謝，帶人沒入泥路。林裡一時靜得只剩雨滴。" } }),
-          opt("下令截殺", { prestige: 1 }, "p14_fight", { meet: "liu" }),
-          opt("下令生擒，唔准即斬", { people: 1 }, "p14_fight", { meet: "liu", flags: ["try_capture"] })
+          opt("下令截殺", { prestige: 1 }, "p14_fight", { meet: "liu" })
         ]
       },
 {
@@ -114,9 +110,7 @@
           raid: "殘餘騎兵搏命，係唔夠糧走佬嘅人想求生，唔係由火海爬出嚟嗰種。"
         },
         choices: [
-          opt("當面斬死曹操", { army: -400, prestige: 2, people: -1 }, null, { ending: "liubei_huarong_slay", flags: ["cao_slain"], deathRoll: "slay", hideFlags: ["try_capture"], afterLine: { who: "劉備", text: "中間嗰個人倒喺泥裡。殘騎一散，華容再無北歸嘅主。" } }),
-          opt("搶近，要生擒", { army: -600, prestige: 2 }, null, { ending: "liubei_huarong_capture", flags: ["cao_caught"], deathRoll: "capture", afterLine: { who: "劉備", text: "人按喺泥上，繩縛住。曹操不再說話。華容呢一截路，到此封死。" } }),
-          opt("亂軍裡盯唔穩，只能再衝一截", { army: -500, prestige: -1 }, null, { ending: "liubei_huarong_fled", flags: ["cao_fled_fight"], afterLine: { who: "劉備", text: "再抬頭，人已經沒入北面林裡。要殺嘅人，走甩咗。" } })
+          opt("當面斬死曹操", { army: -400, prestige: 2, people: -1 }, null, { ending: "liubei_huarong_slay", flags: ["cao_slain"], deathRoll: "slay", hideFlags: ["try_capture"], afterLine: { who: "劉備", text: "中間嗰個人倒喺泥裡。殘騎一散，華容再無北歸嘅主。" } })
         ]
       },
 wake("die_huarong_guan", 14, 208, "關羽華容戰死", "關羽喺爛泥路最前面，劈開啲敗兵之後就冇再退返嚟。", null, "唔理勸阻，帶隊衝去咬佢一啖", "叫全軍靜一靜，送走呢位兄弟"),
