@@ -1,0 +1,305 @@
+/* 電腦版主頁。只喺闊屏封面生效，窄屏維持原本手機主頁。 */
+
+.desktop-home {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  body.is-front.is-step-gate {
+    overflow: hidden;
+    background: #070605;
+  }
+
+  body.is-front.is-step-gate #app {
+    zoom: 1;
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.is-front.is-step-gate .stage,
+  body.is-front.is-step-gate #screen-select {
+    min-height: 100dvh;
+  }
+
+  body.is-front.is-step-gate .brand-bar,
+  body.is-front.is-step-gate #gate-step,
+  body.is-front.is-step-gate .front-scene {
+    display: none !important;
+  }
+
+  body.is-front.is-step-gate .desktop-home {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    color: #f3ead8;
+  }
+
+  .desktop-home-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      #070605 url("../assets/ui/home-chibi-desktop.jpg") center center / cover no-repeat;
+  }
+
+  .desktop-home-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 12.4vw 10.2vh at 15.8vw 41.2vh, rgba(255, 216, 124, 0.42) 0%, rgba(246, 170, 66, 0.20) 44%, transparent 76%),
+      radial-gradient(ellipse 23.2vw 28.4vh at 17.6vw 47.2vh, rgba(255, 198, 90, 0.38) 0%, rgba(238, 152, 54, 0.20) 34%, rgba(208, 120, 42, 0.09) 56%, rgba(172, 94, 34, 0.03) 73%, transparent 88%),
+      linear-gradient(90deg, rgba(6, 5, 4, 0.58) 0%, rgba(6, 5, 4, 0.28) 28%, rgba(6, 5, 4, 0.04) 48%, transparent 62%),
+      linear-gradient(180deg, rgba(6, 5, 4, 0.18) 0%, transparent 22%, transparent 78%, rgba(6, 5, 4, 0.22) 100%);
+  }
+
+  .desktop-home-title {
+    position: absolute;
+    top: 3.2vh;
+    left: 3.3vw;
+    width: min(44.6vw, 53.4rem);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+
+  .desktop-home-rule {
+    position: absolute;
+    top: calc(3.2vh + min(44.6vw, 53.4rem) * 178 / 702 + 0.55rem);
+    left: 3.5vw;
+    width: min(46.2vw, 55.2rem);
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(232, 196, 122, 0.18), rgba(232, 196, 122, 0.9) 8%, rgba(232, 196, 122, 0.78) 52%, rgba(232, 196, 122, 0.42) 78%, rgba(232, 196, 122, 0));
+    box-shadow: 0 0 8px rgba(232, 186, 96, 0.28);
+  }
+
+  .desktop-home-rule::after {
+    content: "";
+    position: absolute;
+    left: 48.8%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border: 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #f0d089;
+    box-shadow: 0 0 6px rgba(240, 196, 110, 0.55);
+  }
+
+  .desktop-home-menu {
+    position: absolute;
+    top: 37.6%;
+    left: 5.1vw;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.1rem 0 0.1rem 1.7rem;
+    width: min(34rem, 38vw);
+    max-width: 34rem;
+  }
+
+  .desktop-home-menu::before {
+    content: "";
+    position: absolute;
+    left: 0.28rem;
+    top: 0.55rem;
+    bottom: 0.62rem;
+    width: 2.5px;
+    background: linear-gradient(180deg, rgba(255, 226, 160, 0.4), rgba(255, 226, 160, 1) 12%, rgba(244, 204, 118, 0.98) 88%, rgba(232, 186, 96, 0.3));
+    box-shadow:
+      0 0 8px rgba(255, 220, 140, 0.95),
+      0 0 18px rgba(255, 196, 96, 0.7),
+      0 0 32px rgba(232, 160, 64, 0.4);
+  }
+
+  .desktop-home-menu::after {
+    content: "";
+    position: absolute;
+    left: 0.22rem;
+    bottom: 0.22rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border: 1px solid rgba(244, 214, 146, 0.95);
+    background: rgba(28, 18, 10, 0.2);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(240, 196, 110, 0.55);
+  }
+
+  .desktop-home-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 1.02rem 1.6rem 1.02rem 0.55rem;
+    color: #f4efe4;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: "Songti TC", "STSong", "PMingLiU", "Noto Serif TC", "Noto Serif CJK TC", "Iowan Old Style", Palatino, serif;
+    font-size: clamp(2.48rem, 2.92vw, 3.12rem);
+    font-weight: 700;
+    font-synthesis: none;
+    letter-spacing: 0.04em;
+    line-height: 1.16;
+    text-align: left;
+    text-shadow:
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  .desktop-home-btn.is-primary::before {
+    content: "";
+    position: absolute;
+    left: -1.28rem;
+    top: 50%;
+    width: 0.58rem;
+    height: 0.58rem;
+    border: 1px solid #f3d48a;
+    background: #f0d089;
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow:
+      0 0 10px rgba(255, 206, 112, 0.85),
+      0 0 18px rgba(232, 160, 64, 0.45);
+  }
+
+  .desktop-home-btn:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: -1.42rem;
+    right: auto;
+    bottom: 0;
+    width: 24.2rem;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(240, 210, 140, 0.82), rgba(232, 196, 122, 0.48) 74%, rgba(232, 196, 122, 0));
+    box-shadow: 0 0 4px rgba(232, 186, 96, 0.2);
+  }
+
+  .desktop-home-btn:hover,
+  .desktop-home-btn:focus-visible {
+    color: #ffe7b0;
+    outline: none;
+  }
+
+  .desktop-home-btn:focus,
+  .desktop-home-btn:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .desktop-home-btn:focus-visible {
+    color: #ffe9b8;
+    text-shadow:
+      0 0 14px rgba(255, 214, 130, 0.7),
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  .desktop-home-btn.is-primary {
+    color: #f0d089;
+    background: transparent;
+    text-shadow:
+      0 0 14px rgba(255, 198, 96, 0.7),
+      0 0 26px rgba(232, 148, 52, 0.34),
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  .desktop-home-btn.is-primary:focus-visible {
+    color: #ffe3a0;
+    text-shadow:
+      0 0 18px rgba(255, 214, 130, 0.82),
+      0 0 30px rgba(232, 158, 58, 0.42),
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  .desktop-home-btn:disabled,
+  .desktop-home-btn[aria-disabled="true"] {
+    color: rgba(244, 239, 228, 0.78);
+    cursor: not-allowed;
+  }
+
+  .desktop-home-sparks {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 42vw;
+    height: 54vh;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .desktop-home-sparks span {
+    position: absolute;
+    bottom: 8%;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe08a;
+    box-shadow: none;
+    opacity: 0.96;
+    animation: desktop-home-spark 4.8s ease-in-out infinite;
+  }
+
+  .desktop-home-sparks span:nth-child(1) { left: 6%; bottom: 18%; animation-delay: 0s; }
+  .desktop-home-sparks span:nth-child(2) { left: 13%; bottom: 31%; width: 4px; height: 4px; animation-delay: 0.3s; }
+  .desktop-home-sparks span:nth-child(3) { left: 21%; bottom: 14%; animation-delay: 0.7s; }
+  .desktop-home-sparks span:nth-child(4) { left: 9%; bottom: 44%; width: 4px; height: 4px; animation-delay: 1.1s; }
+  .desktop-home-sparks span:nth-child(5) { left: 29%; bottom: 26%; animation-delay: 1.5s; }
+  .desktop-home-sparks span:nth-child(6) { left: 4%; bottom: 36%; width: 4px; height: 4px; animation-delay: 1.9s; }
+  .desktop-home-sparks span:nth-child(7) { left: 18%; bottom: 22%; animation-delay: 2.2s; }
+  .desktop-home-sparks span:nth-child(8) { left: 37%; bottom: 39%; width: 4px; height: 4px; animation-delay: 2.6s; }
+  .desktop-home-sparks span:nth-child(9) { left: 11%; bottom: 12%; animation-delay: 3s; }
+  .desktop-home-sparks span:nth-child(10) { left: 26%; bottom: 51%; width: 4px; height: 4px; animation-delay: 3.3s; }
+  .desktop-home-sparks span:nth-child(11) { left: 16%; bottom: 58%; animation-delay: 0.5s; }
+  .desktop-home-sparks span:nth-child(12) { left: 3%; bottom: 27%; width: 4px; height: 4px; animation-delay: 1.3s; }
+  .desktop-home-sparks span:nth-child(13) { left: 34%; bottom: 17%; animation-delay: 2.1s; }
+  .desktop-home-sparks span:nth-child(14) { left: 23%; bottom: 42%; width: 4px; height: 4px; animation-delay: 2.8s; }
+  .desktop-home-sparks span:nth-child(15) { left: 43%; bottom: 29%; animation-delay: 0.8s; }
+  .desktop-home-sparks span:nth-child(16) { left: 8%; bottom: 53%; width: 4px; height: 4px; animation-delay: 1.7s; }
+  .desktop-home-sparks span:nth-child(17) { left: 31%; bottom: 63%; animation-delay: 2.4s; }
+  .desktop-home-sparks span:nth-child(18) { left: 19%; bottom: 16%; width: 4px; height: 4px; animation-delay: 3.1s; }
+  .desktop-home-sparks span:nth-child(19) { left: 49%; bottom: 21%; animation-delay: 0.2s; }
+  .desktop-home-sparks span:nth-child(20) { left: 27%; bottom: 34%; width: 4px; height: 4px; animation-delay: 1.0s; }
+  .desktop-home-sparks span:nth-child(21) { left: 7%; bottom: 48%; animation-delay: 1.8s; }
+  .desktop-home-sparks span:nth-child(22) { left: 41%; bottom: 56%; width: 4px; height: 4px; animation-delay: 2.5s; }
+  .desktop-home-sparks span:nth-child(23) { left: 14%; bottom: 68%; animation-delay: 3.4s; }
+  .desktop-home-sparks span:nth-child(24) { left: 38%; bottom: 11%; width: 4px; height: 4px; animation-delay: 0.9s; }
+  .desktop-home-sparks span:nth-child(25) { left: 22%; bottom: 74%; animation-delay: 1.4s; }
+  .desktop-home-sparks span:nth-child(26) { left: 47%; bottom: 43%; width: 4px; height: 4px; animation-delay: 2.0s; }
+  .desktop-home-sparks span:nth-child(27) { left: 12%; bottom: 79%; width: 4px; height: 4px; animation-delay: 0.4s; }
+  .desktop-home-sparks span:nth-child(28) { left: 33%; bottom: 71%; animation-delay: 1.2s; }
+  .desktop-home-sparks span:nth-child(29) { left: 45%; bottom: 64%; width: 4px; height: 4px; animation-delay: 1.6s; }
+  .desktop-home-sparks span:nth-child(30) { left: 5%; bottom: 61%; animation-delay: 2.3s; }
+  .desktop-home-sparks span:nth-child(31) { left: 52%; bottom: 35%; width: 4px; height: 4px; animation-delay: 2.9s; }
+  .desktop-home-sparks span:nth-child(32) { left: 39%; bottom: 48%; width: 4px; height: 4px; animation-delay: 3.5s; }
+  .desktop-home-sparks span:nth-child(33) { left: 25%; bottom: 8%; animation-delay: 0.1s; }
+  .desktop-home-sparks span:nth-child(34) { left: 54%; bottom: 52%; width: 4px; height: 4px; animation-delay: 0.6s; }
+  .desktop-home-sparks span:nth-child(35) { left: 17%; bottom: 39%; animation-delay: 1.0s; }
+  .desktop-home-sparks span:nth-child(36) { left: 50%; bottom: 14%; width: 4px; height: 4px; animation-delay: 1.8s; }
+  .desktop-home-sparks span:nth-child(37) { left: 10%; bottom: 73%; width: 4px; height: 4px; animation-delay: 2.7s; }
+  .desktop-home-sparks span:nth-child(38) { left: 36%; bottom: 23%; animation-delay: 3.2s; }
+  .desktop-home-sparks span:nth-child(39) { left: 44%; bottom: 76%; width: 4px; height: 4px; animation-delay: 3.6s; }
+  .desktop-home-sparks span:nth-child(40) { left: 29%; bottom: 57%; width: 4px; height: 4px; animation-delay: 4.1s; }
+
+  @keyframes desktop-home-spark {
+    0%, 100% { transform: translateY(0); opacity: 0.78; }
+    40% { transform: translateY(-12px); opacity: 1; }
+    70% { transform: translateY(-5px); opacity: 0.88; }
+  }
+}
+
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .desktop-home-sparks span { animation: none; opacity: 0.7; }
+}

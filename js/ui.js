@@ -1899,10 +1899,27 @@
     if (button) button.setAttribute("aria-expanded", open ? "true" : "false");
   }
 
+  function visibleActionButton(selector) {
+    var nodes = document.querySelectorAll(selector);
+    var i;
+    for (i = 0; i < nodes.length; i++) {
+      if (nodes[i].getClientRects().length) return nodes[i];
+    }
+    return nodes[0] || null;
+  }
+
+  function paintDesktopResume(saved) {
+    var button = byId("desktop-home-resume");
+    if (!button) return;
+    button.disabled = !saved;
+    button.setAttribute("aria-disabled", saved ? "false" : "true");
+  }
+
   function paintGateResume() {
     var box = byId("gate-resume");
     var where = byId("gate-resume-where");
     var saved = window.GameStorage.loadActiveRun();
+    paintDesktopResume(saved);
     if (!box) return;
     if (!saved) {
       box.hidden = true;
@@ -2066,7 +2083,7 @@
     if (step === "gate") {
       paintGateResume();
       loadPlayCount();
-      var start = document.querySelector("[data-action='open-name']");
+      var start = visibleActionButton("[data-action='open-name']");
       if (start) start.focus();
       return;
     }
@@ -2572,7 +2589,10 @@
       var pressed = target.getAttribute("aria-pressed") === "true";
       target.setAttribute("aria-pressed", pressed ? "false" : "true");
     }
-    else if (action === "resume-run") resumeSavedRun();
+    else if (action === "resume-run") {
+      if (target.disabled || target.getAttribute("aria-disabled") === "true") return;
+      resumeSavedRun();
+    }
     else if (action === "discard-run") discardSavedRun();
     else if (action === "start") startFaction(target.getAttribute("data-faction"));
     else if (action === "locked-choice" || action === "locked-lord") {
