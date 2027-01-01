@@ -51,7 +51,8 @@
     inset: 0;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 16.8vw 15.8vh at 16.4vw 41.2vh, rgba(255, 198, 92, 0.36) 0%, rgba(240, 158, 58, 0.17) 40%, rgba(214, 128, 42, 0.06) 64%, transparent 80%),
+      radial-gradient(ellipse 12.4vw 10.2vh at 15.8vw 41.2vh, rgba(255, 216, 124, 0.42) 0%, rgba(246, 170, 66, 0.20) 44%, transparent 76%),
+      radial-gradient(ellipse 23.2vw 28.4vh at 17.6vw 47.2vh, rgba(255, 198, 90, 0.38) 0%, rgba(238, 152, 54, 0.20) 34%, rgba(208, 120, 42, 0.09) 56%, rgba(172, 94, 34, 0.03) 73%, transparent 88%),
       linear-gradient(90deg, rgba(6, 5, 4, 0.58) 0%, rgba(6, 5, 4, 0.28) 28%, rgba(6, 5, 4, 0.04) 48%, transparent 62%),
       linear-gradient(180deg, rgba(6, 5, 4, 0.18) 0%, transparent 22%, transparent 78%, rgba(6, 5, 4, 0.22) 100%);
   }
@@ -140,9 +141,11 @@
     background: transparent;
     border: 0;
     border-radius: 0;
+    font-family: "Songti TC", "STSong", "PMingLiU", "Noto Serif TC", "Noto Serif CJK TC", "Iowan Old Style", Palatino, serif;
     font-size: clamp(2.48rem, 2.92vw, 3.12rem);
-    font-weight: 600;
-    letter-spacing: 0.2em;
+    font-weight: 500;
+    font-synthesis: none;
+    letter-spacing: 0.02em;
     line-height: 1.16;
     text-align: left;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.78);
@@ -195,12 +198,15 @@
       0 2px 12px rgba(0, 0, 0, 0.78);
   }
 
+  .desktop-home-btn-label {
+    display: inline-block;
+    transform: scaleX(0.96);
+    transform-origin: left center;
+  }
+
   .desktop-home-btn.is-primary {
     color: #f0d089;
-    background:
-      radial-gradient(ellipse 6.6em 2.75em at 4.35em 40%, rgba(255, 210, 112, 0.48) 0%, rgba(240, 158, 58, 0.2) 50%, transparent 82%) no-repeat;
-    background-size: 13em 5.6em;
-    background-position: -0.48em 32%;
+    background: transparent;
     text-shadow:
       0 0 14px rgba(255, 198, 96, 0.7),
       0 0 26px rgba(232, 148, 52, 0.34),
