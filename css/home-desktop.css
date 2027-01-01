@@ -1,0 +1,211 @@
+/* 電腦版主頁。只喺闊屏封面生效，窄屏維持原本手機主頁。 */
+
+.desktop-home {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  body.is-front.is-step-gate {
+    overflow: hidden;
+    background: #070605;
+  }
+
+  body.is-front.is-step-gate #app {
+    zoom: 1;
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.is-front.is-step-gate .stage,
+  body.is-front.is-step-gate #screen-select {
+    min-height: 100dvh;
+  }
+
+  body.is-front.is-step-gate .brand-bar,
+  body.is-front.is-step-gate #gate-step,
+  body.is-front.is-step-gate .front-scene {
+    display: none !important;
+  }
+
+  body.is-front.is-step-gate .desktop-home {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    color: #f3ead8;
+  }
+
+  .desktop-home-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      #070605 url("../assets/ui/home-chibi-desktop.jpg") center center / cover no-repeat;
+  }
+
+  .desktop-home-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(6, 5, 4, 0.58) 0%, rgba(6, 5, 4, 0.28) 28%, rgba(6, 5, 4, 0.04) 48%, transparent 62%),
+      linear-gradient(180deg, rgba(6, 5, 4, 0.18) 0%, transparent 22%, transparent 78%, rgba(6, 5, 4, 0.22) 100%);
+  }
+
+  .desktop-home-title {
+    position: absolute;
+    top: 4.6vh;
+    left: 4.2vw;
+    width: min(50vw, 46rem);
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+
+  .desktop-home-rule {
+    position: absolute;
+    top: calc(4.6vh + min(13.6vw, 12.4rem));
+    left: 4.4vw;
+    width: min(52vw, 48rem);
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(232, 196, 122, 0.08), rgba(232, 196, 122, 0.92) 12%, rgba(232, 196, 122, 0.55) 72%, rgba(232, 196, 122, 0));
+    box-shadow: 0 0 10px rgba(232, 186, 96, 0.35);
+  }
+
+  .desktop-home-rule::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border: 1px solid rgba(236, 206, 138, 0.9);
+    transform: translate(40%, -50%) rotate(45deg);
+    background: rgba(18, 12, 8, 0.35);
+  }
+
+  .desktop-home-menu {
+    position: absolute;
+    top: 46%;
+    left: 5.4vw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    padding: 0.2rem 0 0.2rem 1.15rem;
+    max-width: 22rem;
+  }
+
+  .desktop-home-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15rem;
+    bottom: 0.15rem;
+    width: 1px;
+    background: linear-gradient(180deg, rgba(232, 196, 122, 0.15), rgba(232, 196, 122, 0.88) 18%, rgba(232, 196, 122, 0.7) 82%, rgba(232, 196, 122, 0.12));
+    box-shadow: 0 0 8px rgba(232, 186, 96, 0.28);
+  }
+
+  .desktop-home-btn {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 0.12rem 0.2rem 0.12rem 0.15rem;
+    color: #f4efe4;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: clamp(1.28rem, 1.55vw, 1.72rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.25;
+    text-align: left;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  }
+
+  .desktop-home-btn:hover,
+  .desktop-home-btn:focus-visible {
+    color: #ffe7b0;
+  }
+
+  .desktop-home-btn.is-primary {
+    color: #f0d089;
+    padding-left: 1.15rem;
+  }
+
+  .desktop-home-btn.is-primary::before {
+    content: "";
+    position: absolute;
+    left: 0.12rem;
+    top: 50%;
+    width: 0.48rem;
+    height: 0.48rem;
+    border: 1px solid #f0d089;
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 0 8px rgba(240, 196, 110, 0.55);
+  }
+
+  .desktop-home-btn.is-primary::after {
+    content: "";
+    position: absolute;
+    left: 78%;
+    top: 50%;
+    width: 9.5rem;
+    height: 2.6rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+    background: radial-gradient(ellipse at 30% 50%, rgba(255, 196, 96, 0.55) 0%, rgba(232, 150, 58, 0.22) 42%, transparent 74%);
+    filter: blur(1px);
+  }
+
+  .desktop-home-btn:disabled,
+  .desktop-home-btn[aria-disabled="true"] {
+    color: rgba(244, 239, 228, 0.7);
+    cursor: not-allowed;
+    text-shadow: none;
+  }
+
+  .desktop-home-sparks {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 28vw;
+    height: 28vh;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .desktop-home-sparks span {
+    position: absolute;
+    bottom: 8%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #ffd27a;
+    box-shadow: 0 0 8px 2px rgba(255, 176, 72, 0.7);
+    opacity: 0.75;
+    animation: desktop-home-spark 4.8s ease-in-out infinite;
+  }
+
+  .desktop-home-sparks span:nth-child(1) { left: 8%; animation-delay: 0s; }
+  .desktop-home-sparks span:nth-child(2) { left: 14%; bottom: 12%; width: 2px; height: 2px; animation-delay: 0.7s; }
+  .desktop-home-sparks span:nth-child(3) { left: 19%; bottom: 6%; animation-delay: 1.4s; }
+  .desktop-home-sparks span:nth-child(4) { left: 11%; bottom: 18%; width: 2px; height: 2px; animation-delay: 2.1s; }
+  .desktop-home-sparks span:nth-child(5) { left: 23%; bottom: 10%; animation-delay: 2.8s; }
+  .desktop-home-sparks span:nth-child(6) { left: 6%; bottom: 15%; width: 2px; height: 2px; animation-delay: 3.4s; }
+
+  @keyframes desktop-home-spark {
+    0%, 100% { transform: translateY(0); opacity: 0.25; }
+    40% { transform: translateY(-10px); opacity: 0.9; }
+    70% { transform: translateY(-4px); opacity: 0.45; }
+  }
+}
+
+@media (min-width: 1100px) and (prefers-reduced-motion: reduce) {
+  .desktop-home-sparks span { animation: none; opacity: 0.7; }
+}
