@@ -88,7 +88,8 @@
         choices: [
           opt("堅守江夏，糧先留城裡", { food: -2, people: 1 }, "p15_fork", { flags: ["defended_jx"], afterLine: { who: "劉備", text: "糧留城裡，人守門。江上未完，先唔好空城去賭。" } }),
           opt("分兵回新野，兩邊都要有人", { army: -300, food: -1 }, "p15_fork", { flags: ["split_xinye"], needFlags: ["held_xinye"], afterLine: { who: "劉備", text: "新野仲係我嘅。江夏要守，屋企亦不能空。" } }),
-          opt("把剩餘兵力再集中，準備出江", { food: -1, prestige: 1 }, "p15_fork", { flags: ["massed_again"], afterLine: { who: "劉備", text: "城留必要嘅人。能出江嘅，先集中。" } })
+          opt("把剩餘兵力再集中，準備出江", { food: -1, prestige: 1 }, "p15_fork", { flags: ["massed_again"], afterLine: { who: "劉備", text: "城留必要嘅人。能出江嘅，先集中。" } }),
+          opt("開倉分糧，先穩城裡人心。", { food: -3, people: 2 }, "p15_fork", { hideFlags: ["held_xinye"] })
         ]
       },
 {

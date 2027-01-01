@@ -163,6 +163,9 @@
           opt("帶糧離開，屋唔燒", { food: 5, army: -300, people: 2 }, "p4_xiang", {
             flags: ["xu_leave"],
             map: { xinye: "cao", fancheng: "cao" }
+          }),
+          opt("搬完糧，再頂一陣先走。", { army: -500, food: 7, people: 2 }, "p4_xiang", {
+            map: { xinye: "cao", fancheng: "cao" }
           })
         ]
       },
