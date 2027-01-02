@@ -39,7 +39,7 @@
     position: absolute;
     inset: 0;
     background:
-      #070605 url("../assets/ui/home-chibi-mobile.jpg") center top / cover no-repeat;
+      #070605 url("../assets/ui/home-chibi-mobile.png") center top / cover no-repeat;
   }
 
   body.is-front.is-step-gate .desktop-home-shade {
@@ -87,14 +87,14 @@
 
   body.is-front.is-step-gate .desktop-home-menu {
     position: absolute;
-    left: 1.15rem;
+    left: 1.775rem;
     right: 1.15rem;
     bottom: calc(3.22rem + env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 0.1rem 0 0.15rem 1.55rem;
+    padding: 0.1rem 0 0.15rem 1.8rem;
     width: auto;
     max-width: none;
   }
