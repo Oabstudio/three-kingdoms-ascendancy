@@ -2277,6 +2277,7 @@
     applyWakeEcho(view, event);
     hideDeathAlternatives(view, event);
     cutAllianceReturns(view, event);
+    hideP15OpenGranary(view, event);
     ensurePlayableChoices(view, event);
     if (event && event.mergedLead) {
       var mergedText = resolveMergedLead(event.mergedLead);
@@ -2445,6 +2446,21 @@
       if (id === "p15_city" && choice.text === "把剩餘兵力再集中，準備出江") continue;
       if (id === "p15_fork" && choice.text === "再出江，打過第二場") continue;
       if (id === "p16_wu" && (choiceHasFlag(choice, "parley_wu") || (choice.text && (choice.text.indexOf("出城談判") === 0 || choice.text.indexOf("出城見使") === 0)))) continue;
+      next.push(choice);
+    }
+    view.choices = next;
+  }
+
+  /* 開倉分糧只在廢盟且冇新野時出現。廢盟跟 allianceSevered()。 */
+  function hideP15OpenGranary(view, event) {
+    if (!view || !event || event.id !== "p15_city") return;
+    if (allianceSevered() && !hasFlag("held_xinye")) return;
+    var next = [];
+    var choices = view.choices || [];
+    var i;
+    for (i = 0; i < choices.length; i++) {
+      var choice = choices[i];
+      if (choice && choice.text === "開倉分糧，先穩城裡人心。") continue;
       next.push(choice);
     }
     view.choices = next;
