@@ -71,7 +71,7 @@
   var factionTab = "shu";
   var factionPick = "";
   /* 呢幾位冇立繪檔。唔好借劉備畫像，名牌自己畫。 */
-  var FACTION_NO_ART = { "曹丕": true, "曹仁": true, "呂蒙": true, "陸遜": true };
+  var FACTION_NO_ART = {};
   var debugOverride = null;
   var shownPortrait = "";
   var portraitToken = 0;
