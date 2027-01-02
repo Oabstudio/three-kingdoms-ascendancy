@@ -78,6 +78,8 @@
   var endingHoldUntil = 0;
   var chapterToken = 0;
   var chapterArmed = false;
+  var meterAnimFrom = null;
+  var meterJumpTokens = {};
   /* 側邊水墨圓像只認現成縮圖。主標對得上人名先落圓像；無檔或主標唔係人，通告就純文字置中。 */
   var NOTICE_THUMBS = {
     "阿海": ["webp"],
@@ -291,26 +293,84 @@
     });
   }
 
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function setMeterText(valueNode, text) {
+    var labelNode = valueNode.firstChild;
+    if (!labelNode || labelNode.nodeType !== 3) {
+      valueNode.insertBefore(document.createTextNode(text), valueNode.firstChild || null);
+      return;
+    }
+    labelNode.nodeValue = text;
+  }
+
   function paintMeter(meter, value, fillMax, label) {
     var valueNode = meter.querySelector(".meter-value");
     var fill = meter.querySelector(".meter-fill");
     if (!valueNode || !fill) return;
     if (typeof value !== "number" || !isFinite(value)) {
-      valueNode.textContent = "—";
+      setMeterText(valueNode, "—");
       fill.style.width = "0%";
       fill.classList.remove("is-low", "is-high");
       return;
     }
     var shown = Math.max(0, Math.min(fillMax, value));
     var ratio = fillMax ? shown / fillMax : 0;
-    valueNode.textContent = label;
+    setMeterText(valueNode, label);
     fill.style.width = (ratio * 100) + "%";
     fill.classList.toggle("is-low", ratio <= 0.2);
     fill.classList.toggle("is-high", ratio >= 0.8);
   }
 
+  function jumpMeterValue(meter, fromValue, toValue, scaleMax, key) {
+    var valueNode = meter.querySelector(".meter-value");
+    if (!valueNode) return;
+    var token = (meterJumpTokens[key] || 0) + 1;
+    meterJumpTokens[key] = token;
+    if (prefersReducedMotion() || fromValue === toValue) {
+      setMeterText(valueNode, formatStat(Math.max(0, toValue), scaleMax, key));
+      return;
+    }
+    var start = 0;
+    var duration = 500;
+    function frame(now) {
+      if (meterJumpTokens[key] !== token) return;
+      if (!start) start = now;
+      var t = Math.min(1, (now - start) / duration);
+      var eased = 1 - Math.pow(1 - t, 2);
+      var current = fromValue + (toValue - fromValue) * eased;
+      setMeterText(valueNode, formatStat(Math.max(0, current), scaleMax, key));
+      if (t < 1) window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  function spawnMeterFloat(meter, delta) {
+    if (!meter || prefersReducedMotion()) return;
+    var rounded = Math.round(delta);
+    if (!rounded) return;
+    var host = meter.querySelector(".meter-value") || meter;
+    var old = host.querySelector(".meter-float");
+    if (old) old.remove();
+    var span = document.createElement("span");
+    span.className = "meter-float " + (rounded > 0 ? "is-up" : "is-down");
+    span.textContent = (rounded > 0 ? "+" : "") + String(rounded);
+    host.appendChild(span);
+    window.setTimeout(function () {
+      if (span.parentNode) span.parentNode.removeChild(span);
+    }, 920);
+  }
+
   function renderMeters(stats, scenario, mood) {
     var wrap = byId("meters");
+    var from = meterAnimFrom;
+    meterAnimFrom = null;
     STATS.forEach(function (stat) {
       var meter = document.querySelector('.meter[data-stat="' + stat.key + '"]');
       if (!meter) return;
@@ -321,7 +381,13 @@
       var scaleMax = statMax(scenario, stat.key);
       var value = stats[stat.key];
       var fillMax = stat.key === "army" ? armyFillMax(value, scenario) : scaleMax;
-      paintMeter(meter, value, fillMax, formatStat(Math.max(0, value), scaleMax, stat.key));
+      var label = formatStat(Math.max(0, value), scaleMax, stat.key);
+      var prev = from && from.stats ? from.stats[stat.key] : null;
+      paintMeter(meter, value, fillMax, label);
+      if (typeof prev === "number" && isFinite(prev) && Math.round(prev) !== Math.round(value)) {
+        jumpMeterValue(meter, Math.max(0, prev), Math.max(0, value), scaleMax, stat.key);
+        spawnMeterFloat(meter, value - prev);
+      }
       if (stat.key === "army") {
         var caption = meter.querySelector(".meter-caption");
         if (caption) caption.textContent = scenario && scenario.armyScale && scenario.armyScale.max > 100 ? "糧餉線 八萬" : "";
@@ -331,7 +397,12 @@
     var showMood = typeof mood === "number" && isFinite(mood);
     if (moodMeter) {
       moodMeter.hidden = !showMood;
-      paintMeter(moodMeter, showMood ? Math.max(0, mood) : null, 100, showMood ? String(Math.max(0, Math.round(mood))) : "—");
+      var moodLabel = showMood ? String(Math.max(0, Math.round(mood))) : "—";
+      paintMeter(moodMeter, showMood ? Math.max(0, mood) : null, 100, moodLabel);
+      if (showMood && from && typeof from.mood === "number" && Math.round(from.mood) !== Math.round(mood)) {
+        jumpMeterValue(moodMeter, Math.max(0, from.mood), Math.max(0, mood), 100, "mood");
+        spawnMeterFloat(moodMeter, mood - from.mood);
+      }
     }
     if (wrap) wrap.classList.toggle("has-mood", showMood);
   }
@@ -490,6 +561,41 @@
     title.focus();
   }
 
+  function paintEndingMood(ending, stats) {
+    var panel = document.querySelector("#screen-ending .ending-panel");
+    if (!panel) return;
+    panel.classList.remove("is-extreme-end", "is-unify-lost");
+    var cells = document.querySelectorAll("#ending-stats > div");
+    var i;
+    for (i = 0; i < cells.length; i++) cells[i].classList.remove("is-zero");
+    var id = ending && ending.endingId;
+    if ((id === "liubei_army_0" || id === "liubei_food_0") && stats) {
+      if (Math.round(stats.army) <= 0 && cells[0]) cells[0].classList.add("is-zero");
+      if (Math.round(stats.food) <= 0 && cells[2]) cells[2].classList.add("is-zero");
+    }
+    if (!id) return;
+    void panel.offsetWidth;
+    if (id === "liubei_army_0" || id === "liubei_food_0") panel.classList.add("is-extreme-end");
+    else if (id === "liubei_unify_lost") panel.classList.add("is-unify-lost");
+  }
+
+  function pulseLockedChoice(button) {
+    if (!button) return;
+    button.classList.remove("is-stuck", "is-stuck-still");
+    void button.offsetWidth;
+    if (prefersReducedMotion()) {
+      button.classList.add("is-stuck-still");
+      window.setTimeout(function () {
+        button.classList.remove("is-stuck-still");
+      }, 160);
+      return;
+    }
+    button.classList.add("is-stuck");
+    window.setTimeout(function () {
+      button.classList.remove("is-stuck");
+    }, 240);
+  }
+
   function renderEnding(state) {
     var ending = state.ending;
     byId("ending-type").textContent = ending ? (ENDING_TYPES[ending.type] || ending.type) : "";
@@ -526,6 +632,7 @@
 
     var soon = byId("ending-soon");
     if (soon) soon.textContent = endingSoonText(ending && ending.endingId, state && state.flags);
+    paintEndingMood(ending, state && state.stats);
     setDelta(lastDelta);
     var notice = byId("notice-modal");
     if (notice) notice.hidden = true;
@@ -2236,6 +2343,7 @@
       }
     }
       setDelta(delta);
+      meterAnimFrom = before ? { stats: before.stats, mood: before.mood } : null;
       renderAll(state);
       persistRun(state);
     } catch (err) {
@@ -2597,6 +2705,7 @@
     else if (action === "start") startFaction(target.getAttribute("data-faction"));
     else if (action === "locked-choice" || action === "locked-lord") {
       if (window.GameSound) window.GameSound.play("locked");
+      if (action === "locked-choice") pulseLockedChoice(target);
       if (action === "locked-lord") showToast("呢條線未開放。");
     }
     else if (action === "revise-name") {

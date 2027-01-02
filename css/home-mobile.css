@@ -1,0 +1,243 @@
+/* 手機主頁。只喺闊度少過 1100px 嘅封面生效。電腦版主頁仍然由 home-desktop.css 負責。 */
+
+@media (max-width: 1099px) {
+  body.is-front.is-step-gate {
+    overflow: hidden;
+    background: #070605;
+  }
+
+  body.is-front.is-step-gate #app {
+    width: 100%;
+    max-width: none;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.is-front.is-step-gate .stage,
+  body.is-front.is-step-gate #screen-select {
+    min-height: 100dvh;
+  }
+
+  body.is-front.is-step-gate .brand-bar,
+  body.is-front.is-step-gate #gate-step,
+  body.is-front.is-step-gate .front-scene {
+    display: none !important;
+  }
+
+  body.is-front.is-step-gate .desktop-home {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    overflow: hidden;
+    color: #f3ead8;
+    background: #070605;
+  }
+
+  body.is-front.is-step-gate .desktop-home-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      #070605 url("../assets/ui/home-chibi-mobile.jpg") center top / cover no-repeat;
+  }
+
+  body.is-front.is-step-gate .desktop-home-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(6, 5, 4, 0.28) 0%, transparent 18%, transparent 58%, rgba(6, 5, 4, 0.18) 78%, rgba(6, 5, 4, 0.42) 100%);
+  }
+
+  body.is-front.is-step-gate .desktop-home-title {
+    position: absolute;
+    top: calc(1.1rem + env(safe-area-inset-top));
+    left: 50%;
+    width: min(96vw, 24.6rem);
+    height: auto;
+    transform: translateX(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  }
+
+  body.is-front.is-step-gate .desktop-home-rule {
+    position: absolute;
+    top: calc(1.1rem + env(safe-area-inset-top) + min(96vw, 24.6rem) * 178 / 702 + 0.35rem);
+    left: 50%;
+    width: min(92vw, 23.4rem);
+    height: 1px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(232, 196, 122, 0.18), rgba(232, 196, 122, 0.9) 8%, rgba(232, 196, 122, 0.78) 52%, rgba(232, 196, 122, 0.42) 78%, rgba(232, 196, 122, 0));
+    box-shadow: 0 0 8px rgba(232, 186, 96, 0.28);
+  }
+
+  body.is-front.is-step-gate .desktop-home-rule::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background: #f0d089;
+    box-shadow: 0 0 6px rgba(240, 196, 110, 0.55);
+  }
+
+  body.is-front.is-step-gate .desktop-home-menu {
+    position: absolute;
+    left: 1.15rem;
+    right: 1.15rem;
+    bottom: calc(1.15rem + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.1rem 0 0.15rem 1.55rem;
+    width: auto;
+    max-width: none;
+  }
+
+  body.is-front.is-step-gate .desktop-home-menu::before {
+    content: "";
+    position: absolute;
+    left: 0.28rem;
+    top: 0.55rem;
+    bottom: 0.62rem;
+    width: 2.5px;
+    background: linear-gradient(180deg, rgba(255, 226, 160, 0.4), rgba(255, 226, 160, 1) 12%, rgba(244, 204, 118, 0.98) 88%, rgba(232, 186, 96, 0.3));
+    box-shadow:
+      0 0 8px rgba(255, 220, 140, 0.95),
+      0 0 18px rgba(255, 196, 96, 0.7),
+      0 0 32px rgba(232, 160, 64, 0.4);
+  }
+
+  body.is-front.is-step-gate .desktop-home-menu::after {
+    content: "";
+    position: absolute;
+    left: 0.22rem;
+    bottom: 0.22rem;
+    width: 0.42rem;
+    height: 0.42rem;
+    border: 1px solid rgba(244, 214, 146, 0.95);
+    background: rgba(28, 18, 10, 0.2);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(240, 196, 110, 0.55);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0.78rem 0.4rem 0.78rem 0.35rem;
+    color: #f4efe4;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    font-family: "Songti TC", "STSong", "PMingLiU", "Noto Serif TC", "Noto Serif CJK TC", "Iowan Old Style", Palatino, serif;
+    font-size: clamp(1.62rem, 7.4vw, 2.05rem);
+    font-weight: 700;
+    font-synthesis: none;
+    letter-spacing: 0.04em;
+    line-height: 1.16;
+    text-align: left;
+    text-shadow:
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn.is-primary::before {
+    content: "";
+    position: absolute;
+    left: -1.18rem;
+    top: 50%;
+    width: 0.58rem;
+    height: 0.58rem;
+    border: 1px solid #f3d48a;
+    background: #f0d089;
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow:
+      0 0 10px rgba(255, 206, 112, 0.85),
+      0 0 18px rgba(232, 160, 64, 0.45);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: -1.32rem;
+    right: 0.4rem;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(240, 210, 140, 0.82), rgba(232, 196, 122, 0.48) 74%, rgba(232, 196, 122, 0));
+    box-shadow: 0 0 4px rgba(232, 186, 96, 0.2);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn:hover,
+  body.is-front.is-step-gate .desktop-home-btn:focus-visible {
+    color: #ffe7b0;
+    outline: none;
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn:focus,
+  body.is-front.is-step-gate .desktop-home-btn:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn.is-primary {
+    color: #f0d089;
+    background: transparent;
+    text-shadow:
+      0 0 14px rgba(255, 198, 96, 0.7),
+      0 0 26px rgba(232, 148, 52, 0.34),
+      0 2px 3px rgba(0, 0, 0, 0.92),
+      1px 3px 6px rgba(0, 0, 0, 0.78),
+      0 4px 12px rgba(0, 0, 0, 0.62);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn:disabled,
+  body.is-front.is-step-gate .desktop-home-btn[aria-disabled="true"] {
+    color: rgba(244, 239, 228, 0.78);
+    cursor: not-allowed;
+  }
+
+  body.is-front.is-step-gate .desktop-home-sparks {
+    display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  body.is-front.is-step-gate .desktop-home-btn {
+    font-size: clamp(1.42rem, 7.1vw, 1.72rem);
+    padding-top: 0.68rem;
+    padding-bottom: 0.68rem;
+  }
+}
+
+@media (max-width: 1099px) and (orientation: landscape) {
+  body.is-front.is-step-gate .desktop-home-bg {
+    background:
+      #070605 url("../assets/ui/home-chibi-desktop.jpg") center center / cover no-repeat;
+  }
+}
+
+@media (max-width: 1099px) and (max-height: 860px) {
+  body.is-front.is-step-gate .desktop-home-title {
+    width: min(52vw, 18rem);
+  }
+
+  body.is-front.is-step-gate .desktop-home-rule {
+    top: calc(0.7rem + env(safe-area-inset-top) + min(52vw, 18rem) * 178 / 702 + 0.28rem);
+    width: min(50vw, 17.2rem);
+  }
+
+  body.is-front.is-step-gate .desktop-home-btn {
+    font-size: clamp(1.28rem, 2.6vw, 1.7rem);
+    padding-top: 0.52rem;
+    padding-bottom: 0.52rem;
+  }
+}

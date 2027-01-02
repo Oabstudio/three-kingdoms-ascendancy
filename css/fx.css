@@ -92,3 +92,160 @@
     animation: none;
   }
 }
+
+/* 結局頁：未能一統同極端結局。只喺結局卡出現，唔預先標選項。 */
+.ending-panel {
+  position: relative;
+}
+
+.ending-panel.is-extreme-end,
+.ending-panel.is-unify-lost {
+  overflow: visible;
+}
+
+.ending-panel.is-extreme-end::after,
+.ending-panel.is-unify-lost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 2px rgba(156, 42, 32, 0.82),
+    0 0 22px rgba(156, 42, 32, 0.38);
+}
+
+.ending-panel.is-unify-lost::after {
+  box-shadow:
+    inset 0 0 0 1px rgba(156, 42, 32, 0.48),
+    0 0 16px rgba(156, 42, 32, 0.2);
+}
+
+.final-stats div.is-zero .final-num {
+  color: #c45a48;
+}
+
+@keyframes ending-shake-extreme {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2px); }
+  50% { transform: translateX(2px); }
+  75% { transform: translateX(-1px); }
+}
+
+@keyframes ending-shake-lost {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-1px); }
+  70% { transform: translateX(1px); }
+}
+
+@keyframes ending-glow {
+  0%, 100% { opacity: 0.38; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ending-panel.is-extreme-end {
+    animation: ending-shake-extreme 300ms ease-in-out 1;
+  }
+
+  .ending-panel.is-unify-lost {
+    animation: ending-shake-lost 220ms ease-in-out 1;
+  }
+
+  .ending-panel.is-extreme-end::after,
+  .ending-panel.is-unify-lost::after {
+    animation: ending-glow 2.4s ease-in-out infinite;
+  }
+
+  .ending-panel.is-unify-lost::after {
+    animation-duration: 2.4s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ending-panel.is-extreme-end,
+  .ending-panel.is-unify-lost {
+    animation: none;
+  }
+
+  .ending-panel.is-extreme-end::after,
+  .ending-panel.is-unify-lost::after {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
+/* 鎖定選項：只喺撳落之後卡住，未撳之前唔加持續光邊。 */
+@keyframes choice-stuck {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes choice-lock-pop {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  70% { transform: scale(0.94); }
+}
+
+.choice-btn.is-stuck {
+  animation: choice-stuck 240ms ease-in-out 1;
+}
+
+.choice-btn.is-stuck .choice-lock {
+  animation: choice-lock-pop 240ms ease-in-out 1;
+}
+
+.choice-btn.is-stuck-still {
+  border-color: #6e241c;
+  box-shadow: inset 0 0 0 1px rgba(110, 36, 28, 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice-btn.is-stuck,
+  .choice-btn.is-stuck .choice-lock {
+    animation: none;
+  }
+}
+
+/* 數值浮字。靜態「上次變動」仍然保留。 */
+.meter-float {
+  position: absolute;
+  top: 0;
+  right: calc(100% + 0.28rem);
+  z-index: 2;
+  pointer-events: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.meter-float.is-up { color: #f0d089; }
+.meter-float.is-down { color: #c45a48; }
+
+@keyframes meter-float-up {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-18px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .meter-float {
+    animation: meter-float-up 900ms ease-out 1 forwards;
+  }
+}
+
+@media (max-width: 1099px) {
+  .meter-float {
+    top: 0;
+    right: calc(100% + 0.18rem);
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter-float { display: none; }
+}
